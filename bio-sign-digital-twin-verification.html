@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio-Sign Digital Twin Verification | Solomon Kin LLC</title>
+  <meta name="description" content="Hardware-bound biometric verification layer for human digital twins with continuous anti-spoofing and cryptographic audit logging. Phase I concept under REALAiID." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121826;
+      --surface-2: #1a2236;
+      --border: #2a3548;
+      --text: #e8eef7;
+      --text-muted: #9aabbe;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --success: #22c55e;
+      --radius: 16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      padding: 100px 0 80px;
+      background: radial-gradient(ellipse at top, #152038 0%, var(--bg) 70%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+      letter-spacing: 0.03em;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero p.lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+    .hero-image {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+      transform: perspective(1000px) rotateY(-6deg) rotateX(4deg);
+      transition: transform 0.4s ease;
+    }
+    .hero-image:hover { transform: perspective(1000px) rotateY(0) rotateX(0); }
+    .hero-image img { width: 100%; border-radius: 12px; display: block; }
+
+    /* Sections */
+    section { padding: 90px 0; }
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .text-muted { color: var(--text-muted); }
+
+    /* Problem */
+    .problem-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      max-width: 800px;
+    }
+
+    /* Four Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .step-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.25);
+    }
+    .step-number {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .step-card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+    .step-card p { font-size: 0.95rem; color: var(--text-muted); }
+
+    /* Prototype Showcase */
+    .prototype-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 50px;
+    }
+    .proto-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+    .proto-card:hover { transform: translateY(-8px); }
+    .proto-card img { width: 100%; display: block; }
+    .proto-card .caption {
+      padding: 20px 24px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Capabilities */
+    .capabilities {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .cap-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .cap-item strong { display: block; margin-bottom: 8px; color: var(--text); }
+
+    /* Roadmap */
+    .roadmap {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 40px;
+      border-left: 2px solid var(--border);
+      padding-left: 30px;
+    }
+    .roadmap-item {
+      position: relative;
+      padding-bottom: 40px;
+    }
+    .roadmap-item::before {
+      content: '';
+      position: absolute;
+      left: -39px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+    }
+    .roadmap-item h4 { margin-bottom: 6px; }
+    .roadmap-item p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #1e3a5f, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 50px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #2563eb; }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid, .prototype-grid { grid-template-columns: 1fr; }
+      .hero-image { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="badge">Innovation · Phase I Concept</div>
+          <h1>Bio-Sign Digital Twin Verification</h1>
+          <p class="lead">
+            A hardware-bound biometric verification layer that continuously confirms a human digital twin remains bound to its real subject — with anti-spoofing and cryptographic audit logging at the edge.
+          </p>
+        </div>
+        <div class="hero-image">
+          <!-- Replace with your actual prototype image path -->
+          <img src="prototype-hero.jpg" alt="Bio-Sign Edge Verification Prototype" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROBLEM -->
+  <section>
+    <div class="container">
+      <div class="section-label">The Operational Gap</div>
+      <h2>Digital twins currently lack continuous, high-assurance verification</h2>
+      <div class="problem-box">
+        <p class="text-muted">
+          Human digital twins are being adopted for identity assurance, credentialing, access control, and mission support. Most existing implementations perform strong verification only at enrollment. After that point, the twin often operates on persistent credentials with limited or intermittent re-authentication. This creates a dangerous window for spoofing, replay, and identity drift — especially in contested or low-connectivity environments.
+        </p>
+        <p class="text-muted" style="margin-top: 16px;">
+          Homeland security missions require a verification layer that can continuously (or on-demand) prove the twin still belongs to the claimed human, resist presentation attacks, and produce an immutable record of every decision.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUR STEPS -->
+  <section style="background: #0d1320;">
+    <div class="container">
+      <div class="section-label">Technical Approach</div>
+      <h2>Four foundational layers</h2>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3>Hardware Root of Trust</h3>
+          <p>Cryptographic identity is bound to a secure element. Keys never leave the hardware boundary, preventing software-only cloning or impersonation of the twin.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3>Biometric Binding + Anti-Spoofing</h3>
+          <p>Live biometric signals are cryptographically linked to the hardware identity. Liveness detection rejects presentation attacks and replay attempts.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3>Cryptographic Audit Log</h3>
+          <p>Every verification decision is written to an append-only, hash-chained, hardware-signed log. The history of the twin becomes independently verifiable.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <h3>Edge-Capable Operation</h3>
+          <p>Core verification and logging run locally. The system continues to function under intermittent or denied connectivity and synchronizes when the network returns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTOTYPE -->
+  <section>
+    <div class="container">
+      <div class="section-label">Phase I Deliverable</div>
+      <h2>Working edge prototype</h2>
+      <p class="text-muted" style="max-width: 640px; margin-bottom: 10px;">
+        Phase I produces a tangible, self-contained edge device that demonstrates the complete verification and logging workflow under controlled conditions.
+      </p>
+      <div class="prototype-grid">
+        <div class="proto-card">
+          <img src="prototype-device.jpg" alt="Assembled Bio-Sign prototype unit" />
+          <div class="caption">Assembled edge verification unit with integrated camera and status indicators</div>
+        </div>
+        <div class="proto-card">
+          <img src="prototype-internal.jpg" alt="Internal component view" />
+          <div class="caption">Internal architecture: secure element, compute, camera module, and power management</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section style="background: #0d1320;">
+    <div class="container">
+      <div class="section-label">Key Capabilities</div>
+      <h2>What the system demonstrates</h2>
+      <div class="capabilities">
+        <div class="cap-item">
+          <strong>Hardware-Bound Identity</strong>
+          <span class="text-muted">Identity credentials are rooted in a secure element and cannot be extracted or cloned in software.</span>
+        </div>
+        <div class="cap-item">
+          <strong>Continuous / On-Demand Verification</strong>
+          <span class="text-muted">The twin can be re-verified at any time without relying solely on a long-lived session token.</span>
+        </div>
+        <div class="cap-item">
+          <strong>Anti-Spoofing</strong>
+          <span class="text-muted">Liveness detection is applied before a positive verification decision is accepted.</span>
+        </div>
+        <div class="cap-item">
+          <strong>Immutable Audit Trail</strong>
+          <span class="text-muted">Every decision is signed and chained, creating a forensic-grade history of the twin’s trust state.</span>
+        </div>
+        <div class="cap-item">
+          <strong>Edge Resilience</strong>
+          <span class="text-muted">Verification continues locally when connectivity is limited or unavailable.</span>
+        </div>
+        <div class="cap-item">
+          <strong>Minimal Disclosure Design</strong>
+          <span class="text-muted">Raw biometric data remains inside the trusted boundary; only necessary assertions are released.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section>
+    <div class="container">
+      <div class="section-label">Path Forward</div>
+      <h2>From Phase I to operational impact</h2>
+      <div class="roadmap">
+        <div class="roadmap-item">
+          <h4>Phase I — Architecture & Prototype</h4>
+          <p>Validated system architecture, functional edge prototype, controlled performance data, and Phase II roadmap.</p>
+        </div>
+        <div class="roadmap-item">
+          <h4>Phase II — Hardening & Integration</h4>
+          <p>Expanded anti-spoofing evaluation, multi-modal biometric options, integration pathways with existing digital twin platforms, and field-ready packaging.</p>
+        </div>
+        <div class="roadmap-item">
+          <h4>Transition & Dual-Use Extension</h4>
+          <p>Support for government digital twin deployments and natural extension of the same trust fabric to machine and robotic identities (RoboSign).</p>
+        </div>
+      </div>
+
+      <div class="cta">
+        <h3 style="margin-bottom: 12px;">Engagement</h3>
+        <p class="text-muted" style="max-width: 500px; margin: 0 auto;">
+          This page describes a Phase I concept under active development. Qualified government, research, and industry parties may request additional technical information.
+        </p>
+        <a href="/contact.html" class="btn">Contact Solomon Kin LLC</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © Solomon Kin LLC · Bio-Sign Digital Twin Verification · Innovation Division<br />
+      Phase I Concept — Hardware-bound identity & biometric verification layer
+    </div>
+  </footer>
+
+</body>
+</html>
