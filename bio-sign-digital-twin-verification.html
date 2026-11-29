@@ -219,6 +219,97 @@
     .roadmap-item h4 { margin-bottom: 8px; font-size: 1.15rem; }
     .roadmap-item p { color: var(--text-muted); font-size: 0.97rem; }
 
+    /* ===== NEW CAPABILITY STATEMENT STYLES ===== */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+    }
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+    }
+    .problem-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .problem-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .industry-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 36px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .industry-table th {
+      text-align: left;
+      padding: 18px 24px;
+      background: var(--surface-2);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .industry-table td {
+      padding: 18px 24px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    .industry-table tr:hover td {
+      background: rgba(59, 130, 246, 0.04);
+    }
+    .industry-table .domain {
+      font-weight: 600;
+      color: var(--text);
+      width: 32%;
+    }
+    .industry-table .why {
+      color: var(--text-muted);
+    }
+
+    .diff-box {
+      background: linear-gradient(135deg, #152038, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      margin-top: 50px;
+    }
+    .diff-box h3 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+    .diff-box ul {
+      list-style: none;
+      margin-top: 18px;
+    }
+    .diff-box li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 10px;
+      color: var(--text-muted);
+      font-size: 0.97rem;
+    }
+    .diff-box li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
     /* CTA */
     .cta {
       background: linear-gradient(135deg, #1e3a5f, #0f172a);
@@ -252,6 +343,9 @@
     @media (max-width: 860px) {
       .hero-grid, .prototype-grid { grid-template-columns: 1fr; }
       .hero { padding: 80px 0 60px; }
+      .industry-table .domain { width: 100%; display: block; margin-bottom: 6px; }
+      .industry-table td { display: block; padding: 14px 20px; }
+      .industry-table th { display: none; }
     }
   </style>
 </head>
@@ -341,13 +435,11 @@
         </div>
       </div>
 
-      <!-- Software Interface -->
       <div class="full-image-block" style="margin-top: 36px;">
         <img src="clean-software-interface-mockup-5.png" alt="EdgeTwin verification software interface" />
         <div class="caption">EdgeTwin software layer — real-time verification status, biometric liveness scoring, hardware-bound identity, and cryptographic audit log</div>
       </div>
 
-      <!-- Kit -->
       <div class="full-image-block" style="margin-top: 36px;">
         <img src="product-shot-4.png" alt="Bio-Sign Phase I demonstration kit" />
         <div class="caption">Phase I demonstration kit — edge verification unit, optional fingerprint sensor, USB-C cable, and mounting stand</div>
@@ -408,7 +500,119 @@
           <p>Support for government digital twin deployments and natural extension of the same trust fabric to machine and robotic identities (RoboSign).</p>
         </div>
       </div>
+    </div>
+  </section>
 
+  <!-- ========== NEW CAPABILITY STATEMENT SECTION ========== -->
+  <section style="background: #0d1320;">
+    <div class="container">
+      <div class="section-label">Capability Statement</div>
+      <h2>Where Bio-Sign Is Needed — Problems Solved & Industries Served</h2>
+      <p class="text-muted" style="max-width: 720px; margin-bottom: 10px;">
+        Without continuous, hardware-bound verification of a human digital twin, critical risks remain open across government, commercial, and high-assurance environments.
+      </p>
+
+      <!-- Core Problems -->
+      <h3 style="font-size: 1.35rem; margin-top: 50px; margin-bottom: 8px;">Core Problems This Device Addresses</h3>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <h4>AI-generated likeness theft & deepfake impersonation</h4>
+          <p>Attackers create convincing video or voice replicas for video calls, remote onboarding, executive fraud, or social engineering. One-time selfie or liveness checks are increasingly insufficient against injection attacks and synthetic media.</p>
+        </div>
+        <div class="problem-card">
+          <h4>Identity drift after enrollment</h4>
+          <p>Most systems verify strongly only at enrollment. After that the twin runs on persistent credentials with little continuous proof it remains bound to the real human.</p>
+        </div>
+        <div class="problem-card">
+          <h4>Replay & presentation attacks</h4>
+          <p>Stolen biometric templates, recorded videos, or virtual-camera injection can bypass traditional remote identity checks.</p>
+        </div>
+        <div class="problem-card">
+          <h4>Lack of forensic accountability</h4>
+          <p>When a verification decision is later disputed, many systems cannot produce an independently verifiable, hardware-signed record of what was decided and when.</p>
+        </div>
+        <div class="problem-card">
+          <h4>Operation in contested or low-connectivity environments</h4>
+          <p>Cloud-dependent verification fails when networks are degraded, denied, or untrusted. Edge-capable systems are required for resilience.</p>
+        </div>
+        <div class="problem-card">
+          <h4>Cross-domain trust failure</h4>
+          <p>The same identity may be used across physical access, logical systems, digital twin platforms, and robotic systems. Without a common high-assurance binding layer, trust does not transfer cleanly.</p>
+        </div>
+        <div class="problem-card">
+          <h4>Unauthorized digital twin operation</h4>
+          <p>A digital twin (or AI agent acting under a person’s identity) can continue operating after the real subject is no longer present, compromised, or deceased, with no cryptographic proof of continued authorization.</p>
+        </div>
+      </div>
+
+      <!-- Industries -->
+      <h3 style="font-size: 1.35rem; margin-top: 60px; margin-bottom: 8px;">Industries & Operational Areas Where Bio-Sign Is Needed</h3>
+      <table class="industry-table">
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th>Why the Device Is Required</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="domain">Homeland Security / Border & Immigration</td>
+            <td class="why">DHS is actively seeking tools that can distinguish real humans from AI-generated digital twins and verify whether a twin is authorized. Continuous verification at the edge supports contested environments.</td>
+          </tr>
+          <tr>
+            <td class="domain">Financial Services & Remote Onboarding (KYC/AML)</td>
+            <td class="why">Deepfake-aided onboarding and injection attacks have risen sharply. One-time selfie + liveness is no longer adequate for high-value account opening. Hardware-bound continuous verification closes the post-enrollment gap.</td>
+          </tr>
+          <tr>
+            <td class="domain">Critical Infrastructure & Defense</td>
+            <td class="why">Digital twins of people, facilities, and systems are increasingly used for training, access, and decision support. Unauthorized or compromised twins create both cyber and physical risk.</td>
+          </tr>
+          <tr>
+            <td class="domain">Government Credentialing & High-Assurance Access</td>
+            <td class="why">Federal and state systems that issue or rely on digital identities need stronger binding between the human and the credential, especially for remote or hybrid workflows.</td>
+          </tr>
+          <tr>
+            <td class="domain">Enterprise Executive Protection & High-Value Individuals</td>
+            <td class="why">Deepfake CEO/CFO fraud (video call social engineering) has already caused multi-million-dollar losses. Continuous verification of the person behind the twin reduces this attack surface.</td>
+          </tr>
+          <tr>
+            <td class="domain">Healthcare & High-Stakes Remote Care</td>
+            <td class="why">Identity assurance for remote consultations, controlled-substance prescribing, and access to sensitive records requires more than a one-time check.</td>
+          </tr>
+          <tr>
+            <td class="domain">Robotics, Autonomous Systems & Machine Identity</td>
+            <td class="why">The same trust fabric can later extend to RoboSign-style machine identities, creating a unified human-to-machine verification layer.</td>
+          </tr>
+          <tr>
+            <td class="domain">Public Safety & First Responder Digital Twins</td>
+            <td class="why">Digital twins of buildings, personnel, and response plans must remain bound to authorized humans. Unauthorized twin activity creates operational risk.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Differentiation -->
+      <div class="diff-box">
+        <h3>Key Point of Differentiation</h3>
+        <p class="text-muted">
+          Consumer or creator-focused solutions (such as wearable visual watermarks or platform likeness detection) primarily address <strong>post-creation detection</strong> of unauthorized deepfakes of an individual.
+        </p>
+        <p class="text-muted" style="margin-top: 14px;">
+          Bio-Sign is designed for a broader and higher-assurance class of problems:
+        </p>
+        <ul>
+          <li>Continuous binding of a digital twin to a real human</li>
+          <li>Hardware-rooted cryptographic identity that cannot be extracted or cloned in software</li>
+          <li>Immutable, hardware-signed audit logs of every verification decision</li>
+          <li>Operation at the edge under intermittent or denied connectivity</li>
+          <li>Extension path from human digital twins into machine and robotic identity (RoboSign)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="container">
       <div class="cta">
         <h3 style="margin-bottom: 14px;">Engagement</h3>
         <p class="text-muted" style="max-width: 540px; margin: 0 auto;">
