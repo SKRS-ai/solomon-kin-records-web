@@ -1,333 +1,569 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Autonomous Waze Propulsion — Solomon Kin LLC</title>
-    <style>
-        /* Base Reset & Variables */
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        :root { 
-            --primary-dark: #111111; 
-            --secondary-gray: #444444; 
-            --light-gray: #f5f5f5; 
-            --border-color: #dddddd; 
-            --pure-white: #ffffff; 
-        }
-        body { background-color: var(--pure-white); color: var(--primary-dark); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-        a { text-decoration: none; color: inherit; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous Zones | Solomon Kin LLC</title>
+  <meta name="description" content="Dedicated infrastructure for autonomous vehicles, robotic carriers, and machine logistics. A foundational layer of the REALAiID / Orbital AII Network." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121826;
+      --surface-2: #1a2236;
+      --border: #2a3548;
+      --text: #e8eef7;
+      --text-muted: #9aabbe;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --radius: 16px;
+    }
 
-        /* Typography */
-        h1, h2, h3, h4 { font-weight: 700; color: var(--primary-dark); letter-spacing: -0.02em; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
 
-        /* Navigation Header */
-        header { width: 100%; border-bottom: 1px solid var(--border-color); background: var(--pure-white); position: sticky; top: 0; z-index: 1000; }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; position: relative; }
-        .logo { font-size: 1.35rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2; z-index: 1001; }
-        .logo span { font-weight: 400; color: var(--secondary-gray); font-size: 0.9rem; text-transform: none; display: inline-block; }
-        
-        /* Mobile Menu Toggle Button */
-        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-dark); z-index: 1001; padding: 0.5rem; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
-        /* CSS Dropdown Menu Mechanics */
-        .nav-menu { display: flex; list-style: none; align-items: center; }
-        .nav-item { position: relative; padding: 0.5rem 1rem; }
-        .nav-link { font-size: 0.95rem; font-weight: 600; color: var(--secondary-gray); cursor: pointer; user-select: none; transition: color 0.2s; display: flex; align-items: center; gap: 0.25rem; }
-        .nav-link:hover { color: var(--primary-dark); }
-        
-        /* Interactive click-activation class for submenus */
-        .nav-item.open-active .dropdown-menu { display: block; opacity: 1; visibility: visible; }
-        
-        .dropdown-menu { 
-            display: none; position: absolute; top: 100%; left: 0; background: var(--pure-white); 
-            border: 1px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
-            list-style: none; min-width: 280px; padding: 0.5rem 0; margin-top: 0.5rem; border-radius: 4px;
-        }
-        .dropdown-menu li a { display: block; padding: 0.6rem 1.2rem; font-size: 0.9rem; color: var(--secondary-gray); font-weight: 500; transition: background 0.2s; }
-        .dropdown-menu li a:hover { background-color: var(--light-gray); color: var(--primary-dark); }
+    /* ===== SITE HEADER ===== */
+    .site-header {
+      background: #0b0f19;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo-area {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .logo-area a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .logo-area span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 4px;
+      align-items: center;
+    }
+    .nav-item { position: relative; }
+    .nav-link {
+      display: block;
+      padding: 10px 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .nav-link:hover,
+    .nav-item:hover > .nav-link {
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 0;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      z-index: 100;
+    }
+    .nav-item:hover .dropdown-menu { display: block; }
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 18px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.15s, color 0.15s;
+    }
+    .dropdown-menu a:hover {
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--text);
+    }
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    @media (max-width: 900px) {
+      .nav-menu { display: none; }
+      .mobile-toggle { display: block; }
+    }
 
-        /* Hero Layout */
-        .solution-hero { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem 3rem; border-bottom: 1px solid var(--border-color); }
-        .solution-hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 1.5rem; }
-        .solution-hero p { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--secondary-gray); max-width: 850px; }
+    /* Hero */
+    .hero {
+      padding: 110px 0 90px;
+      background: radial-gradient(ellipse at top, #152038 0%, var(--bg) 70%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+      letter-spacing: 0.04em;
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+    }
+    .hero p.lead {
+      font-size: 1.18rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 36px;
+    }
+    .hero-image {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 30px 60px -15px rgba(0,0,0,0.55);
+    }
+    .hero-image img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
 
-        .content-container { max-width: 1200px; margin: 5rem auto; padding: 0 2rem; display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; }
-        
-        /* Core Descriptions */
-        .main-content { min-width: 0; }
-        .main-content h2 { font-size: 1.8rem; margin-bottom: 1.5rem; }
-        .main-content p { font-size: 1.05rem; color: var(--secondary-gray); margin-bottom: 2rem; }
-        
-        .pillar-block { margin-bottom: 3rem; }
-        .pillar-block h3 { font-size: 1.35rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.02em; }
-        .pillar-block ul { list-style: square; padding-left: 1.5rem; color: var(--secondary-gray); margin-bottom: 1.5rem; }
-        .pillar-block ul li { margin-bottom: 0.5rem; font-size: 1rem; }
+    section { padding: 100px 0; }
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 28px;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      font-size: 1.35rem;
+      margin: 40px 0 16px;
+    }
+    .text-muted { color: var(--text-muted); }
 
-        /* Callout Box */
-        .tech-quote { background: var(--light-gray); padding: 2rem; border-left: 4px solid var(--primary-dark); border-radius: 4px; margin: 3.5rem 0; }
-        .tech-quote h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
-        .tech-quote p { font-size: 0.95rem; color: var(--secondary-gray); margin-bottom: 0; }
+    .principle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-top: 40px;
+    }
+    .principle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+    }
+    .principle-card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+    .principle-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
 
-        /* Sidebar Elements */
-        .specs-sidebar { display: flex; flex-direction: column; gap: 2rem; }
-        .spec-box { border: 1px solid var(--border-color); padding: 2rem; border-radius: 4px; background: var(--pure-white); }
-        .spec-box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
-        .spec-box ul { list-style: none; }
-        .spec-box ul li { font-size: 0.9rem; color: var(--secondary-gray); padding: 0.5rem 0; border-bottom: 1px solid var(--light-gray); }
-        .spec-box ul li strong { color: var(--primary-dark); }
+    .image-block {
+      margin: 40px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .image-block img {
+      width: 100%;
+      display: block;
+    }
+    .image-block .caption {
+      padding: 20px 28px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
 
-        /* Production 45-Line Global Footer */
-        footer { background-color: var(--light-gray); border-top: 1px solid var(--border-color); padding: 4rem 2rem 2rem; font-size: 0.9rem; margin-top: 8rem; }
-        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; }
-        .footer-col h4 { font-size: 1rem; margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 0.05em; }
-        .footer-col a { display: block; color: var(--secondary-gray); margin-bottom: 0.6rem; font-size: 0.85rem; transition: color 0.2s; }
-        .footer-col a:hover { color: var(--primary-dark); }
-        
-        .footer-procurement-block { max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid var(--border-color); color: var(--secondary-gray); }
-        .footer-procurement-block h4 { color: var(--primary-dark); font-size: 1rem; margin-bottom: 0.8rem; text-transform: uppercase; }
-        .footer-procurement-block p { font-size: 0.85rem; margin-bottom: 0.5rem; line-height: 1.5; }
-        
-        .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: var(--secondary-gray); }
-        .footer-bottom div { display: flex; gap: 1rem; }
-        .footer-bottom a { text-decoration: underline; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 40px;
+    }
+    @media (max-width: 800px) {
+      .two-col, .hero-grid { grid-template-columns: 1fr; }
+    }
 
-        /* Responsive Design Rules - Viewport Adjustments */
-        @media (max-width: 991px) {
-            .menu-toggle { display: block; }
-            .nav-container { padding: 1rem 1.5rem; }
-            
-            .nav-menu { 
-                display: none; position: absolute; top: 100%; left: 0; width: 100%; 
-                background: var(--pure-white); border-bottom: 1px solid var(--border-color);
-                flex-direction: column; align-items: stretch; padding: 1rem 0; max-height: 75vh; overflow-y: auto;
-            }
-            .nav-menu.active { display: flex; }
-            .nav-item { padding: 0.5rem 1.5rem; }
-            .nav-link { justify-content: space-between; padding: 0.5rem 0; width: 100%; }
-            
-            /* Mobile Dropdown Interactions */
-            .nav-item.open-active .dropdown-menu { display: block; position: static; box-shadow: none; border: none; padding-left: 1rem; width: 100%; margin-top: 0.25rem; }
+    .benefit-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+    }
+    .benefit-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .benefit-item strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
 
-            .content-container { grid-template-columns: 1fr; gap: 3rem; padding: 0 1.5rem; margin: 3.5rem auto; }
-            .solution-hero { padding: 4rem 1.5rem 2rem; }
-            .tech-quote { padding: 1.5rem; }
-            footer { padding: 3rem 1.5rem 1.5rem; margin-top: 5rem; }
-        }
+    .roadmap {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 40px;
+      border-left: 2px solid var(--border);
+      padding-left: 32px;
+    }
+    .roadmap-item {
+      position: relative;
+      padding-bottom: 42px;
+    }
+    .roadmap-item::before {
+      content: '';
+      position: absolute;
+      left: -41px;
+      top: 7px;
+      width: 14px;
+      height: 14px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+    }
+    .roadmap-item h4 { margin-bottom: 8px; font-size: 1.15rem; }
+    .roadmap-item p { color: var(--text-muted); font-size: 0.97rem; }
 
-        @media (max-width: 480px) {
-            .footer-bottom { flex-direction: column; text-align: center; align-items: center; }
-        }
-    </style>
+    .cta {
+      background: linear-gradient(135deg, #1e3a5f, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 56px 40px;
+      text-align: center;
+      margin-top: 50px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      padding: 15px 36px;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-top: 24px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #2563eb; }
+
+    footer {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Header / Navigation Menu Ecosystem -->
-    <header>
-        <nav class="nav-container">
-            <div class="logo">Solomon Kin LLC <br><span>via REALAiID.com</span></div>
-            <button class="menu-toggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">☰</button>
-            <ul class="nav-menu" id="navMenu">
-                <li class="nav-item"><a href="/index.html" class="nav-link">Home</a></li>
-                <li class="nav-item" onclick="toggleDropdown(this, event)">
-                    <span class="nav-link">About Us ▾</span>
-                    <ul class="dropdown-menu">
-                        <li><a href="/about/profile.html">Corporate Profile & Personnel</a></li>
-                        <li><a href="/about/credentials.html">Certifications & Identifiers</a></li>
-                        <li><a href="/about/partnerships.html">Strategic Non-Profit Network</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item" onclick="toggleDropdown(this, event)">
-                    <span class="nav-link">Core Divisions ▾</span>
-                    <ul class="dropdown-menu">
-                        <li><a href="/solutions/identity-forensics.html">Identity Verification & Forensics</a></li>
-                        <li><a href="/records-governance/employee-hr.html">Records Keeping & HRIS</a></li>
-                        <li><a href="/solutions/behavioral-health.html">Forensic Behavioral Tech</a></li>
-                        <li><a href="/solutions/autonomous-transport.html">Transport Safety Analytics</a></li>
-                        <li><a href="/solutions/student-loans.html">Student Financial Counseling</a></li>
-                        <li><a href="/solutions/it-cybersecurity.html">IT Systems & Cybersecurity</a></li>
-                        <li><a href="/solutions/workforce-hr.html">Workforce Supply & Compliance</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item" onclick="toggleDropdown(this, event)">
-                    <span class="nav-link">Asset Leasing ▾</span>
-                    <ul class="dropdown-menu">
-                        <li><a href="/leasing/industrial-machinery.html">Heavy Machinery Rental</a></li>
-                        <li><a href="/leasing/tech-hardware.html">Technology Hardware Assets</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item" onclick="toggleDropdown(this, event)">
-                    <span class="nav-link">Innovation ▾</span>
-                    <ul class="dropdown-menu">
-                        <li><a href="/innovation/projects.html">Innovation Portfolio Matrix</a></li>
-                        <li><a href="/innovation/autonomous-waze.html">Autonomous Waze Propulsion</a></li>
-                        <li><a href="/innovation/terra.html">Terra Automated Logistics</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item"><a href="/media/documentary-vault.html" class="nav-link">Media Vault</a></li>
-                <li class="nav-item"><a href="/contact.html" class="nav-link">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+  <!-- SITE HEADER -->
+  <header class="site-header">
+    <div class="nav-container">
+      <div class="logo-area">
+        <a href="index.html">SOLOMON KIN LLC</a>
+        <span>via REALAiID.com</span>
+      </div>
+      <button class="mobile-toggle" onclick="document.querySelector('.nav-menu').style.display = document.querySelector('.nav-menu').style.display === 'flex' ? 'none' : 'flex'">☰</button>
+      <ul class="nav-menu">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item">
+          <span class="nav-link">About Us ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="team.html">Leadership</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link">Core Divisions ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="solutions/identity-forensics.html">Identity & Forensics</a></li>
+            <li><a href="solutions/it-cybersecurity.html">IT & Cybersecurity</a></li>
+            <li><a href="solutions/behavioral-health.html">Behavioral Health</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link">Asset Leasing ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="leasing/industrial-machinery.html">Industrial Machinery</a></li>
+            <li><a href="leasing/tech-hardware.html">Tech Hardware</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link">Innovation ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="innovation/projects.html">Innovation Portfolio Matrix</a></li>
+            <li><a href="innovation/autonomous-waze.html">Autonomous Zones</a></li>
+            <li><a href="innovation/terra.html">Terra Automated Logistics</a></li>
+            <li><a href="bio-sign-digital-twin-verification.html">Bio-Sign Digital Twin Verify</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link">Development ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="waterfront-infrastructure.html">Waterfront Infrastructure</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link">Media ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="media/documentary-vault.html">Media Vault</a></li>
+            <li><a href="media/press-kit.html">Electronic Press Kit</a></li>
+            <li><a href="media/terra-simulation.html">TERRA Live Simulation</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link">Procurement ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="procurement/capability-statement.html">Capability Statement</a></li>
+            <li><a href="procurement/subcontracting.html">Subcontracting</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
 
-    <!-- Division Hero Block -->
-    <section class="solution-hero">
-        <h1>Autonomous Waze Propulsion Arrays</h1>
-        <p>Architecting sub-surface, high-speed fluidic transit networks and un-crewed multi-agent guidance systems to bypass traditional landside bottlenecks completely.</p>
-    </section>
-
-    <!-- Core Technical Architecture Details -->
-    <main class="content-container">
-        
-        <!-- Left Column: Core Technical Profiles -->
-        <div class="main-content">
-            <h2>Sub-Surface Intelligent Waterway Corridors</h2>
-            <p>Traditional multi-modal infrastructure is bounded by terrestrial boundaries and landside highway congestion. Solomon Kin LLC is pioneering the development of the Autonomous Waze propulsion grid—siting low-friction hydro-propulsion tubes directly within underutilized coastwise and river shipping pathways to enable rapid, state-to-state logistics loops.</p>
-            
-            <div class="pillar-block">
-                <h3>1. Low-Friction Hydro-Propulsion Tube Infrastructure</h3>
-                <p>By shifting cargo transit arrays beneath active shipping drafts, we isolate automated logistics lines from atmospheric disruptions, surface weather events, and bridge clearance limitations. The sub-surface design utilizes precise hydro-flow propulsion dynamics to shoot encapsulated cargo through fixed marine tracking channels.</p>
-                <ul>
-                    <li>Deep-water river and coastal bed structural tracking lines</li>
-                    <li>Friction-minimized fluidic acceleration mechanics for maximum capsule velocity</li>
-                    <li>Zero interference with active municipal port vessel movements or surface drafts</li>
-                </ul>
-            </div>
-
-            <div class="pillar-block">
-                <h3>2. Machine-to-Machine (M2M) Open Guidance Grids</h3>
-                <p>The guidance stack operates via specialized short-range machine device meshes, coordinating transit telemetry in real time. Capsules operate as un-crewed, surface-independently documented entities, automatically adjusting velocity boundaries and maintaining safe spatial tracking vectors without external command vulnerability.</p>
-                <ul>
-                    <li>Air-gapped, zero-trust cryptographic ledger loops preventing telemetry spoofing</li>
-                    <li>Real-time sub-surface situational awareness mapping array loops</li>
-                    <li>Universal M2M communication protocols ensuring open cross-platform hardware compatibility</li>
-                </ul>
-            </div>
-
-            <div class="pillar-block">
-                <h3>3. Multi-Modal Scale &amp; Structural Resiliency</h3>
-                <p>The system establishes a permanent, un-disrupted supply chain alternative when landside highway corridors face natural or man-made closures. Following extensive testing and system validation cycles using autonomous cargo bots, the sub-surface corridor is structurally engineered to scale safely to human transit capsules.</p>
-                <ul>
-                    <li>Scalable infrastructure ready for high-speed automated passenger capsules</li>
-                    <li>Direct structural insulation isolating municipal zones from transport noise pollution</li>
-                    <li>Seamless intermodal handoff configurations at port and rail terminal nodes</li>
-                </ul>
-            </div>
-
-            <!-- Integrated Application Callout -->
-            <div class="tech-quote">
-                <h4>Innovative Technology Validation</h4>
-                <p>The Autonomous Waze array shifts infrastructure modernization away from 100-year-old traditional shipping methodologies. By utilizing decentralized, hardware-bound trust layers via REALAiID.com, this propulsion architecture ensures that rapid state-to-state logistics loops remain completely secure from external data injection, fulfilling advanced Federal criteria for resilient critical infrastructure.</p>
-            </div>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="badge">Innovation · Infrastructure Layer</div>
+          <h1>Autonomous Zones</h1>
+          <p class="lead">
+            Dedicated physical and digital infrastructure for autonomous vehicles, robotic carriers, and machine logistics — designed as a foundational layer of the REALAiID / Orbital AII Network.
+          </p>
         </div>
-
-        <!-- Right Column: Procurement Data Mapping -->
-        <aside class="specs-sidebar">
-            
-            <div class="spec-box">
-                <h3>Technical Framework Classifications</h3>
-                <ul>
-                    <li><strong>Primary Route Focus:</strong> M-95 Marine Highway Corridor</li>
-                    <li><strong>Siting Zone:</strong> Sub-Surface Navigable Waterways</li>
-                    <li><strong>Sourcing Protocol:</strong> Build America, Buy America Act Compliant</li>
-                    <li><strong>Core Propulsion:</strong> Fluidic Electromagnetic Hydro-Tubes</li>
-                </ul>
-            </div>
-
-            <div class="spec-box">
-                <h3>Sovereign Guardrails</h3>
-                <ul>
-                    <li><strong>Telemetry Base:</strong> Hardware-Bound M2M Crypto Keys</li>
-                    <li><strong>Network Type:</strong> Air-Gapped Local Device Mesh</li>
-                    <li><strong>Cyber Status:</strong> Zero-Trust Anti-LOGINK Architecture</li>
-                    <li><strong>Audit Cadence:</strong> Permanent Cryptographic Logs</li>
-                </ul>
-            </div>
-
-        </aside>
-
-    </main>
-
-    <!-- Hard Procurement Global Data Footer -->
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h4>Corporate Profile</h4>
-                <a href="/about/profile.html">About Solomon Kin LLC</a>
-                <a href="/about/credentials.html">Certifications & Identifiers</a>
-                <a href="/about/partnerships.html">Strategic Non-Profit Network</a>
-            </div>
-            <div class="footer-col">
-                <h4>Operating Divisions</h4>
-                <a href="/solutions/identity-forensics.html">Identity Verification & Forensics</a>
-                <a href="/records-governance/employee-hr.html">Records Keeping & HRIS</a>
-                <a href="/solutions/behavioral-health.html">Forensic Behavioral Tech</a>
-                <a href="/solutions/autonomous-transport.html">Transport Safety Analytics</a>
-                <a href="/solutions/student-loans.html">Student Financial Counseling</a>
-                <a href="/solutions/it-cybersecurity.html">IT Systems & Cybersecurity</a>
-                <a href="/solutions/workforce-hr.html">Workforce Supply & Compliance</a>
-            </div>
-            <div class="footer-col">
-                <h4>Asset Leasing</h4>
-                <a href="/leasing/industrial-machinery.html">Heavy Machinery Rental</a>
-                <a href="/leasing/tech-hardware.html">Enterprise Technology Assets</a>
-            </div>
-            <div class="footer-col">
-                <h4>Procurement & B2G</h4>
-                <a href="/procurement/capability-statement.html">View Capability Statement</a>
-                <a href="/procurement/subcontracting.html">Subcontractor Portal</a>
-                <a href="/contact.html">Submit B2G Inquiry</a>
-            </div>
+        <div class="hero-image">
+          <img src="concept-of-a-specialized-4.jpg" alt="Nexora XC-1 carrier with delivery unit" />
         </div>
+      </div>
+    </div>
+  </header>
 
-        <div class="footer-procurement-block">
-            <h4>Federal, State & Municipal Contracting Registrations</h4>
-            <p><strong>Legal Entity:</strong> Solomon Kin LLC (via REALAiID.com) &nbsp;|&nbsp; <strong>Principal Investigator / CTO:</strong> Nehemiah M. Brown</p>
-            <p><strong>Unique Entity ID (UEI):</strong> H8YDYLEK6283 &nbsp;|&nbsp; <strong>EIN:</strong> 82-4565975 &nbsp;|&nbsp; <strong>DUNS:</strong> 145053632 &nbsp;|&nbsp; <strong>SBC ID:</strong> SBC_002678850</p>
-            <p><strong>Primary NAICS Classification:</strong> 541512 (Computer Systems Design Services)</p>
-            <p><strong>Core Capabilities Mapped:</strong> Enterprise Records Governance | Human Resource Information Systems (HRIS) | Identity Trust Frameworks | Digital Forensics | Heavy Machinery Fleet Leasing</p>
-            <p><strong>System Status:</strong> Active on SAM.gov | Minority Business Enterprise (MBE) Status Verified | Regional Presence: Philadelphia, PA</p>
+  <!-- VISION -->
+  <section>
+    <div class="container">
+      <div class="section-label">Project Vision</div>
+      <h2>Robot-native infrastructure, not human-road retrofits</h2>
+      <p class="text-muted" style="max-width: 780px;">
+        Autonomous systems and robotics should not be forced to share pathways designed exclusively for humans. Autonomous Zones (AVZs) provide purpose-built corridors, micro-grids, and transfer nodes that allow machines to operate at their optimal density, speed, and safety profile while protecting human spaces. This is a separation-first strategy with controlled, phased integration.
+      </p>
+
+      <div class="principle-grid">
+        <div class="principle-card">
+          <h4>Separation with Phased Integration</h4>
+          <p>Humans retain legacy roads and walkways. Robots receive dedicated autonomous ways. Controlled interfaces are added only after safety and public trust are proven.</p>
         </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 Solomon Kin LLC. All Rights Reserved. Executive Directives executed via REALAiID.com.</p>
-            <div>
-                <a href="/privacy-policy.html">Privacy Policy</a>
-                <a href="/terms-of-service.html">Terms of Procurement</a>
-            </div>
+        <div class="principle-card">
+          <h4>Ecosystem-First Design</h4>
+          <p>Not just vehicles. Full stack: perception, planning, energy, communication, identity, and societal integration under the Orbital AII Network.</p>
         </div>
-    </footer>
+        <div class="principle-card">
+          <h4>Identity as Foundation</h4>
+          <p>Every unit carries a Real AI ID / RoboSign identity for authentication, authorization zones, behavior reputation, and audit logging.</p>
+        </div>
+        <div class="principle-card">
+          <h4>Pilot → Scale</h4>
+          <p>Small townships and industrial parks serve as living laboratories before regional and national expansion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Logic Engine for Cross-Device Interface Click Mechanics -->
-    <script>
-        function toggleMobileMenu() {
-            var menu = document.getElementById('navMenu');
-            menu.classList.toggle('active');
-        }
+  <!-- PHYSICAL + DIGITAL -->
+  <section style="background: #0d1320;">
+    <div class="container">
+      <div class="section-label">Infrastructure Architecture</div>
+      <h2>What Autonomous Zones look like</h2>
 
-        function toggleDropdown(element, event) {
-            if (event.target.tagName === 'A') return;
-            
-            event.preventDefault();
-            event.stopPropagation();
-            
-            var isActive = element.classList.contains('open-active');
-            
-            document.querySelectorAll('.nav-item').forEach(function(item) {
-                item.classList.remove('open-active');
-            });
-            
-            if (!isActive) {
-                element.classList.add('open-active');
-            }
-        }
+      <h3>Physical Layer</h3>
+      <p class="text-muted" style="max-width: 780px; margin-bottom: 30px;">
+        Dedicated robot highways and urban micro-zones with optimized geometry, embedded sensors, inductive charging, and multi-modal transfer nodes. Coastal and elevated alignments allow long-distance high-speed movement without conflicting with existing road networks.
+      </p>
 
-        window.addEventListener('click', function(e) {
-            if (!e.target.closest('.nav-item')) {
-                document.querySelectorAll('.nav-item').forEach(function(item) {
-                    item.classList.remove('open-active');
-                });
-            }
-        });
-    </script>
+      <div class="image-block">
+        <img src="technical-concept-art-1.jpg" alt="Coastal autonomous tube infrastructure" />
+        <div class="caption">Long-distance tube alignment — elevated or coastal routing keeps autonomous traffic clear of human roadways and waterways.</div>
+      </div>
+
+      <div class="two-col">
+        <div class="image-block" style="margin: 0;">
+          <img src="cutaway-cross-section-2.jpg" alt="Cutaway of sealed tube with maglev-style guidance" />
+          <div class="caption">Sealed tube cross-section showing guidance, power, and sensing systems.</div>
+        </div>
+        <div class="image-block" style="margin: 0;">
+          <img src="view-inside-a-sealed-3.jpg" alt="Interior view of autonomous tube" />
+          <div class="caption">Interior view of a high-speed sealed corridor optimized for autonomous carriers.</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 60px;">Digital & Operational Layer</h3>
+      <p class="text-muted" style="max-width: 780px;">
+        Real-time traffic orchestration, graph-based routing optimized for robot kinematics and energy, continuous identity verification via Real AI ID / RoboSign, and full digital-twin simulation of every zone before physical deployment.
+      </p>
+    </div>
+  </section>
+
+  <!-- VEHICLES -->
+  <section>
+    <div class="container">
+      <div class="section-label">Vehicles & Ecosystem</div>
+      <h2>Carriers, delivery units, and multi-modal nodes</h2>
+      <p class="text-muted" style="max-width: 780px; margin-bottom: 30px;">
+        The Nexora-class carrier acts as a high-speed transport shell. Smaller delivery units (DU-series) ride inside and are released at the final mile. Peer-to-peer package sending becomes possible without human drivers.
+      </p>
+
+      <div class="image-block">
+        <img src="concept-of-a-specialized-4.jpg" alt="Nexora XC-1 with Delivery Unit DU-42" />
+        <div class="caption">Nexora XC-1 carrier with onboard Delivery Unit DU-42 — the core vehicle concept for Autonomous Zones logistics.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section style="background: #0d1320;">
+    <div class="container">
+      <div class="section-label">Strategic Value</div>
+      <h2>Benefits of dedicated Autonomous Zones</h2>
+      <div class="benefit-list">
+        <div class="benefit-item">
+          <strong>Safety</strong>
+          <span class="text-muted">Dramatically lower human-robot collision risk during early adoption by removing shared pathways.</span>
+        </div>
+        <div class="benefit-item">
+          <strong>Efficiency</strong>
+          <span class="text-muted">Robots operate at higher densities and speeds without human traffic constraints.</span>
+        </div>
+        <div class="benefit-item">
+          <strong>Economic</strong>
+          <span class="text-muted">New infrastructure and maintenance jobs; lower delivery costs; new peer-to-peer services.</span>
+        </div>
+        <div class="benefit-item">
+          <strong>Data Quality</strong>
+          <span class="text-muted">Controlled environments generate high-quality training data for perception, prediction, and coordination models.</span>
+        </div>
+        <div class="benefit-item">
+          <strong>Public Trust</strong>
+          <span class="text-muted">People experience reliable service in isolated zones before any full-street integration is attempted.</span>
+        </div>
+        <div class="benefit-item">
+          <strong>Scalability</strong>
+          <span class="text-muted">Modular design allows pilots to grow into regional and national networks under a single identity and orchestration layer.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section>
+    <div class="container">
+      <div class="section-label">Implementation Path</div>
+      <h2>Phased roadmap</h2>
+      <div class="roadmap">
+        <div class="roadmap-item">
+          <h4>Phase 0 — Foundation (0–6 months)</h4>
+          <p>Refine Real AI ID / RoboSign for robotics. Define Orbital AII Network APIs, positioning, and orchestration. Build digital-twin simulators. Begin regulatory engagement for pilot zones.</p>
+        </div>
+        <div class="roadmap-item">
+          <h4>Phase 1 — Pilot Township (6–24 months)</h4>
+          <p>Select or construct a 5–20 km² living laboratory. Deploy core AVZ grid and 50–200 units. Launch peer-to-peer delivery MVP. Measure uptime, success rate, energy, and public acceptance.</p>
+        </div>
+        <div class="roadmap-item">
+          <h4>Phase 2 — Regional Expansion (2–5 years)</h4>
+          <p>Connect multiple pilots. Introduce controlled hybrid interfaces. Expand to construction, agriculture, and logistics robots under the same identity backbone.</p>
+        </div>
+        <div class="roadmap-item">
+          <h4>Phase 3 — Societal Fabric (5+ years)</h4>
+          <p>National planning guidelines. Full ecosystem maturity. Robots operate as normalized infrastructure with continuous identity and audit under REALAiID.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="container">
+      <div class="cta">
+        <h3 style="margin-bottom: 14px;">Engagement</h3>
+        <p class="text-muted" style="max-width: 540px; margin: 0 auto;">
+          Autonomous Zones is an active infrastructure concept under development as part of the REALAiID / Orbital AII Network. Qualified government, research, and industry partners may request additional technical detail.
+        </p>
+        <a href="contact.html" class="btn">Contact Solomon Kin LLC</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © Solomon Kin LLC · Autonomous Zones · Innovation Division<br />
+      Foundational infrastructure for autonomous systems within the REALAiID / Orbital AII Network
+    </div>
+  </footer>
+
 </body>
 </html>
