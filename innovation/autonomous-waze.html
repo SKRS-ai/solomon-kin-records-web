@@ -7,14 +7,14 @@
   <meta name="description" content="Dedicated infrastructure for autonomous vehicles, robotic carriers, and machine logistics. A foundational layer of the REALAiID / Orbital AII Network." />
   <style>
     :root {
-      --bg: #0b0f19;
-      --surface: #121826;
-      --surface-2: #1a2236;
-      --border: #2a3548;
-      --text: #e8eef7;
-      --text-muted: #9aabbe;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.15);
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
       --radius: 16px;
     }
 
@@ -36,11 +36,12 @@
 
     /* ===== SITE HEADER ===== */
     .site-header {
-      background: #0b0f19;
+      background: #ffffff;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 1000;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .nav-container {
       max-width: 1200px;
@@ -89,7 +90,7 @@
     .nav-link:hover,
     .nav-item:hover > .nav-link {
       color: var(--text);
-      background: rgba(255,255,255,0.04);
+      background: var(--surface-2);
     }
     .dropdown-menu {
       display: none;
@@ -97,11 +98,11 @@
       top: 100%;
       left: 0;
       min-width: 240px;
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 8px 0;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
       z-index: 100;
     }
     .nav-item:hover .dropdown-menu { display: block; }
@@ -114,7 +115,7 @@
       transition: background 0.15s, color 0.15s;
     }
     .dropdown-menu a:hover {
-      background: rgba(59, 130, 246, 0.1);
+      background: var(--accent-soft);
       color: var(--text);
     }
     .mobile-toggle {
@@ -133,7 +134,7 @@
     /* Hero */
     .hero {
       padding: 110px 0 90px;
-      background: radial-gradient(ellipse at top, #152038 0%, var(--bg) 70%);
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
       border-bottom: 1px solid var(--border);
     }
     .hero-grid {
@@ -159,6 +160,7 @@
       line-height: 1.12;
       margin-bottom: 22px;
       letter-spacing: -0.02em;
+      color: var(--text);
     }
     .hero p.lead {
       font-size: 1.18rem;
@@ -167,11 +169,11 @@
       margin-bottom: 36px;
     }
     .hero-image {
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
-      box-shadow: 0 30px 60px -15px rgba(0,0,0,0.55);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08);
     }
     .hero-image img {
       width: 100%;
@@ -194,10 +196,12 @@
       font-weight: 700;
       margin-bottom: 28px;
       letter-spacing: -0.02em;
+      color: var(--text);
     }
     h3 {
       font-size: 1.35rem;
       margin: 40px 0 16px;
+      color: var(--text);
     }
     .text-muted { color: var(--text-muted); }
 
@@ -216,6 +220,7 @@
     .principle-card h4 {
       font-size: 1.15rem;
       margin-bottom: 12px;
+      color: var(--text);
     }
     .principle-card p {
       font-size: 0.95rem;
@@ -224,10 +229,11 @@
 
     .image-block {
       margin: 40px 0;
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
     }
     .image-block img {
       width: 100%;
@@ -238,6 +244,7 @@
       font-size: 0.95rem;
       color: var(--text-muted);
       border-top: 1px solid var(--border);
+      background: var(--surface);
     }
 
     .two-col {
@@ -257,7 +264,7 @@
       margin-top: 36px;
     }
     .benefit-item {
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
@@ -289,11 +296,12 @@
       height: 14px;
       background: var(--accent);
       border-radius: 50%;
-      border: 3px solid var(--bg);
+      border: 3px solid #ffffff;
     }
     .roadmap-item h4 { 
       margin-bottom: 8px; 
       font-size: 1.15rem; 
+      color: var(--text);
     }
     .roadmap-item p { 
       color: var(--text-muted); 
@@ -301,7 +309,7 @@
     }
 
     .cta {
-      background: linear-gradient(135deg, #1e3a5f, #0f172a);
+      background: linear-gradient(135deg, #eff6ff, #f8fafc);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 56px 40px;
@@ -319,7 +327,7 @@
       margin-top: 24px;
       transition: background 0.2s;
     }
-    .btn:hover { background: #2563eb; }
+    .btn:hover { background: #1d4ed8; }
 
     footer {
       padding: 48px 0;
@@ -327,6 +335,7 @@
       text-align: center;
       color: var(--text-muted);
       font-size: 0.92rem;
+      background: var(--surface);
     }
   </style>
 </head>
@@ -411,7 +420,7 @@
           </p>
         </div>
         <div class="hero-image">
-          <img src="concept-of-a-specialized-4 (1).jpg" alt="Nexora XC-1 carrier with delivery unit" />
+          <img src="concept-of-a-specialized-4%20(1).jpg" alt="Nexora XC-1 carrier with delivery unit" />
         </div>
       </div>
     </div>
@@ -448,7 +457,7 @@
   </section>
 
   <!-- PHYSICAL + DIGITAL -->
-  <section style="background: #0d1320;">
+  <section style="background: #f8fafc;">
     <div class="container">
       <div class="section-label">Infrastructure Architecture</div>
       <h2>What Autonomous Zones look like</h2>
@@ -459,17 +468,17 @@
       </p>
 
       <div class="image-block">
-        <img src="technical-concept-art-1 (1).jpg" alt="Coastal autonomous tube infrastructure" />
+        <img src="technical-concept-art-1%20(1).jpg" alt="Coastal autonomous tube infrastructure" />
         <div class="caption">Long-distance tube alignment — elevated or coastal routing keeps autonomous traffic clear of human roadways and waterways.</div>
       </div>
 
       <div class="two-col">
         <div class="image-block" style="margin: 0;">
-          <img src="cutaway-cross-section-2 (1).jpg" alt="Cutaway of sealed tube with maglev-style guidance" />
+          <img src="cutaway-cross-section-2%20(1).jpg" alt="Cutaway of sealed tube with maglev-style guidance" />
           <div class="caption">Sealed tube cross-section showing guidance, power, and sensing systems.</div>
         </div>
         <div class="image-block" style="margin: 0;">
-          <img src="view-inside-a-sealed-3 (1).jpg" alt="Interior view of autonomous tube" />
+          <img src="view-inside-a-sealed-3%20(1).jpg" alt="Interior view of autonomous tube" />
           <div class="caption">Interior view of a high-speed sealed corridor optimized for autonomous carriers.</div>
         </div>
       </div>
@@ -491,14 +500,14 @@
       </p>
 
       <div class="image-block">
-        <img src="concept-of-a-specialized-4 (1).jpg" alt="Nexora XC-1 with Delivery Unit DU-42" />
+        <img src="concept-of-a-specialized-4%20(1).jpg" alt="Nexora XC-1 with Delivery Unit DU-42" />
         <div class="caption">Nexora XC-1 carrier with onboard Delivery Unit DU-42 — the core vehicle concept for Autonomous Zones logistics.</div>
       </div>
     </div>
   </section>
 
   <!-- BENEFITS -->
-  <section style="background: #0d1320;">
+  <section style="background: #f8fafc;">
     <div class="container">
       <div class="section-label">Strategic Value</div>
       <h2>Benefits of dedicated Autonomous Zones</h2>
