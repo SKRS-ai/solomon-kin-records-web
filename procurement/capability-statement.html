@@ -69,9 +69,10 @@
 
         /* Expanded Portfolio Category Grid */
         .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-        .category-card { border: 1px solid var(--border-color); border-radius: 4px; background: var(--light-gray); overflow: hidden; display: flex; flex-direction: column; }
-        .category-img-wrap { width: 100%; aspect-ratio: 16 / 9; background-color: #e9e9e9; border-bottom: 1px solid var(--border-color); overflow: hidden; }
-        .category-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .category-card { border: 1px solid var(--border-color); border-radius: 4px; background: var(--light-gray); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.2s ease, transform 0.2s ease; }
+        .category-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.06); transform: translateY(-2px); }
+        .category-img-wrap { width: 100%; aspect-ratio: 16 / 9; background-color: #e9e9e9; border-bottom: 1px solid var(--border-color); overflow: hidden; position: relative; }
+        .category-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
         .category-body { padding: 1.5rem; flex: 1; }
         .category-body h3 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem; }
         .category-body .bullet-list { padding-left: 1.2rem; }
@@ -116,6 +117,10 @@
         .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: var(--secondary-gray); }
         .footer-bottom div { display: flex; gap: 1rem; }
         .footer-bottom a { text-decoration: underline; }
+
+        @media print {
+            .category-card { break-inside: avoid; }
+        }
 
         @media (max-width: 991px) { 
             .menu-toggle { display: block; }
@@ -229,10 +234,10 @@
                 </ul>
 
                 <div class="category-grid">
-                    <!-- Category 01 -> 6a98ded6.jpeg -->
+                    <!-- Category 01 -> 6a98ded6.png (Root) -->
                     <div class="category-card">
                         <div class="category-img-wrap">
-                            <img src="../images/6a98ded6.jpeg" alt="Electric Forklifts and EV Charging Infrastructure" onerror="this.parentElement.style.display='none'">
+                            <img src="6a98ded6.png" alt="Electric Forklifts and EV Charging Infrastructure" onerror="this.parentElement.style.display='none'">
                         </div>
                         <div class="category-body">
                             <h3>01. Material Handling & EV Charging</h3>
@@ -244,10 +249,10 @@
                         </div>
                     </div>
 
-                    <!-- Category 02 -> 963a39e6.jpeg -->
+                    <!-- Category 02 -> 963a39e6.j.png (Root) -->
                     <div class="category-card">
                         <div class="category-img-wrap">
-                            <img src="../images/963a39e6.jpeg" alt="Excavators, Skid Steers, and Municipal Water Trucks" onerror="this.parentElement.style.display='none'">
+                            <img src="963a39e6.j.png" alt="Excavators, Skid Steers, and Municipal Water Trucks" onerror="this.parentElement.style.display='none'">
                         </div>
                         <div class="category-body">
                             <h3>02. Heavy Machinery & Vocational Fleets</h3>
@@ -259,10 +264,10 @@
                         </div>
                     </div>
 
-                    <!-- Category 03 -> 71ba04e8.jpeg -->
+                    <!-- Category 03 -> 71ba04e8.png (Root) -->
                     <div class="category-card">
                         <div class="category-img-wrap">
-                            <img src="../images/71ba04e8.jpeg" alt="60-Ton Industrial Chiller and Rotary Air Compressor" onerror="this.parentElement.style.display='none'">
+                            <img src="71ba04e8.png" alt="60-Ton Industrial Chiller and Rotary Air Compressor" onerror="this.parentElement.style.display='none'">
                         </div>
                         <div class="category-body">
                             <h3>03. Industrial HVAC, Power & Civil Works</h3>
@@ -274,10 +279,10 @@
                         </div>
                     </div>
 
-                    <!-- Category 04 -> fc53a16a.jpeg -->
+                    <!-- Category 04 -> fc53a16a.png (Root) -->
                     <div class="category-card">
                         <div class="category-img-wrap">
-                            <img src="../images/fc53a16a.jpeg" alt="Patrol Vessel, Tactical Drone, and Utility Helicopter" onerror="this.parentElement.style.display='none'">
+                            <img src="fc53a16a.png" alt="Patrol Vessel, Tactical Drone, and Utility Helicopter" onerror="this.parentElement.style.display='none'">
                         </div>
                         <div class="category-body">
                             <h3>04. Aviation, Marine, UAS & Port Ops</h3>
@@ -289,10 +294,10 @@
                         </div>
                     </div>
 
-                    <!-- Category 05 -> a0d375b4.jpeg -->
+                    <!-- Category 05 -> a0d375b4.png (Root) -->
                     <div class="category-card">
                         <div class="category-img-wrap">
-                            <img src="../images/a0d375b4.jpeg" alt="Municipal Fire Hydrants, Industrial Compactor, and Facility Systems" onerror="this.parentElement.style.display='none'">
+                            <img src="a0d375b4.png" alt="Municipal Fire Hydrants, Industrial Compactor, and Facility Systems" onerror="this.parentElement.style.display='none'">
                         </div>
                         <div class="category-body">
                             <h3>05. Waterworks, Refuse & Facility Supply</h3>
@@ -304,10 +309,10 @@
                         </div>
                     </div>
 
-                    <!-- Category 06 -> 8230dd9e.jpeg -->
+                    <!-- Category 06 -> 8230dd9e.png (Root) -->
                     <div class="category-card">
                         <div class="category-img-wrap">
-                            <img src="../images/8230dd9e.jpeg" alt="Enterprise Network Racks, X-Ray Security Scanner, and Workstations" onerror="this.parentElement.style.display='none'">
+                            <img src="8230dd9e.png" alt="Enterprise Network Racks, X-Ray Security Scanner, and Workstations" onerror="this.parentElement.style.display='none'">
                         </div>
                         <div class="category-body">
                             <h3>06. IT, Cyber, Security & Human Capital</h3>
