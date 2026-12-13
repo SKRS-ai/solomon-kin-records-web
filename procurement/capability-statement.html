@@ -54,21 +54,26 @@
             width: 100%;
             height: 480px;
             border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border-radius: 6px 6px 0 0;
             overflow: hidden;
-            background: #111111;
+            background: #1a1a1a;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
         }
         .hero-slide {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             opacity: 0;
             visibility: hidden;
+            pointer-events: none;
             transition: opacity 0.45s ease, visibility 0.45s ease;
         }
         .hero-slide.active {
             opacity: 1;
             visibility: visible;
+            pointer-events: auto;
             z-index: 1;
         }
         .hero-slide img {
@@ -77,17 +82,21 @@
             object-fit: cover;
             object-position: center;
             display: block;
-            filter: brightness(0.88);
+            filter: brightness(0.9);
         }
         .hero-slide-overlay {
             position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, rgba(12, 12, 12, 0.92) 0%, rgba(12, 12, 12, 0.72) 52%, rgba(12, 12, 12, 0.18) 100%);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(12, 12, 12, 0.9) 0%, rgba(12, 12, 12, 0.68) 52%, rgba(12, 12, 12, 0.14) 100%);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
             padding: 2.75rem 3rem;
             color: var(--pure-white);
+            z-index: 2;
         }
         .hero-slide-meta {
             display: flex;
@@ -167,7 +176,7 @@
             position: absolute;
             top: 1.5rem;
             right: 1.5rem;
-            z-index: 3;
+            z-index: 5;
             display: flex;
             gap: 0.5rem;
         }
@@ -393,9 +402,9 @@
                 <button type="button" class="hero-arrow-btn" aria-label="Next Equipment Category" onclick="stepHeroSlide(1)">›</button>
             </div>
 
-            <!-- Slide 01 -> 6a98ded6.png -->
+            <!-- Slide 01 -> 6a98ded6.png (resolves from subfolder ../ or root ./) -->
             <div class="hero-slide active" data-slide="0">
-                <img src="6a98ded6.png" alt="Class 1 Electric Forklifts and DC Fast EV Charging Infrastructure">
+                <img src="../6a98ded6.png" data-root-src="6a98ded6.png" alt="Class 1 Electric Forklifts and DC Fast EV Charging Infrastructure" onerror="resolveRootImg(this)">
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Division 01 · Material Handling & EV Charging</span>
@@ -412,7 +421,7 @@
 
             <!-- Slide 02 -> 963a39e6.j.png -->
             <div class="hero-slide" data-slide="1">
-                <img src="963a39e6.j.png" alt="Hydraulic Excavators, Skid Steer Loaders, and Municipal Water Trucks">
+                <img src="../963a39e6.j.png" data-root-src="963a39e6.j.png" alt="Hydraulic Excavators, Skid Steer Loaders, and Municipal Water Trucks" onerror="resolveRootImg(this)">
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Division 02 · Heavy Machinery & Vocational Fleets</span>
@@ -429,7 +438,7 @@
 
             <!-- Slide 03 -> 71ba04e8.png -->
             <div class="hero-slide" data-slide="2">
-                <img src="71ba04e8.png" alt="60-Ton Industrial Chiller Unit and Rotary Air Compressor">
+                <img src="../71ba04e8.png" data-root-src="71ba04e8.png" alt="60-Ton Industrial Chiller Unit and Rotary Air Compressor" onerror="resolveRootImg(this)">
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Division 03 · Industrial HVAC, Power & Civil Works</span>
@@ -446,7 +455,7 @@
 
             <!-- Slide 04 -> fc53a16a.png -->
             <div class="hero-slide" data-slide="3">
-                <img src="fc53a16a.png" alt="Patrol Vessel, Tactical sUAS Drone, and Utility Helicopter">
+                <img src="../fc53a16a.png" data-root-src="fc53a16a.png" alt="Patrol Vessel, Tactical sUAS Drone, and Utility Helicopter" onerror="resolveRootImg(this)">
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Division 04 · Aviation, Marine, UAS & Port Ops</span>
@@ -463,7 +472,7 @@
 
             <!-- Slide 05 -> a0d375b4.png -->
             <div class="hero-slide" data-slide="4">
-                <img src="a0d375b4.png" alt="Municipal Fire Hydrants, Industrial Compactor, and Stainless Facility Systems">
+                <img src="../a0d375b4.png" data-root-src="a0d375b4.png" alt="Municipal Fire Hydrants, Industrial Compactor, and Stainless Facility Systems" onerror="resolveRootImg(this)">
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Division 05 · Waterworks, Refuse & Facility Supply</span>
@@ -480,7 +489,7 @@
 
             <!-- Slide 06 -> 8230dd9e.png -->
             <div class="hero-slide" data-slide="5">
-                <img src="8230dd9e.png" alt="Enterprise Network Server Racks, Security X-Ray Scanner, and Operations Workstations">
+                <img src="../8230dd9e.png" data-root-src="8230dd9e.png" alt="Enterprise Network Server Racks, Security X-Ray Scanner, and Operations Workstations" onerror="resolveRootImg(this)">
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Division 06 · IT, Cyber, Security & Human Capital</span>
@@ -562,10 +571,10 @@
                 </ul>
 
                 <div class="category-grid">
-                    <!-- Category 01 -> 6a98ded6.png (Root) -->
+                    <!-- Category 01 -> 6a98ded6.png -->
                     <div class="category-card" id="cat-01">
                         <div class="category-img-wrap">
-                            <img src="6a98ded6.png" alt="Electric Forklifts and EV Charging Infrastructure" onerror="this.parentElement.style.display='none'">
+                            <img src="../6a98ded6.png" data-root-src="6a98ded6.png" alt="Electric Forklifts and EV Charging Infrastructure" onerror="resolveCardImg(this)">
                         </div>
                         <div class="category-body">
                             <h3>01. Material Handling & EV Charging</h3>
@@ -577,10 +586,10 @@
                         </div>
                     </div>
 
-                    <!-- Category 02 -> 963a39e6.j.png (Root) -->
+                    <!-- Category 02 -> 963a39e6.j.png -->
                     <div class="category-card" id="cat-02">
                         <div class="category-img-wrap">
-                            <img src="963a39e6.j.png" alt="Excavators, Skid Steers, and Municipal Water Trucks" onerror="this.parentElement.style.display='none'">
+                            <img src="../963a39e6.j.png" data-root-src="963a39e6.j.png" alt="Excavators, Skid Steers, and Municipal Water Trucks" onerror="resolveCardImg(this)">
                         </div>
                         <div class="category-body">
                             <h3>02. Heavy Machinery & Vocational Fleets</h3>
@@ -592,10 +601,10 @@
                         </div>
                     </div>
 
-                    <!-- Category 03 -> 71ba04e8.png (Root) -->
+                    <!-- Category 03 -> 71ba04e8.png -->
                     <div class="category-card" id="cat-03">
                         <div class="category-img-wrap">
-                            <img src="71ba04e8.png" alt="60-Ton Industrial Chiller and Rotary Air Compressor" onerror="this.parentElement.style.display='none'">
+                            <img src="../71ba04e8.png" data-root-src="71ba04e8.png" alt="60-Ton Industrial Chiller and Rotary Air Compressor" onerror="resolveCardImg(this)">
                         </div>
                         <div class="category-body">
                             <h3>03. Industrial HVAC, Power & Civil Works</h3>
@@ -607,10 +616,10 @@
                         </div>
                     </div>
 
-                    <!-- Category 04 -> fc53a16a.png (Root) -->
+                    <!-- Category 04 -> fc53a16a.png -->
                     <div class="category-card" id="cat-04">
                         <div class="category-img-wrap">
-                            <img src="fc53a16a.png" alt="Patrol Vessel, Tactical Drone, and Utility Helicopter" onerror="this.parentElement.style.display='none'">
+                            <img src="../fc53a16a.png" data-root-src="fc53a16a.png" alt="Patrol Vessel, Tactical Drone, and Utility Helicopter" onerror="resolveCardImg(this)">
                         </div>
                         <div class="category-body">
                             <h3>04. Aviation, Marine, UAS & Port Ops</h3>
@@ -622,10 +631,10 @@
                         </div>
                     </div>
 
-                    <!-- Category 05 -> a0d375b4.png (Root) -->
+                    <!-- Category 05 -> a0d375b4.png -->
                     <div class="category-card" id="cat-05">
                         <div class="category-img-wrap">
-                            <img src="a0d375b4.png" alt="Municipal Fire Hydrants, Industrial Compactor, and Facility Systems" onerror="this.parentElement.style.display='none'">
+                            <img src="../a0d375b4.png" data-root-src="a0d375b4.png" alt="Municipal Fire Hydrants, Industrial Compactor, and Facility Systems" onerror="resolveCardImg(this)">
                         </div>
                         <div class="category-body">
                             <h3>05. Waterworks, Refuse & Facility Supply</h3>
@@ -637,10 +646,10 @@
                         </div>
                     </div>
 
-                    <!-- Category 06 -> 8230dd9e.png (Root) -->
+                    <!-- Category 06 -> 8230dd9e.png -->
                     <div class="category-card" id="cat-06">
                         <div class="category-img-wrap">
-                            <img src="8230dd9e.png" alt="Enterprise Network Racks, X-Ray Security Scanner, and Workstations" onerror="this.parentElement.style.display='none'">
+                            <img src="../8230dd9e.png" data-root-src="8230dd9e.png" alt="Enterprise Network Racks, X-Ray Security Scanner, and Workstations" onerror="resolveCardImg(this)">
                         </div>
                         <div class="category-body">
                             <h3>06. IT, Cyber, Security & Human Capital</h3>
@@ -888,6 +897,25 @@
 
     <!-- Logic Engine for Cross-Device Interface Click Mechanics & Hero Showcase -->
     <script>
+        /* Auto-resolve root image paths whether HTML is inside /procurement/ or /root/ */
+        function resolveRootImg(img) {
+            var rootFile = img.getAttribute('data-root-src');
+            if (rootFile && !img.dataset.retried) {
+                img.dataset.retried = '1';
+                img.src = rootFile;
+            }
+        }
+
+        function resolveCardImg(img) {
+            var rootFile = img.getAttribute('data-root-src');
+            if (rootFile && !img.dataset.retried) {
+                img.dataset.retried = '1';
+                img.src = rootFile;
+                return;
+            }
+            img.parentElement.style.display = 'none';
+        }
+
         var currentHeroIndex = 0;
         var heroSlides = document.querySelectorAll('.hero-slide');
         var heroTabs = document.querySelectorAll('.hero-tab');
