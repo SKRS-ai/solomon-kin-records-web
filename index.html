@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solomon Kin LLC — B2G Contracting, Infrastructure &amp; Sovereign R&amp;D</title>
+    <title>Solomon Kin LLC — B2G Contracting, Infrastructure & Sovereign R&D</title>
     <style>
         /* Base Reset & Variables */
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -21,59 +21,60 @@
         /* Typography */
         h1, h2, h3, h4 { font-weight: 700; color: var(--primary-dark); letter-spacing: -0.02em; }
 
-        /* Navigation Header */
+        /* Navigation Header — Exact Original Structure + Clean Single-Line Fit */
         header { width: 100%; border-bottom: 1px solid var(--border-color); background: var(--pure-white); position: sticky; top: 0; z-index: 1000; }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; position: relative; }
-        .logo { font-size: 1.35rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2; z-index: 1001; }
-        .logo span { font-weight: 400; color: var(--secondary-gray); font-size: 0.9rem; text-transform: none; display: inline-block; }
+        .nav-container { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.75rem; gap: 1rem; position: relative; }
+        .logo { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.15; z-index: 1001; white-space: nowrap; flex-shrink: 0; }
+        .logo span { font-weight: 400; color: var(--secondary-gray); font-size: 0.85rem; text-transform: none; display: block; }
 
         .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-dark); z-index: 1001; padding: 0.5rem; }
 
-        .nav-menu { display: flex; list-style: none; align-items: center; }
-        .nav-item { position: relative; padding: 0.5rem 1rem; }
-        .nav-link { font-size: 0.95rem; font-weight: 600; color: var(--secondary-gray); cursor: pointer; user-select: none; transition: color 0.2s; display: flex; align-items: center; gap: 0.25rem; }
-        .nav-link:hover { color: var(--primary-dark); }
+        .nav-menu { display: flex; list-style: none; align-items: center; gap: 0.15rem; flex-wrap: nowrap; }
+        .nav-item { position: relative; padding: 0.35rem 0.55rem; }
+        .nav-link { font-size: 0.88rem; font-weight: 600; color: var(--secondary-gray); cursor: pointer; user-select: none; transition: color 0.2s; display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; }
+        .nav-link:hover, .nav-item.open-active .nav-link { color: var(--primary-dark); }
 
         .nav-item.open-active .dropdown-menu { display: block; opacity: 1; visibility: visible; }
 
         .dropdown-menu {
             display: none; position: absolute; top: 100%; left: 0; background: var(--pure-white);
-            border: 1px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            list-style: none; min-width: 280px; padding: 0.5rem 0; margin-top: 0.5rem; border-radius: 4px;
+            border: 1px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            list-style: none; min-width: 270px; padding: 0.5rem 0; margin-top: 0.5rem; border-radius: 4px; z-index: 1005;
         }
-        .dropdown-menu li a { display: block; padding: 0.6rem 1.2rem; font-size: 0.9rem; color: var(--secondary-gray); font-weight: 500; transition: background 0.2s; }
+        .dropdown-menu.align-right { left: auto; right: 0; }
+        .dropdown-menu li a { display: block; padding: 0.58rem 1.15rem; font-size: 0.88rem; color: var(--secondary-gray); font-weight: 500; transition: background 0.2s, color 0.2s; }
         .dropdown-menu li a:hover { background-color: var(--light-gray); color: var(--primary-dark); }
 
-        /* Hero Carousel Slider (6 Slides including Japan Branch) */
+        /* Hero Carousel Slider (6 Slides, Auto-Rotating) */
         .hero-slider-wrap { max-width: 1200px; margin: 2rem auto 0; padding: 0 2rem; }
         .hero-slider-frame {
-            position: relative; width: 100%; height: 440px; border: 1px solid var(--border-color);
-            border-radius: 6px 6px 0 0; overflow: hidden; background: #141414;
+            position: relative; width: 100%; height: 450px; border: 1px solid var(--border-color);
+            border-radius: 6px; overflow: hidden; background: #141414;
         }
         .hero-slide {
             position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
         }
         .hero-slide.active { opacity: 1; visibility: visible; pointer-events: auto; z-index: 1; }
         .hero-slide-bg {
             position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-            filter: brightness(0.42);
+            filter: brightness(0.55);
         }
         .hero-slide-content {
             position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column;
             justify-content: flex-end; padding: 2.75rem 3rem; color: var(--pure-white);
-            background: linear-gradient(90deg, rgba(12,12,12,0.92) 0%, rgba(12,12,12,0.72) 58%, rgba(12,12,12,0.25) 100%);
+            background: linear-gradient(to top, rgba(12,12,12,0.92) 0%, rgba(12,12,12,0.58) 58%, rgba(12,12,12,0.18) 100%);
         }
         .hero-kicker {
-            font-family: monospace; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.06em; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
-            padding: 0.22rem 0.6rem; border-radius: 3px; display: inline-block; width: fit-content; margin-bottom: 0.85rem;
+            font-family: monospace; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.07em; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+            padding: 0.22rem 0.6rem; border-radius: 3px; display: inline-block; width: fit-content; margin-bottom: 0.75rem;
         }
-        .hero-slide-content h2 { color: var(--pure-white); font-size: clamp(1.5rem, 3vw, 2.25rem); margin-bottom: 0.65rem; max-width: 680px; }
-        .hero-slide-content p { color: rgba(255,255,255,0.88); font-size: 1rem; max-width: 640px; margin-bottom: 1.35rem; }
+        .hero-slide-content h2 { color: var(--pure-white); font-size: clamp(1.5rem, 3vw, 2.25rem); margin-bottom: 0.65rem; max-width: 700px; text-transform: uppercase; letter-spacing: 0.02em; }
+        .hero-slide-content p { color: rgba(255,255,255,0.88); font-size: 1rem; max-width: 650px; margin-bottom: 1.35rem; line-height: 1.45; }
         .hero-slide-btn {
-            display: inline-block; width: fit-content; padding: 0.7rem 1.4rem; background: var(--pure-white);
-            color: var(--primary-dark); font-size: 0.9rem; font-weight: 700; border-radius: 4px; transition: background 0.2s;
+            display: inline-block; width: fit-content; padding: 0.68rem 1.45rem; background: var(--pure-white);
+            color: var(--primary-dark); font-size: 0.88rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 4px; transition: background 0.2s;
         }
         .hero-slide-btn:hover { background: #e8e8e8; }
         .hero-nav-arrows { position: absolute; top: 1.25rem; right: 1.25rem; z-index: 4; display: flex; gap: 0.45rem; }
@@ -82,18 +83,10 @@
             background: rgba(17,17,17,0.7); color: var(--pure-white); font-size: 1rem; font-weight: 700; cursor: pointer;
         }
         .hero-arrow:hover { background: #111111; }
-        .hero-tabs {
-            display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--border-color);
-            border-top: none; border-radius: 0 0 6px 6px; background: var(--light-gray); overflow: hidden;
-        }
-        .hero-tab-btn {
-            padding: 0.8rem 0.85rem; border: none; border-right: 1px solid var(--border-color);
-            background: transparent; text-align: left; cursor: pointer; font-size: 0.82rem; font-weight: 700;
-            color: var(--secondary-gray); transition: background 0.2s, color 0.2s;
-        }
-        .hero-tab-btn:last-child { border-right: none; }
-        .hero-tab-btn:hover { background: #eaeaea; color: var(--primary-dark); }
-        .hero-tab-btn.active { background: var(--primary-dark); color: var(--pure-white); }
+
+        .carousel-dots { display: flex; justify-content: center; gap: 0.55rem; margin-top: 1rem; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--border-color); border: none; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+        .dot.active { background: var(--primary-dark); transform: scale(1.1); }
 
         /* Main Sections */
         .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
@@ -175,6 +168,12 @@
         .footer-bottom div { display: flex; gap: 1rem; }
         .footer-bottom a { text-decoration: underline; }
 
+        @media (max-width: 1140px) {
+            .nav-container { padding: 0.85rem 1.25rem; }
+            .nav-item { padding: 0.35rem 0.4rem; }
+            .nav-link { font-size: 0.82rem; }
+        }
+
         @media (max-width: 991px) {
             .menu-toggle { display: block; }
             .nav-container { padding: 1rem 1.5rem; }
@@ -185,42 +184,41 @@
             }
             .nav-menu.active { display: flex; }
             .nav-item { padding: 0.5rem 1.5rem; }
-            .nav-link { justify-content: space-between; padding: 0.5rem 0; width: 100%; }
+            .nav-link { justify-content: space-between; padding: 0.5rem 0; width: 100%; font-size: 0.95rem; }
             .nav-item.open-active .dropdown-menu { display: block; position: static; box-shadow: none; border: none; padding-left: 1rem; width: 100%; margin-top: 0.25rem; }
             .hero-slider-wrap, .container { padding-left: 1.5rem; padding-right: 1.5rem; }
-            .hero-tabs { grid-template-columns: repeat(2, 1fr); }
-            .hero-tab-btn { border-bottom: 1px solid var(--border-color); }
+            .hero-slider-frame { height: 340px; }
             .hero-slide-content { padding: 1.75rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header / Navigation Menu Ecosystem -->
+    <!-- Header / Navigation Menu Ecosystem (Exact Original Structure + Japan Branch under Procurement) -->
     <header>
         <nav class="nav-container">
-            <div class="logo">Solomon Kin LLC <br><span>via REALAiID.com</span></div>
+            <div class="logo">Solomon Kin LLC <span>via REALAiID.com</span></div>
             <button class="menu-toggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">☰</button>
             <ul class="nav-menu" id="navMenu">
                 <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
                 <li class="nav-item" onclick="toggleDropdown(this, event)">
                     <span class="nav-link">About Us ▾</span>
                     <ul class="dropdown-menu">
-                        <li><a href="about/profile.html">Corporate Profile &amp; Personnel</a></li>
-                        <li><a href="about/credentials.html">Certifications &amp; Identifiers</a></li>
+                        <li><a href="about/profile.html">Corporate Profile & Personnel</a></li>
+                        <li><a href="about/credentials.html">Certifications & Identifiers</a></li>
                         <li><a href="about/partnerships.html">Strategic Non-Profit Network</a></li>
                     </ul>
                 </li>
                 <li class="nav-item" onclick="toggleDropdown(this, event)">
                     <span class="nav-link">Core Divisions ▾</span>
                     <ul class="dropdown-menu">
-                        <li><a href="solutions/identity-forensics.html">High-Assurance IDV &amp; Forensics</a></li>
-                        <li><a href="records-governance/employee-hr.html">Records Keeping &amp; HR Information Systems</a></li>
+                        <li><a href="solutions/identity-forensics.html">High-Assurance IDV & Forensics</a></li>
+                        <li><a href="records-governance/employee-hr.html">Records Keeping & HR Information Systems</a></li>
                         <li><a href="solutions/behavioral-health.html">Forensic Behavioral Health Tech</a></li>
                         <li><a href="solutions/autonomous-transport.html">Transport Safety Analytics</a></li>
                         <li><a href="solutions/student-loans.html">Student Financial Counseling</a></li>
-                        <li><a href="solutions/it-cybersecurity.html">IT Systems &amp; Cybersecurity</a></li>
-                        <li><a href="solutions/workforce-hr.html">Workforce Supply &amp; Compliance</a></li>
+                        <li><a href="solutions/it-cybersecurity.html">IT Systems & Cybersecurity</a></li>
+                        <li><a href="solutions/workforce-hr.html">Workforce Supply & Compliance</a></li>
                     </ul>
                 </li>
                 <li class="nav-item" onclick="toggleDropdown(this, event)">
@@ -231,8 +229,31 @@
                     </ul>
                 </li>
                 <li class="nav-item" onclick="toggleDropdown(this, event)">
-                    <span class="nav-link">Procurement ▾</span>
+                    <span class="nav-link">Innovation ▾</span>
                     <ul class="dropdown-menu">
+                        <li><a href="innovation/projects.html">Innovation Portfolio Matrix</a></li>
+                        <li><a href="innovation/autonomous-waze.html">Autonomous Waze Propulsion</a></li>
+                        <li><a href="innovation/terra.html">Terra Automated Logistics</a></li>
+                        <li><a href="bio-sign-digital-twin-verification.html">Bio-sign Digital Twin Verify</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item" onclick="toggleDropdown(this, event)">
+                    <span class="nav-link">Development ▾</span>
+                    <ul class="dropdown-menu">
+                        <li><a href="waterfront-infrastructure.html">Waterfront Infrastructure</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item" onclick="toggleDropdown(this, event)">
+                    <span class="nav-link">Media ▾</span>
+                    <ul class="dropdown-menu align-right">
+                        <li><a href="media/documentary-vault.html">Media Vault</a></li>
+                        <li><a href="media/press-kit.html">Electronic Press Kit</a></li>
+                        <li><a href="media/terra-simulation.html">TERRA Live Simulation</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item" onclick="toggleDropdown(this, event)">
+                    <span class="nav-link">Procurement ▾</span>
+                    <ul class="dropdown-menu align-right">
                         <li><a href="procurement/capability-statement.html">Capability Statement</a></li>
                         <li><a href="procurement/subcontracting.html">Subcontractor Portal Intake</a></li>
                         <li><a href="procurement/japan-branch.html">Japan Branch</a></li>
@@ -243,9 +264,9 @@
         </nav>
     </header>
 
-    <!-- Hero Carousel (5 Original Slides + New Slide 06 for Japan Branch) -->
+    <!-- Auto-Rotating Hero Carousel (5 Original Slides + Slide 06 for Japan Branch) -->
     <section class="hero-slider-wrap" aria-label="Solomon Kin LLC Strategic Portfolio">
-        <div class="hero-slider-frame">
+        <div class="hero-slider-frame" id="heroCarousel">
             <div class="hero-nav-arrows">
                 <button type="button" class="hero-arrow" aria-label="Previous Slide" onclick="stepHero(-1)">‹</button>
                 <button type="button" class="hero-arrow" aria-label="Next Slide" onclick="stepHero(1)">›</button>
@@ -253,10 +274,10 @@
 
             <!-- Slide 1 -->
             <div class="hero-slide active" data-index="0">
-                <img src="963a39e6.j.png" data-fallback="public/963a39e6.j.png" alt="Industrial Asset and Heavy Machinery Leasing" class="hero-slide-bg" onerror="resolveSlideImg(this)">
+                <img src="Heavymachinery.jpeg" data-fallback="963a39e6.j.png" alt="Industrial Asset and Heavy Machinery Leasing" class="hero-slide-bg" onerror="resolveSlideImg(this)">
                 <div class="hero-slide-content">
-                    <span class="hero-kicker">Fleet &amp; Municipal Equipment</span>
-                    <h2>Industrial Asset &amp; Heavy Machinery Leasing</h2>
+                    <span class="hero-kicker">Fleet & Municipal Equipment</span>
+                    <h2>Industrial Asset & Heavy Machinery Leasing</h2>
                     <p>Reliable turn-key industrial equipment fleet deployment, municipal specialty vehicles, and machinery rentals for heavy municipal and commercial operations.</p>
                     <a href="leasing/industrial-machinery.html" class="hero-slide-btn">Explore Asset Leasing →</a>
                 </div>
@@ -264,9 +285,9 @@
 
             <!-- Slide 2 -->
             <div class="hero-slide" data-index="1">
-                <img src="71ba04e8.png" data-fallback="public/71ba04e8.png" alt="B2G Procurement and Grants" class="hero-slide-bg" onerror="resolveSlideImg(this)">
+                <img src="professionalgovernmentcontracting.jpeg" data-fallback="71ba04e8.png" alt="B2G Procurement and Grants" class="hero-slide-bg" onerror="resolveSlideImg(this)">
                 <div class="hero-slide-content">
-                    <span class="hero-kicker">B2G Procurement &amp; Grants</span>
+                    <span class="hero-kicker">B2G Procurement & Grants</span>
                     <h2>Professional Government Contracting Services</h2>
                     <p>Streamlined execution across federal, state, and municipal B2G portfolios, NEVI/grant-aligned infrastructure P3s, and certified small business contracting.</p>
                     <a href="procurement/capability-statement.html" class="hero-slide-btn">View Capability Statement →</a>
@@ -275,56 +296,56 @@
 
             <!-- Slide 3 -->
             <div class="hero-slide" data-index="2">
-                <img src="8230dd9e.png" data-fallback="public/8230dd9e.png" alt="Sovereign Identity and Compute" class="hero-slide-bg" onerror="resolveSlideImg(this)">
+                <img src="automatedrobotics.jpeg" data-fallback="8230dd9e.png" alt="Sovereign Identity and Compute" class="hero-slide-bg" onerror="resolveSlideImg(this)">
                 <div class="hero-slide-content">
-                    <span class="hero-kicker">Sovereign Identity &amp; Compute</span>
-                    <h2>Advanced Robotics &amp; Security Tech R&amp;D</h2>
+                    <span class="hero-kicker">Sovereign Identity & Compute</span>
+                    <h2>Advanced Robotics & Security Tech R&D</h2>
                     <p>Pioneering sensor fusion, automated transport analytics, sovereign machine identity (REALAiiD / RoboSign), and $AII energy-compute settlement through Project AIM.</p>
-                    <a href="solutions/autonomous-transport.html" class="hero-slide-btn">Explore Innovation Matrix →</a>
+                    <a href="innovation/projects.html" class="hero-slide-btn">Explore Innovation Matrix →</a>
                 </div>
             </div>
 
             <!-- Slide 4 -->
             <div class="hero-slide" data-index="3">
-                <img src="6a98ded6.png" data-fallback="public/6a98ded6.png" alt="Civil EVSE and Waterfront P3" class="hero-slide-bg" onerror="resolveSlideImg(this)">
+                <img src="Civilinfrastructure.jpeg" data-fallback="6a98ded6.png" alt="Civil EVSE and Waterfront P3" class="hero-slide-bg" onerror="resolveSlideImg(this)">
                 <div class="hero-slide-content">
-                    <span class="hero-kicker">Civil, EVSE &amp; Waterfront P3</span>
-                    <h2>Civil Infrastructure &amp; Project Management</h2>
+                    <span class="hero-kicker">Civil, EVSE & Waterfront P3</span>
+                    <h2>Civil Infrastructure & Project Management</h2>
                     <p>Executing complex structural engineering, culvert and roadway projects, 600kW EVSE fast-charging hubs, and Delaware River waterfront infrastructure.</p>
-                    <a href="leasing/industrial-machinery.html" class="hero-slide-btn">View Development Projects →</a>
+                    <a href="waterfront-infrastructure.html" class="hero-slide-btn">View Development Projects →</a>
                 </div>
             </div>
 
             <!-- Slide 5 -->
             <div class="hero-slide" data-index="4">
-                <img src="a0d375b4.png" data-fallback="public/a0d375b4.png" alt="Auditability and Compliance" class="hero-slide-bg" onerror="resolveSlideImg(this)">
+                <img src="governmentrecordsmanagement.jpeg" data-fallback="a0d375b4.png" alt="Auditability and Compliance" class="hero-slide-bg" onerror="resolveSlideImg(this)">
                 <div class="hero-slide-content">
-                    <span class="hero-kicker">Auditability &amp; Compliance</span>
-                    <h2>Secure Records Governance &amp; Procurement</h2>
+                    <span class="hero-kicker">Auditability & Compliance</span>
+                    <h2>Secure Records Governance & Procurement</h2>
                     <p>High-security data archiving, compliance tracking, grant/revenue auditability, and authorized subcontractor credentialing platforms.</p>
                     <a href="records-governance/employee-hr.html" class="hero-slide-btn">Explore Records Systems →</a>
                 </div>
             </div>
 
-            <!-- Slide 6 (NEW): Japan Branch -->
+            <!-- Slide 6: Japan Branch -->
             <div class="hero-slide" data-index="5">
-                <img src="japan-branch-hero.png" data-fallback="public/japan-branch-hero.png" data-fallback-2="solomon_kin_Japan1.png" alt="Japan Branch Naval Mobile Boat Hoist and Facility Equipment Operations" class="hero-slide-bg" onerror="resolveSlideImg(this)">
+                <img src="95aee1be.jpeg" data-fallback="japan-branch-hero.png" data-fallback-2="solomon_kin_Japan1.png" alt="Japan Branch Naval Mobile Boat Hoist and Facility Equipment Operations" class="hero-slide-bg" onerror="resolveSlideImg(this)">
                 <div class="hero-slide-content">
-                    <span class="hero-kicker">Japan Branch · U.S. &amp; Japan Operations</span>
-                    <h2>Naval Equipment, Facility Programs &amp; Installation Supply in Japan</h2>
-                    <p>On-the-ground Japan representation, site verification, and OEM/Japanese distributor coordination for naval mobile boat hoists, doors &amp; gates IDIQs, and industrial fleet supply.</p>
+                    <span class="hero-kicker">Japan Branch · U.S. & Japan Operations</span>
+                    <h2>Naval Equipment, Facility Programs & Installation Supply in Japan</h2>
+                    <p>On-the-ground Japan representation, site verification, and OEM/Japanese distributor coordination for naval mobile boat hoists, doors & gates IDIQs, and industrial fleet supply.</p>
                     <a href="procurement/japan-branch.html" class="hero-slide-btn">Explore Japan Branch →</a>
                 </div>
             </div>
         </div>
 
-        <div class="hero-tabs" role="tablist">
-            <button type="button" class="hero-tab-btn active" onclick="goHero(0)">Fleet &amp; Equipment</button>
-            <button type="button" class="hero-tab-btn" onclick="goHero(1)">B2G &amp; Grants</button>
-            <button type="button" class="hero-tab-btn" onclick="goHero(2)">Sovereign Identity</button>
-            <button type="button" class="hero-tab-btn" onclick="goHero(3)">Civil &amp; EVSE P3</button>
-            <button type="button" class="hero-tab-btn" onclick="goHero(4)">Audit &amp; Records</button>
-            <button type="button" class="hero-tab-btn" onclick="goHero(5)">Japan Branch</button>
+        <div class="carousel-dots" id="carouselDots">
+            <button type="button" class="dot active" onclick="goHero(0)" aria-label="Slide 1"></button>
+            <button type="button" class="dot" onclick="goHero(1)" aria-label="Slide 2"></button>
+            <button type="button" class="dot" onclick="goHero(2)" aria-label="Slide 3"></button>
+            <button type="button" class="dot" onclick="goHero(3)" aria-label="Slide 4"></button>
+            <button type="button" class="dot" onclick="goHero(4)" aria-label="Slide 5"></button>
+            <button type="button" class="dot" onclick="goHero(5)" aria-label="Slide 6 — Japan Branch"></button>
         </div>
     </section>
 
@@ -332,31 +353,31 @@
 
         <!-- Node PHL-01 Overview -->
         <section class="node-overview">
-            <span class="node-tag">Node PHL-01 // B2G Contracting, Grant-Backed Infrastructure &amp; Sovereign R&amp;D</span>
+            <span class="node-tag">Node PHL-01 // B2G Contracting, Grant-Backed Infrastructure & Sovereign R&D</span>
             <h1>High-Assurance Technology, Enterprise Records Keeping, and Full-Spectrum Project Management.</h1>
             <p>Solomon Kin LLC is an active SAM.gov registered, minority-owned small business enterprise (UEI: H8YDYLEK6283). We pair rigorous federal, state, and municipal procurement and grant execution with cryptographic identity (REALAiiD / Bio-Sign / RoboSign), 600kW EVSE and civil infrastructure delivery, and next-generation autonomous logistics and $AII compute settlement.</p>
 
             <div class="cta-group">
                 <a href="procurement/capability-statement.html" class="btn-dark">View Core Capabilities</a>
                 <a href="contact.html" class="btn-light">Submit Procurement Inquiry</a>
-                <a href="solutions/autonomous-transport.html" class="btn-light">Explore Innovation Portfolio</a>
+                <a href="innovation/projects.html" class="btn-light">Explore Innovation Portfolio</a>
             </div>
 
             <div class="trust-strip">
                 <div class="trust-card">
-                    <h3>Federal &amp; State Verified</h3>
-                    <p>Active SAM.gov | UEI H8YDYLEK6283 | EIN 82-4565975 | MBE &amp; SBC Certified</p>
+                    <h3>Federal & State Verified</h3>
+                    <p>Active SAM.gov | UEI H8YDYLEK6283 | EIN 82-4565975 | MBE & SBC Certified</p>
                 </div>
                 <div class="trust-card">
-                    <h3>B2G &amp; Grant Execution</h3>
+                    <h3>B2G & Grant Execution</h3>
                     <p>Municipal RFPs/IFBs, NEVI/P3 charging concessions, and audit-ready compliance</p>
                 </div>
                 <div class="trust-card">
-                    <h3>Sovereign Tech &amp; AI</h3>
+                    <h3>Sovereign Tech & AI</h3>
                     <p>38-Bridge Identity Grid, Vexilla AITS, and $AII energy-to-compute settlement</p>
                 </div>
                 <div class="trust-card">
-                    <h3>Physical &amp; Autonomous Systems</h3>
+                    <h3>Physical & Autonomous Systems</h3>
                     <p>Terra / ARC / GeoLayer, AVZ / AIM Motors, HarborLink UDCs, and fleet leasing</p>
                 </div>
             </div>
@@ -364,14 +385,14 @@
 
         <!-- Active Government Solicitations + Japan Connection & Deal Instances -->
         <section class="solicitations-banner">
-            <h2>📢 Active Government Solicitations, Grant-Aligned P3s &amp; Subcontractor Opportunities</h2>
+            <h2>📢 Active Government Solicitations, Grant-Aligned P3s & Subcontractor Opportunities</h2>
             <p>Solomon Kin LLC actively executes and builds specialized operational matrices across municipal, state, and federal solicitations and grant-backed programs—including City of Bethlehem EVSE / NEVI P3 (PennBid #258845), Collingdale Borough Trash Truck RFP, Montgomery County Project No. 6622, City of Wichita RFB #260304, RFP #21260602084904 (Forensic Behavioral Health Platforms), Topic 26-OS1 (Autonomous Transport Predictive Safety), and Opportunity #21260612171032 (Student Loan Counseling Operations). Qualified subcontractors, hardware OEMs, and EPC partners are encouraged to submit credentials via our procurement gateway.</p>
 
             <div class="tag-row">
                 <span class="sol-pill">PennBid #258845 — Bethlehem EVSE / NEVI</span>
                 <span class="sol-pill">Collingdale Borough — Trash Truck RFP</span>
-                <span class="sol-pill">MontCo #6622 — Culvert &amp; Civil</span>
-                <span class="sol-pill">Wichita RFB #260304 — Pavement &amp; CIP</span>
+                <span class="sol-pill">MontCo #6622 — Culvert & Civil</span>
+                <span class="sol-pill">Wichita RFB #260304 — Pavement & CIP</span>
                 <span class="sol-pill">RFP #21260602084904 — Behavioral Health</span>
                 <span class="sol-pill">Topic 26-OS1 — Autonomous Transport</span>
                 <span class="sol-pill">Opp #21260612171032 — Student Loan Ops</span>
@@ -380,7 +401,7 @@
             <!-- Japan Operations & Active Deal Instances (Directly below announcement) -->
             <div class="japan-deals-subblock">
                 <div class="japan-deals-header">
-                    <h3>🇯🇵 Japan Branch Operations &amp; Active Deal Instances</h3>
+                    <h3>🇯🇵 Japan Branch Operations & Active Deal Instances</h3>
                     <a href="procurement/japan-branch.html" class="japan-branch-link">Visit Japan Branch Page →</a>
                 </div>
                 <p style="margin-bottom: 0.75rem;">Building on our working presence in Japan (Japan branch office registration in preparation; all contracts executed and backed by Solomon Kin, LLC in the United States under our active SAM.gov registration), here are concrete operational instances and deal tracks currently active across Japan and our port-equipment expansion:</p>
@@ -391,79 +412,79 @@
                         <p>On-site specification verification, OEM coordination, and Japanese distributor alignment for heavy-duty mobile boat hoist equipment supporting naval facility operations in Japan.</p>
                     </div>
                     <div class="japan-deal-item">
-                        <h4>Facility Doors &amp; Gates IDIQ Programs</h4>
+                        <h4>Facility Doors & Gates IDIQ Programs</h4>
                         <p>Local installation coordination, preventive maintenance scheduling, and service delivery partnerships for facility doors and perimeter gate IDIQ programs across U.S. installations in Japan.</p>
                     </div>
                     <div class="japan-deal-item">
-                        <h4>Installation Vehicle &amp; Industrial Supply</h4>
+                        <h4>Installation Vehicle & Industrial Supply</h4>
                         <p>Sourcing, delivery logistics, and commissioning support for specialty vehicles, material handling units, and industrial equipment serving U.S. bases and facilities in Japan.</p>
                     </div>
                     <div class="japan-deal-item">
                         <h4>PhilaPort Zero-Emission Model → Japan</h4>
-                        <p>Following HarborLink Partners' December 2026 selection for contract negotiations on PhilaPort Project #26-152-P (electric forklifts &amp; portable EV chargers), extending our zero-emission port equipment model to Japan.</p>
+                        <p>Following HarborLink Partners' December 2026 selection for contract negotiations on PhilaPort Project #26-152-P (electric forklifts & portable EV chargers), extending our zero-emission port equipment model to Japan.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Our Operating Divisions (Existing 4 preserved + Expanded with Japan Branch Division) -->
+        <!-- Our Operating Divisions -->
         <section class="section-block" id="operating-divisions">
             <h2>Our Operating Divisions</h2>
             <p class="section-lead">Structured to deliver immediate accountability on public-sector contracts and grant-funded initiatives while integrating sovereign digital trust, autonomous systems, and on-the-ground Japan operations.</p>
 
             <div class="divisions-grid">
                 <div class="division-card">
-                    <h3>🔒 High-Assurance Identity &amp; Forensics</h3>
+                    <h3>🔒 High-Assurance Identity & Forensics</h3>
                     <p>Advanced digital architecture ensuring absolute data trust, asset validation, and secure system loops across human, vehicle, and AI endpoints.</p>
                     <ul>
-                        <li>Biometric digital identity verification (IDV) &amp; Bio-Sign™ frameworks</li>
-                        <li>RoboSign™ &amp; REALAi Plate™ machine/vehicle identity across the 38-Bridge Grid</li>
-                        <li>Cryptographic content provenance, secure ledger vaults &amp; digital forensics</li>
+                        <li>Biometric digital identity verification (IDV) & Bio-Sign™ frameworks</li>
+                        <li>RoboSign™ & REALAi Plate™ machine/vehicle identity across the 38-Bridge Grid</li>
+                        <li>Cryptographic content provenance, secure ledger vaults & digital forensics</li>
                     </ul>
-                    <a href="solutions/identity-forensics.html" class="division-link">Explore Identity &amp; Forensics →</a>
+                    <a href="solutions/identity-forensics.html" class="division-link">Explore Identity & Forensics →</a>
                 </div>
 
                 <div class="division-card">
-                    <h3>📁 Enterprise Records &amp; HR Systems</h3>
+                    <h3>📁 Enterprise Records & HR Systems</h3>
                     <p>Systemic data governance models specializing in high-security employee rosters, grant/contract compliance tracking, and permanent records maintenance.</p>
                     <ul>
-                        <li>Corporate document lifecycle tracking, audit trails &amp; regulatory archiving</li>
+                        <li>Corporate document lifecycle tracking, audit trails & regulatory archiving</li>
                         <li>Protected background checks and personnel credential vaulting</li>
                         <li>Secure HRIS and prime-sub compliance modules for public agencies</li>
                     </ul>
-                    <a href="records-governance/employee-hr.html" class="division-link">Explore Records &amp; HRIS →</a>
+                    <a href="records-governance/employee-hr.html" class="division-link">Explore Records & HRIS →</a>
                 </div>
 
                 <div class="division-card">
-                    <h3>👥 Social Services &amp; Workforce Supply</h3>
+                    <h3>👥 Social Services & Workforce Supply</h3>
                     <p>On-demand mobilization of trained professionals and community-aligned workflows equipped with secure tech layer configurations.</p>
                     <ul>
-                        <li>Case management, child/youth support &amp; public human services deployment</li>
+                        <li>Case management, child/youth support & public human services deployment</li>
                         <li>Bursar, higher-ed financial operations, and student loan counseling frameworks</li>
-                        <li>Rigorous personnel compliance, background screening &amp; labor rights training</li>
+                        <li>Rigorous personnel compliance, background screening & labor rights training</li>
                     </ul>
-                    <a href="solutions/workforce-hr.html" class="division-link">Explore Workforce &amp; Social Services →</a>
+                    <a href="solutions/workforce-hr.html" class="division-link">Explore Workforce & Social Services →</a>
                 </div>
 
                 <div class="division-card">
-                    <h3>🏗️ Project Management &amp; Machinery Leasing</h3>
+                    <h3>🏗️ Project Management & Machinery Leasing</h3>
                     <p>Turnkey master project execution combining heavy machinery/fleet deployment, NEVI/P3 infrastructure management, and agile subcontractor scaling.</p>
                     <ul>
-                        <li>Single-point-of-contact prime contract, grant &amp; milestone management</li>
-                        <li>Heavy industrial, municipal specialty &amp; construction equipment leasing</li>
+                        <li>Single-point-of-contact prime contract, grant & milestone management</li>
+                        <li>Heavy industrial, municipal specialty & construction equipment leasing</li>
                         <li>600kW DCFC charging hub execution with qualified OEM and EPC partners</li>
                     </ul>
-                    <a href="leasing/industrial-machinery.html" class="division-link">Explore Machinery &amp; Fleet Leasing →</a>
+                    <a href="leasing/industrial-machinery.html" class="division-link">Explore Machinery & Fleet Leasing →</a>
                 </div>
 
-                <!-- Expanded Operating Division Card: Japan Branch & Indo-Pacific Field Coordination -->
+                <!-- Expanded Operating Division Card: Japan Branch -->
                 <div class="division-card">
-                    <h3>🇯🇵 Japan Branch &amp; Installation Field Ops</h3>
+                    <h3>🇯🇵 Japan Branch & Installation Field Ops</h3>
                     <p>Dedicated Japan-side operational coordination bridging U.S. prime contracting accountability with local site presence, OEM distributor alignment, and commissioning support.</p>
                     <ul>
-                        <li>On-site facility walkthroughs, condition verification &amp; specification checks at U.S. installations in Japan</li>
-                        <li>Delivery, installation &amp; commissioning coordination with U.S. OEMs and Japanese service partners</li>
-                        <li>Naval equipment, doors &amp; gates IDIQ support, and zero-emission port equipment deployment</li>
+                        <li>On-site facility walkthroughs, condition verification & specification checks at U.S. installations in Japan</li>
+                        <li>Delivery, installation & commissioning coordination with U.S. OEMs and Japanese service partners</li>
+                        <li>Naval equipment, doors & gates IDIQ support, and zero-emission port equipment deployment</li>
                     </ul>
                     <a href="procurement/japan-branch.html" class="division-link">Explore Japan Branch →</a>
                 </div>
@@ -472,29 +493,29 @@
 
         <!-- B2G Contracting, Grant Alignment & Innovation R&D -->
         <section class="section-block">
-            <h2>B2G Contracting, Grant Alignment &amp; Innovation R&amp;D</h2>
+            <h2>B2G Contracting, Grant Alignment & Innovation R&D</h2>
             <p class="section-lead">How Solomon Kin LLC bridges near-term municipal/federal procurement and grant-backed infrastructure with long-term autonomous corridors and energy-compute settlement.</p>
 
             <div class="two-col-grid">
                 <div class="panel-card">
-                    <span class="sub-label">Public Procurement &amp; Grant-Backed P3s</span>
-                    <h3>Turnkey Municipal &amp; Federal Delivery</h3>
+                    <span class="sub-label">Public Procurement & Grant-Backed P3s</span>
+                    <h3>Turnkey Municipal & Federal Delivery</h3>
                     <p>Built for contracting officers, engineers, and grant administrators requiring compliant documentation, bonding/insurance discipline, and transparent accounting.</p>
                     <ul>
-                        <li><strong>NEVI &amp; Clean Infrastructure P3s:</strong> 600kW DCFC charging deployments pairing federal/state grant funding with private project capital and auditable revenue-share structures.</li>
-                        <li><strong>Municipal Equipment &amp; Civil Works:</strong> Specialty vehicle supply, culvert/roadway coordination, and strict adherence to bid specs, delivery timelines, and statutory affidavits.</li>
-                        <li><strong>Grant &amp; Tax-Credit Readiness:</strong> Structured around federal/state R&amp;D, SBIR/STTR, and infrastructure incentives with disciplined financial controls.</li>
+                        <li><strong>NEVI & Clean Infrastructure P3s:</strong> 600kW DCFC charging deployments pairing federal/state grant funding with private project capital and auditable revenue-share structures.</li>
+                        <li><strong>Municipal Equipment & Civil Works:</strong> Specialty vehicle supply, culvert/roadway coordination, and strict adherence to bid specs, delivery timelines, and statutory affidavits.</li>
+                        <li><strong>Grant & Tax-Credit Readiness:</strong> Structured around federal/state R&D, SBIR/STTR, and infrastructure incentives with disciplined financial controls.</li>
                     </ul>
                 </div>
 
                 <div class="panel-card">
-                    <span class="sub-label">Autonomous Grids, Waterfront &amp; $AII Settlement</span>
-                    <h3>Next-Generation Infrastructure &amp; AI</h3>
+                    <span class="sub-label">Autonomous Grids, Waterfront & $AII Settlement</span>
+                    <h3>Next-Generation Infrastructure & AI</h3>
                     <p>Expanding physical and digital infrastructure through sovereign identity, autonomous logistics corridors, waterfront compute, and metered energy settlement.</p>
                     <ul>
-                        <li><strong>Autonomous Corridors &amp; Fleet:</strong> Autonomous Waze propulsion concepts, Terra / ARC / GeoLayer logistics, and Autonomous Vehicle Zones (AVZ) / AIM Motors platforms.</li>
-                        <li><strong>Waterfront &amp; Edge Systems:</strong> HarborLink Partners (Delaware River waterfront &amp; Underwater Data Centers), Cedar Temple Security Patrol, and MedPass FHIR intake.</li>
-                        <li><strong>$AII Compute Currency &amp; Vexilla AITS:</strong> Linking verified kWh energy delivery, sensor telemetry, and compute workloads into auditable machine-to-machine settlement.</li>
+                        <li><strong>Autonomous Corridors & Fleet:</strong> Autonomous Waze propulsion concepts, Terra / ARC / GeoLayer logistics, and Autonomous Vehicle Zones (AVZ) / AIM Motors platforms.</li>
+                        <li><strong>Waterfront & Edge Systems:</strong> HarborLink Partners (Delaware River waterfront & Underwater Data Centers), Cedar Temple Security Patrol, and MedPass FHIR intake.</li>
+                        <li><strong>$AII Compute Currency & Vexilla AITS:</strong> Linking verified kWh energy delivery, sensor telemetry, and compute workloads into auditable machine-to-machine settlement.</li>
                     </ul>
                 </div>
             </div>
@@ -507,13 +528,13 @@
 
             <div class="two-col-grid">
                 <div class="panel-card">
-                    <span class="sub-label">Operations &amp; Technology Partner</span>
+                    <span class="sub-label">Operations & Technology Partner</span>
                     <h3>Thin Black and Brown Lines USA (tbblusa.org)</h3>
                     <p>Solomon Kin LLC operates in lockstep alignment with TBBLUSA to deliver cross-industry technology personnel and execute public assistance frameworks. We serve as the dedicated Technology and Operations Partner supporting high-volume counseling pipelines and community-facing operations, including joint development frameworks under Opportunity #21260612171032 (Student Loan Counseling Services).</p>
                 </div>
 
                 <div class="panel-card">
-                    <span class="sub-label">Forensic Evaluation &amp; Platform Architecture Partner</span>
+                    <span class="sub-label">Forensic Evaluation & Platform Architecture Partner</span>
                     <h3>Koinonia Grace Foundation</h3>
                     <p>Working hand-in-hand to build out secure, cryptographic database environments for vulnerable systems and young adults aging out of care systems. Our collaboration focuses directly on establishing the structural blueprint for RFP #21260602084904 (Human Services - Child Welfare and Juvenile Justice Services), delivering AI-enhanced secure tracking systems and forensic behavioral health data loops.</p>
                 </div>
@@ -528,18 +549,18 @@
             <div class="footer-col">
                 <h4>Corporate Profile</h4>
                 <a href="about/profile.html">About Solomon Kin LLC</a>
-                <a href="about/credentials.html">Certifications &amp; Identifiers</a>
+                <a href="about/credentials.html">Certifications & Identifiers</a>
                 <a href="about/partnerships.html">Strategic Non-Profit Network</a>
             </div>
             <div class="footer-col">
                 <h4>Operating Divisions</h4>
-                <a href="solutions/identity-forensics.html">Identity Verification &amp; Forensics</a>
-                <a href="records-governance/employee-hr.html">Records Keeping &amp; HRIS</a>
+                <a href="solutions/identity-forensics.html">Identity Verification & Forensics</a>
+                <a href="records-governance/employee-hr.html">Records Keeping & HRIS</a>
                 <a href="solutions/behavioral-health.html">Forensic Behavioral Tech</a>
                 <a href="solutions/autonomous-transport.html">Transport Safety Analytics</a>
                 <a href="solutions/student-loans.html">Student Financial Counseling</a>
-                <a href="solutions/it-cybersecurity.html">IT Systems &amp; Cybersecurity</a>
-                <a href="solutions/workforce-hr.html">Workforce Supply &amp; Compliance</a>
+                <a href="solutions/it-cybersecurity.html">IT Systems & Cybersecurity</a>
+                <a href="solutions/workforce-hr.html">Workforce Supply & Compliance</a>
             </div>
             <div class="footer-col">
                 <h4>Asset Leasing</h4>
@@ -547,16 +568,16 @@
                 <a href="leasing/tech-hardware.html">Technology Hardware Assets</a>
             </div>
             <div class="footer-col">
-                <h4>Innovation &amp; Media</h4>
-                <a href="solutions/autonomous-transport.html">Innovation Portfolio Matrix</a>
-                <a href="solutions/autonomous-transport.html">Autonomous Waze Propulsion</a>
-                <a href="solutions/autonomous-transport.html">Terra Automated Logistics</a>
-                <a href="about/profile.html">Media Documentary Vault</a>
-                <a href="about/profile.html">Electronic Press Kit (EPK)</a>
-                <a href="solutions/autonomous-transport.html">TERRA Live Simulation</a>
+                <h4>Innovation & Media</h4>
+                <a href="innovation/projects.html">Innovation Portfolio Matrix</a>
+                <a href="innovation/autonomous-waze.html">Autonomous Waze Propulsion</a>
+                <a href="innovation/terra.html">Terra Automated Logistics</a>
+                <a href="media/documentary-vault.html">Media Documentary Vault</a>
+                <a href="media/press-kit.html">Electronic Press Kit (EPK)</a>
+                <a href="media/terra-simulation.html">TERRA Live Simulation</a>
             </div>
             <div class="footer-col">
-                <h4>Procurement &amp; B2G</h4>
+                <h4>Procurement & B2G</h4>
                 <a href="procurement/capability-statement.html">View Capability Statement</a>
                 <a href="procurement/subcontracting.html">Subcontractor Portal</a>
                 <a href="procurement/japan-branch.html">Japan Branch</a>
@@ -565,12 +586,12 @@
         </div>
 
         <div class="footer-procurement-block">
-            <h4>Federal, State &amp; Municipal Contracting Registrations</h4>
-            <p><strong>Legal Entity:</strong> Solomon Kin LLC (via REALAiID.com) &nbsp;|&nbsp; <strong>Principal Investigator / CTO:</strong> Nehemiah M. Brown</p>
-            <p><strong>Unique Entity ID (UEI):</strong> H8YDYLEK6283 &nbsp;|&nbsp; <strong>EIN:</strong> 82-4565975 &nbsp;|&nbsp; <strong>DUNS:</strong> 145053632 &nbsp;|&nbsp; <strong>SBC ID:</strong> SBC_002678850</p>
+            <h4>Federal, State & Municipal Contracting Registrations</h4>
+            <p><strong>Legal Entity:</strong> Solomon Kin LLC (via REALAiID.com)  |  <strong>Principal Investigator / CTO:</strong> Nehemiah M. Brown</p>
+            <p><strong>Unique Entity ID (UEI):</strong> H8YDYLEK6283  |  <strong>EIN:</strong> 82-4565975  |  <strong>DUNS:</strong> 145053632  |  <strong>SBC ID:</strong> SBC_002678850</p>
             <p><strong>Primary NAICS Classification:</strong> 541512 (Computer Systems Design Services)</p>
             <p><strong>Core Capabilities Mapped:</strong> Enterprise Records Governance | Human Resource Information Systems (HRIS) | Identity Trust Frameworks | Digital Forensics | Heavy Machinery Fleet Leasing</p>
-            <p><strong>System Status:</strong> Active on SAM.gov | Minority Business Enterprise (MBE) Status Verified | Regional Presence: Philadelphia, PA &amp; Japan Operations (registration in preparation)</p>
+            <p><strong>System Status:</strong> Active on SAM.gov | Minority Business Enterprise (MBE) Status Verified | Regional Presence: Philadelphia, PA & Japan Operations (registration in preparation)</p>
         </div>
 
         <div class="footer-bottom">
@@ -590,7 +611,7 @@
             var candidates = [];
             if (fb1) {
                 candidates.push(fb1);
-                candidates.push(fb1.replace(/\.png$/i, '.jpg'));
+                candidates.push('public/' + fb1);
             }
             if (fb2) {
                 candidates.push(fb2);
@@ -599,25 +620,46 @@
             if (step < candidates.length) {
                 img.dataset.step = String(step + 1);
                 img.src = candidates[step];
-            } else {
-                img.style.display = 'none';
             }
         }
 
         var currentSlide = 0;
         var slides = document.querySelectorAll('.hero-slide');
-        var tabs = document.querySelectorAll('.hero-tab-btn');
+        var dots = document.querySelectorAll('.dot');
+        var carouselEl = document.getElementById('heroCarousel');
+        var slideInterval;
 
         function goHero(idx) {
             if (!slides.length) return;
             currentSlide = (idx + slides.length) % slides.length;
             slides.forEach(function(s, i) { s.classList.toggle('active', i === currentSlide); });
-            tabs.forEach(function(t, i) { t.classList.toggle('active', i === currentSlide); });
+            dots.forEach(function(d, i) { d.classList.toggle('active', i === currentSlide); });
+            resetAutoRotate();
         }
 
         function stepHero(delta) {
             goHero(currentSlide + delta);
         }
+
+        function startAutoRotate() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(function() {
+                if (!slides.length) return;
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides.forEach(function(s, i) { s.classList.toggle('active', i === currentSlide); });
+                dots.forEach(function(d, i) { d.classList.toggle('active', i === currentSlide); });
+            }, 5000);
+        }
+
+        function resetAutoRotate() {
+            startAutoRotate();
+        }
+
+        if (carouselEl) {
+            carouselEl.addEventListener('mouseenter', function() { clearInterval(slideInterval); });
+            carouselEl.addEventListener('mouseleave', startAutoRotate);
+        }
+        startAutoRotate();
 
         function toggleMobileMenu() {
             var menu = document.getElementById('navMenu');
