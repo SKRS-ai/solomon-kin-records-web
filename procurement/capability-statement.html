@@ -238,7 +238,7 @@
         .capability-hero { max-width: 1200px; margin: 0 auto; padding: 3.5rem 2rem 3rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; }
         .hero-text { flex: 1; min-width: 280px; }
         .hero-text h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
-        .hero-text p { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--secondary-gray); max-width: 800px; }
+        .hero-text p { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--secondary-gray); max-width: 850px; }
 
         .btn-download { padding: 0.8rem 1.8rem; font-size: 0.95rem; font-weight: 600; background: var(--primary-dark); color: var(--pure-white); border: 1px solid var(--primary-dark); border-radius: 4px; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
         .btn-download:hover { background: #333333; }
@@ -254,6 +254,137 @@
         .bullet-list { list-style: square; padding-left: 1.5rem; color: var(--secondary-gray); }
         .bullet-list li { margin-bottom: 0.6rem; font-size: 1rem; }
         .bullet-list li strong { color: var(--primary-dark); }
+
+        /* Japan Operations Block */
+        .japan-ops-card {
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-dark);
+            border-radius: 4px;
+            background: var(--light-gray);
+            padding: 2rem;
+            margin-bottom: 4rem;
+            scroll-margin-top: 90px;
+        }
+        .japan-ops-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+        .japan-seal-img {
+            width: 96px;
+            height: 96px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: var(--pure-white);
+            border: 1px solid var(--border-color);
+            padding: 4px;
+            flex-shrink: 0;
+        }
+        .japan-ops-title-group h2 {
+            font-size: 1.45rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.35rem;
+        }
+        .japan-status-line {
+            font-family: monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: var(--pure-white);
+            border: 1px solid var(--border-color);
+            padding: 0.25rem 0.6rem;
+            border-radius: 3px;
+            display: inline-block;
+        }
+        .japan-ops-card p {
+            font-size: 0.98rem;
+            color: var(--secondary-gray);
+            margin-bottom: 1.1rem;
+        }
+        .japan-contact-bar {
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        .japan-contact-bar a {
+            text-decoration: underline;
+        }
+
+        /* Executive Leadership & Personnel Cards */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .leader-card {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--pure-white);
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .leader-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.85rem;
+        }
+        .leader-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+        }
+        .leader-role {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--secondary-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .leader-mini-seal {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            padding: 2px;
+            flex-shrink: 0;
+        }
+        .leader-credentials {
+            font-size: 0.86rem;
+            color: var(--secondary-gray);
+            background: var(--light-gray);
+            padding: 0.85rem 1rem;
+            border-radius: 4px;
+            line-height: 1.55;
+        }
+        .leader-credentials a {
+            text-decoration: underline;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        .leader-bio {
+            font-size: 0.94rem;
+            color: var(--secondary-gray);
+            line-height: 1.6;
+        }
+        .leader-future-note {
+            font-size: 0.82rem;
+            font-style: italic;
+            color: var(--secondary-gray);
+        }
 
         /* Expanded Portfolio Category Grid */
         .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
@@ -287,9 +418,9 @@
         .meta-box { border: 1px solid var(--border-color); padding: 2rem; border-radius: 4px; background: var(--light-gray); }
         .meta-box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem; }
         .meta-list { list-style: none; }
-        .meta-list li { font-size: 0.9rem; color: var(--secondary-gray); padding: 0.4rem 0; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-        .meta-list li strong { color: var(--primary-dark); }
-        .meta-list li span { font-family: monospace; font-size: 0.95rem; text-align: right; word-break: break-all; }
+        .meta-list li { font-size: 0.9rem; color: var(--secondary-gray); padding: 0.45rem 0; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+        .meta-list li strong { color: var(--primary-dark); white-space: nowrap; }
+        .meta-list li span { font-family: monospace; font-size: 0.9rem; text-align: right; word-break: break-word; }
 
         /* Global Footer */
         footer { background-color: var(--light-gray); border-top: 1px solid var(--border-color); padding: 4rem 2rem 2rem; font-size: 0.9rem; margin-top: 8rem; }
@@ -307,7 +438,7 @@
         .footer-bottom a { text-decoration: underline; }
 
         @media print {
-            .category-card { break-inside: avoid; }
+            .category-card, .leader-card, .japan-ops-card { break-inside: avoid; }
             .hero-arrows, .hero-selector-bar, .btn-download { display: none; }
             .hero-showcase-frame { height: 320px; }
         }
@@ -402,13 +533,13 @@
                 <button type="button" class="hero-arrow-btn" aria-label="Next Equipment Category" onclick="stepHeroSlide(1)">›</button>
             </div>
 
-            <!-- Slide 01 -> 6a98ded6.png (resolves from subfolder ../ or root ./) -->
+            <!-- Slide 01 -> 6a98ded6.png -->
             <div class="hero-slide active" data-slide="0">
                 <img src="../6a98ded6.png" data-root-src="6a98ded6.png" alt="Class 1 Electric Forklifts and DC Fast EV Charging Infrastructure" onerror="resolveRootImg(this)">
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Division 01 · Material Handling & EV Charging</span>
-                        <span class="hero-pill">RFP #26-152-P · UDOT270061MP-2</span>
+                        <span class="hero-pill">Project #26-152-P · UDOT270061MP-2</span>
                     </div>
                     <h2>Zero-Emission Forklifts & Commercial EVSE Infrastructure</h2>
                     <p>Turnkey fleet leasing and procurement of Class 1 electric forklifts, manlifts, and dock levelers paired with 30kW–350kW DC fast charging, transformer upgrades, civil trenching, and EVITP-certified commissioning.</p>
@@ -459,13 +590,13 @@
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Division 04 · Aviation, Marine, UAS & Port Ops</span>
-                        <span class="hero-pill">Depts. 10–14 · Maritime & Aerial</span>
+                        <span class="hero-pill">U.S. & Japan Operations</span>
                     </div>
                     <h2>Patrol Vessels, Small UAS Drones, Helicopters & Port Ops</h2>
                     <p>Multi-domain sourcing and operational teaming across patrol boats, barges, dredging, port stevedoring (S&RTS), small unmanned aircraft systems (sUAS), utility helicopters, and contracted air charter.</p>
                     <div class="hero-slide-actions">
                         <a href="#cat-04" class="hero-cta-link">Explore Aviation & Marine ↓</a>
-                        <a href="#portfolio-42" class="hero-secondary-link">View 42-Department Matrix →</a>
+                        <a href="#japan-operations" class="hero-secondary-link">Japan Operations →</a>
                     </div>
                 </div>
             </div>
@@ -499,7 +630,7 @@
                     <p>Integrated network switching, cybersecurity, X-ray and weapons detection screening, satcom, SBIR/STTR R&D via REALAiID.com, and scalable healthcare, reentry, and municipal advisory personnel.</p>
                     <div class="hero-slide-actions">
                         <a href="#cat-06" class="hero-cta-link">Explore Tech & Security ↓</a>
-                        <a href="../solutions/identity-forensics.html" class="hero-secondary-link">IDV & Forensics Division →</a>
+                        <a href="#executive-leadership" class="hero-secondary-link">Executive Leadership →</a>
                     </div>
                 </div>
             </div>
@@ -534,11 +665,11 @@
         </div>
     </section>
 
-    <!-- Capability Statement Hero Block -->
+    <!-- Capability Statement Hero Block (Extended per Part 3.3) -->
     <section class="capability-hero">
         <div class="hero-text">
             <h1>Corporate Capability Statement</h1>
-            <p>Solomon Kin LLC is a certified minority-owned prime contractor specializing in advanced high-assurance identity verification, digital forensics, enterprise records governance, and comprehensive heavy machinery and asset leasing logistics.</p>
+            <p>Solomon Kin LLC is a certified minority-owned prime contractor specializing in advanced high-assurance identity verification, digital forensics, enterprise records governance, and comprehensive heavy machinery and asset leasing logistics — operating from its U.S. headquarters in Philadelphia and, through its Japan Operations, supporting U.S. Government equipment supply and facility services in Japan.</p>
         </div>
         <button class="btn-download" onclick="window.print();">Print / Save Statement</button>
     </section>
@@ -558,6 +689,75 @@
                     <li><strong>Enterprise Records Management:</strong> Secure data-vaulting models, permanent tracking of high-security employee rosters, compliance tracking, and automated document lifecycle archiving.</li>
                     <li><strong>Social Services & Human Capital Personnel:</strong> Scalable deployment of case managers, counselors, university bursar/financial specialists, and compliance operators equipped with secure data layers.</li>
                 </ul>
+            </div>
+
+            <!-- NEW BLOCK: JAPAN OPERATIONS (Part 3.2, 5.2, 5.3, 5.4) -->
+            <section class="japan-ops-card" id="japan-operations">
+                <div class="japan-ops-header">
+                    <img src="../solomon-kin-japan-seal.png" data-root-src="solomon-kin-japan-seal.png" alt="Solomon Kin LLC Japan Operations Seal" class="japan-seal-img" onerror="resolveJapanSeal(this)">
+                    <div class="japan-ops-title-group">
+                        <h2>JAPAN OPERATIONS — Solomon Kin LLC</h2>
+                        <span class="japan-status-line">Japan Operations — Solomon Kin, LLC (U.S.). Japan branch office: registration in preparation.</span>
+                    </div>
+                </div>
+
+                <p>Solomon Kin LLC is a U.S. small business with a working presence in Japan. Our model is facilitation backed by presence: the U.S. company contracts, prices, and stands behind every commitment, while our Japan Operations — headed by a Managing Member resident in Japan — provides the local representation, site presence, and partner coordination that U.S. Government work in Japan actually requires.</p>
+
+                <p><strong>Current Japan focus areas:</strong> naval and facility equipment supply, including mobile boat hoists for naval facility operations; facility doors & gates service programs under IDIQ arrangements; and vehicle and industrial equipment supply for U.S. installations in Japan. On the ground, Japan Operations conducts site visits, verifies conditions and specifications first-hand, coordinates delivery and commissioning with OEMs and their Japanese distributors, and connects U.S.-sourced suppliers into a Japan-side delivery network.</p>
+
+                <p>Solomon Kin's Japan branch office registration is in preparation. Until it completes, Japan Operations coordinates and represents while contracts are executed by Solomon Kin, LLC in the United States — the same company, the same SAM.gov registration, the same accountability.</p>
+
+                <p><strong>Recent milestone:</strong> In December 2026, HarborLink Partners — Solomon Kin LLC with REALAiiD, Inc. — was selected for contract negotiations by PhilaPort for the supply of zero-emission electric forklifts and portable EV charging stations (Project #26-152-P), the company's port-equipment model now being extended to Japan.</p>
+
+                <div class="japan-contact-bar">
+                    Japan Operations: <a href="mailto:solomonkinllcjapan@gmail.com">solomonkinllcjapan@gmail.com</a> — Michael Brown, Managing Member & Director of Japan Operations
+                </div>
+            </section>
+
+            <!-- NEW SECTION: EXECUTIVE LEADERSHIP & HUMAN CAPITAL (Part 4.1 & 4.2) -->
+            <div class="capability-section" id="executive-leadership">
+                <h2>Executive Leadership & Human Capital</h2>
+                <p>Solomon Kin, LLC operates as one U.S. limited liability company across two operational fronts—U.S. Headquarters in Philadelphia and Japan Operations—led directly by its Managing Members:</p>
+
+                <div class="leadership-grid">
+                    <!-- 4.1 Nehemiah M. Brown (U.S. Headquarters) -->
+                    <div class="leader-card">
+                        <div class="leader-card-header">
+                            <div>
+                                <h3>Nehemiah M. Brown</h3>
+                                <div class="leader-role">Managing Member & Chief Executive Officer</div>
+                            </div>
+                        </div>
+                        <div class="leader-credentials">
+                            <strong>Solomon Kin, LLC</strong><br>
+                            1880 John F. Kennedy Blvd, Suite 104 PMB 1126, Philadelphia, PA 19103<br>
+                            Office: (267) 326-0268 | Direct Mobile: (817) 839-3217<br>
+                            Email: <a href="mailto:solomonkinllc@gmail.com">solomonkinllc@gmail.com</a><br>
+                            Web: <a href="https://SolomonKinRecords.com" target="_blank" rel="noopener">https://SolomonKinRecords.com</a><br>
+                            UEI: H8YDYLEK6283 | EIN: 82-4565975
+                        </div>
+                        <p class="leader-bio">Founder and chief executive of Solomon Kin LLC; leads the company's federal, state, and municipal contracting, its supplier programs, and its U.S. headquarters in Philadelphia.</p>
+                    </div>
+
+                    <!-- 4.2 Michael Brown (Japan Operations) -->
+                    <div class="leader-card">
+                        <div class="leader-card-header">
+                            <div>
+                                <h3>Michael Brown</h3>
+                                <div class="leader-role">Managing Member & Director of Japan Operations</div>
+                            </div>
+                            <img src="../solomon-kin-japan-seal.png" data-root-src="solomon-kin-japan-seal.png" alt="Japan Operations Seal" class="leader-mini-seal" onerror="resolveJapanSeal(this)">
+                        </div>
+                        <div class="leader-credentials">
+                            <strong>Solomon Kin, LLC — Japan Operations</strong><br>
+                            Email: <a href="mailto:solomonkinllcjapan@gmail.com">solomonkinllcjapan@gmail.com</a><br>
+                            Web: <a href="https://SolomonKinRecords.com" target="_blank" rel="noopener">https://SolomonKinRecords.com</a><br>
+                            Status: Japan branch registration in preparation
+                        </div>
+                        <p class="leader-bio">Michael Brown is a Managing Member of Solomon Kin, LLC and the company's Director of Japan Operations. Resident in Japan, he holds a bachelor's degree in business from a Japanese university and leads Solomon Kin's presence on the ground: local representation at U.S. installations, site visits and first-hand verification, delivery and commissioning coordination, and the Japan-side supplier and partner network that connects U.S.-sourced equipment to the people who install and service it in Japan. He is the company's first structure in Japan — the presence that turns a U.S. small business's commitments into delivered work, in the customer's time zone and the suppliers' language.</p>
+                        <p class="leader-future-note">(Upon completion of the Japan branch registration, Michael Brown will hold the registered title of Representative in Japan.)</p>
+                    </div>
+                </div>
             </div>
 
             <!-- ENHANCED SECTION: Heavy Machinery & Asset Fleet Leasing -->
@@ -727,12 +927,12 @@
                 <h2>Active Solicitation & Proposal Alignments</h2>
                 <p>Our operational architecture is explicitly mapped to fulfill deliverables for current public sector, municipal, and regional opportunities:</p>
 
-                <!-- Original PhilaPort EV Forklift Bid -->
+                <!-- PhilaPort EV Forklift Bid (Updated with exact Part 3.2/Part 6 wording) -->
                 <div class="bid-card">
                     <h3>PhilaPort Electric Forklifts & Chargers</h3>
-                    <div class="bid-tag">RFP #26-152-P</div>
-                    <span class="bid-badge">Dept. 01 — Material Handling</span>
-                    <p>Prime bid execution for the procurement and leasing of zero-emission material handling equipment, featuring Class 1 electric EV forklifts and compatible fast-charging infrastructure for Philadelphia port terminal modernization.</p>
+                    <div class="bid-tag">Project #26-152-P</div>
+                    <span class="bid-badge">Selected for Contract Negotiations (Dec 2026)</span>
+                    <p>In December 2026, HarborLink Partners — Solomon Kin LLC with REALAiiD, Inc. — was selected for contract negotiations by PhilaPort for the supply of zero-emission electric forklifts and portable EV charging stations for Philadelphia port terminal modernization.</p>
                     <a href="../leasing/industrial-machinery.html" class="bid-link">View Heavy Machinery Division →</a>
                 </div>
 
@@ -745,7 +945,7 @@
                     <a href="../leasing/industrial-machinery.html" class="bid-link">View HVAC & Equipment Sub-Portal →</a>
                 </div>
 
-                <!-- Added UDOT EVSE IDIQ Bid -->
+                <!-- UDOT EVSE IDIQ Bid -->
                 <div class="bid-card">
                     <h3>UDOT Statewide EVSE Electrical Contracting IDIQ</h3>
                     <div class="bid-tag">Solicitation #UDOT270061MP-2</div>
@@ -754,7 +954,7 @@
                     <a href="../leasing/industrial-machinery.html" class="bid-link">View EVSE Infrastructure Division →</a>
                 </div>
 
-                <!-- Added Municipal Heavy Fleet & Equipment Bids -->
+                <!-- Municipal Heavy Fleet & Equipment Bids -->
                 <div class="bid-card">
                     <h3>Municipal Heavy Fleet & Vocational Equipment Supply</h3>
                     <div class="bid-tag">IFB F2027067</div>
@@ -765,7 +965,7 @@
                     <a href="../leasing/industrial-machinery.html" class="bid-link">View Fleet & Heavy Equipment Division →</a>
                 </div>
 
-                <!-- Added Public Housing Water Treatment, Millwork & Waterworks -->
+                <!-- Public Housing Water Treatment, Millwork & Waterworks -->
                 <div class="bid-card">
                     <h3>Public Housing & Municipal Water/Facility Systems</h3>
                     <div class="bid-tag">PHA P-005529 / P-005546</div>
@@ -775,7 +975,7 @@
                     <a href="../leasing/industrial-machinery.html" class="bid-link">View Facility & Infrastructure Supply →</a>
                 </div>
 
-                <!-- Original Predictive Safety Analytics Bid -->
+                <!-- Predictive Safety Analytics Bid -->
                 <div class="bid-card">
                     <h3>Predictive Safety Analytics for Transport</h3>
                     <div class="bid-tag">Topic 26-OS1</div>
@@ -796,19 +996,23 @@
 
         </div>
 
-        <!-- Right Column: Hard Corporate Procurement Codes Metadata -->
+        <!-- Right Column: Restated Certifications & Identifiers Sidebar (Part 5.1) -->
         <aside class="metadata-sidebar">
 
             <div class="meta-box">
-                <h3>Core Corporate Data</h3>
+                <h3>Certifications & Identifiers</h3>
                 <ul class="meta-list">
+                    <li><strong>SAM.gov:</strong> <span style="color: green; font-weight: 700;">Active Registration (U.S. & Japan)</span></li>
                     <li><strong>UEI:</strong> <span>H8YDYLEK6283</span></li>
-                    <li><strong>CAGE / EIN:</strong> <span>82-4565975</span></li>
+                    <li><strong>EIN / CAGE:</strong> <span>82-4565975</span></li>
+                    <li><strong>Certifications:</strong> <span>MBE & SBC Certified</span></li>
+                    <li><strong>PA Supplier #:</strong> <span>0000571212</span></li>
                     <li><strong>DUNS:</strong> <span>145053632</span></li>
                     <li><strong>SBC ID:</strong> <span>SBC_002678850</span></li>
-                    <li><strong>Registry Status:</strong> <strong style="color: green;">Active (SAM.gov)</strong></li>
-                    <li><strong>Structure:</strong> <span>Minority-Owned</span></li>
-                    <li><strong>Location:</strong> <span>Philadelphia, PA</span></li>
+                    <li><strong>Primary NAICS:</strong> <span>541512</span></li>
+                    <li><strong>U.S. HQ:</strong> <span>1880 JFK Blvd, Ste 104 PMB 1126, Philadelphia, PA 19103</span></li>
+                    <li><strong>Japan Ops:</strong> <span>Solomon Kin, LLC — Japan Operations (branch office registration in preparation)</span></li>
+                    <li><strong>Japan Contact:</strong> <span>solomonkinllcjapan@gmail.com</span></li>
                 </ul>
             </div>
 
@@ -845,7 +1049,7 @@
 
     </main>
 
-    <!-- Hard Procurement Global Data Footer -->
+    <!-- Hard Procurement Global Data Footer (Restated per Part 5.1) -->
     <footer>
         <div class="footer-grid">
             <div class="footer-col">
@@ -879,11 +1083,11 @@
 
         <div class="footer-procurement-block">
             <h4>Federal, State & Municipal Contracting Registrations</h4>
-            <p><strong>Legal Entity:</strong> Solomon Kin LLC (via REALAiID.com)  |  <strong>Principal Investigator / CTO:</strong> Nehemiah M. Brown</p>
-            <p><strong>Unique Entity ID (UEI):</strong> H8YDYLEK6283  |  <strong>CAGE / EIN:</strong> 82-4565975  |  <strong>DUNS:</strong> 145053632  |  <strong>SBC ID:</strong> SBC_002678850</p>
-            <p><strong>Primary NAICS Classification:</strong> 541512 (Computer Systems Design Services)</p>
-            <p><strong>Core Capabilities Mapped:</strong> Heavy Machinery Fleet Leasing | Enterprise Records Governance | Human Resource Information Systems (HRIS) | Identity Trust Frameworks | Digital Forensics</p>
-            <p><strong>System Status:</strong> Active on SAM.gov | Minority Business Enterprise (MBE) Status Verified | Regional Presence: Philadelphia, PA</p>
+            <p><strong>Legal Entity:</strong> Solomon Kin, LLC (via REALAiID.com)  |  <strong>Managing Member & CEO:</strong> Nehemiah M. Brown  |  <strong>Managing Member & Director of Japan Operations:</strong> Michael Brown</p>
+            <p><strong>Unique Entity ID (UEI):</strong> H8YDYLEK6283  |  <strong>EIN / CAGE:</strong> 82-4565975  |  <strong>PA Supplier #:</strong> 0000571212  |  <strong>DUNS:</strong> 145053632  |  <strong>SBC ID:</strong> SBC_002678850</p>
+            <p><strong>Primary NAICS Classification:</strong> 541512 (Computer Systems Design Services)  |  <strong>Certifications:</strong> MBE & SBC Certified — Minority-Owned Small Business Enterprise</p>
+            <p><strong>U.S. Headquarters:</strong> 1880 John F. Kennedy Blvd, Suite 104 PMB 1126, Philadelphia, PA 19103  |  <strong>Japan Operations:</strong> Solomon Kin, LLC — Japan Operations (branch office registration in preparation) · solomonkinllcjapan@gmail.com</p>
+            <p><strong>System Status:</strong> Active on SAM.gov (single U.S. registration covering U.S. and Japan operations)</p>
         </div>
 
         <div class="footer-bottom">
@@ -914,6 +1118,19 @@
                 return;
             }
             img.parentElement.style.display = 'none';
+        }
+
+        function resolveJapanSeal(img) {
+            var rootFile = img.getAttribute('data-root-src');
+            if (!img.dataset.step) {
+                img.dataset.step = '1';
+                img.src = rootFile;
+            } else if (img.dataset.step === '1') {
+                img.dataset.step = '2';
+                img.src = '../images/' + rootFile;
+            } else {
+                img.style.display = 'none';
+            }
         }
 
         var currentHeroIndex = 0;
