@@ -7,13 +7,14 @@
     <style>
         /* Base Reset & Variables */
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        :root { 
-            --primary-dark: #111111; 
-            --secondary-gray: #444444; 
-            --light-gray: #f5f5f5; 
-            --border-color: #dddddd; 
-            --pure-white: #ffffff; 
+        :root {
+            --primary-dark: #111111;
+            --secondary-gray: #444444;
+            --light-gray: #f5f5f5;
+            --border-color: #dddddd;
+            --pure-white: #ffffff;
         }
+        html { scroll-behavior: smooth; }
         body { background-color: var(--pure-white); color: var(--primary-dark); line-height: 1.6; -webkit-font-smoothing: antialiased; }
         a { text-decoration: none; color: inherit; }
 
@@ -25,7 +26,7 @@
         .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; position: relative; }
         .logo { font-size: 1.35rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2; z-index: 1001; }
         .logo span { font-weight: 400; color: var(--secondary-gray); font-size: 0.9rem; text-transform: none; display: inline-block; }
-        
+
         /* Mobile Menu Toggle Button */
         .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-dark); z-index: 1001; padding: 0.5rem; }
 
@@ -34,79 +35,104 @@
         .nav-item { position: relative; padding: 0.5rem 1rem; }
         .nav-link { font-size: 0.95rem; font-weight: 600; color: var(--secondary-gray); cursor: pointer; user-select: none; transition: color 0.2s; display: flex; align-items: center; gap: 0.25rem; }
         .nav-link:hover { color: var(--primary-dark); }
-        
-        /* Interactive click-activation class for submenus */
+
         .nav-item.open-active .dropdown-menu { display: block; opacity: 1; visibility: visible; }
-        
-        .dropdown-menu { 
-            display: none; position: absolute; top: 100%; left: 0; background: var(--pure-white); 
-            border: 1px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
+
+        .dropdown-menu {
+            display: none; position: absolute; top: 100%; left: 0; background: var(--pure-white);
+            border: 1px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             list-style: none; min-width: 280px; padding: 0.5rem 0; margin-top: 0.5rem; border-radius: 4px;
         }
         .dropdown-menu li a { display: block; padding: 0.6rem 1.2rem; font-size: 0.9rem; color: var(--secondary-gray); font-weight: 500; transition: background 0.2s; }
         .dropdown-menu li a:hover { background-color: var(--light-gray); color: var(--primary-dark); }
 
-        /* Profile Layout */
-        .profile-hero { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem 3rem; border-bottom: 1px solid var(--border-color); }
-        .profile-hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 1.5rem; }
-        .profile-hero p { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--secondary-gray); max-width: 850px; }
+        /* Profile Hero */
+        .profile-hero { max-width: 1200px; margin: 0 auto; padding: 4.5rem 2rem 3rem; border-bottom: 1px solid var(--border-color); }
+        .profile-hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
+        .profile-hero p { font-size: clamp(1.05rem, 2vw, 1.15rem); color: var(--secondary-gray); max-width: 900px; margin-bottom: 1rem; }
+        .profile-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+        .hero-btn-primary { display: inline-block; padding: 0.65rem 1.35rem; font-size: 0.9rem; font-weight: 700; background: var(--primary-dark); color: var(--pure-white); border-radius: 4px; border: 1px solid var(--primary-dark); }
+        .hero-btn-primary:hover { background: #333333; }
+        .hero-btn-secondary { display: inline-block; padding: 0.65rem 1.35rem; font-size: 0.9rem; font-weight: 700; background: var(--light-gray); color: var(--primary-dark); border-radius: 4px; border: 1px solid var(--border-color); }
+        .hero-btn-secondary:hover { background: #ebebeb; }
 
-        .section-container { max-width: 1200px; margin: 5rem auto; padding: 0 2rem; }
-        .section-header { font-size: 2rem; margin-bottom: 1.5rem; }
-        .intro-text { font-size: 1.1rem; color: var(--secondary-gray); margin-bottom: 3rem; max-width: 950px; }
+        /* Main Container */
+        .profile-container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+        .section-block { margin-bottom: 4.5rem; scroll-margin-top: 90px; }
+        .section-block h2 { font-size: 1.6rem; margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.02em; border-bottom: 2px solid var(--primary-dark); padding-bottom: 0.4rem; }
+        .section-block > p { font-size: 1.02rem; color: var(--secondary-gray); margin-bottom: 1.5rem; }
 
-        /* Human Capital Grid Layout */
-        .human-capital-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
-        .capital-card { border: 1px solid var(--border-color); padding: 2.5rem; border-radius: 4px; background: var(--pure-white); }
-        .capital-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.02em; flex-wrap: wrap; }
-        .capital-card h4 { font-size: 0.9rem; color: var(--secondary-gray); font-weight: 600; text-transform: uppercase; margin-bottom: 1rem; letter-spacing: 0.05em; }
-        .capital-card p { color: var(--secondary-gray); font-size: 0.95rem; line-height: 1.6; }
+        /* Executive Leadership & Dual-Front Cards */
+        .leadership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; margin-top: 1.5rem; }
+        .leader-card { border: 1px solid var(--border-color); border-radius: 4px; background: var(--light-gray); padding: 1.75rem; display: flex; flex-direction: column; gap: 0.9rem; }
+        .leader-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.9rem; }
+        .leader-card h3 { font-size: 1.25rem; margin-bottom: 0.2rem; }
+        .leader-title { font-size: 0.88rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--secondary-gray); }
+        .leader-badge { display: inline-block; margin-top: 0.4rem; font-family: monospace; font-size: 0.78rem; font-weight: 700; background: var(--pure-white); border: 1px solid var(--border-color); padding: 0.2rem 0.55rem; border-radius: 3px; color: var(--primary-dark); }
+        .leader-emblems { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+        .leader-seal-img { width: 64px; height: 64px; object-fit: contain; border-radius: 50%; background: var(--pure-white); border: 1px solid var(--border-color); padding: 3px; }
+        .leader-flag-img { width: 76px; height: 48px; object-fit: cover; border-radius: 3px; background: var(--pure-white); border: 1px solid var(--border-color); }
+        .leader-meta { background: var(--pure-white); border: 1px solid var(--border-color); border-radius: 4px; padding: 0.9rem 1rem; font-size: 0.86rem; color: var(--secondary-gray); line-height: 1.55; }
+        .leader-meta a { text-decoration: underline; color: var(--primary-dark); font-weight: 600; }
+        .leader-bio { font-size: 0.95rem; color: var(--secondary-gray); line-height: 1.6; }
+        .leader-note { font-size: 0.82rem; font-style: italic; color: var(--secondary-gray); }
+        .leader-link-row { margin-top: auto; padding-top: 0.5rem; }
+        .inline-underlined-link { font-size: 0.9rem; font-weight: 700; text-decoration: underline; color: var(--primary-dark); }
 
-        /* Subcontracting Capacity Callout */
-        .capacity-block { background-color: var(--light-gray); border-left: 4px solid var(--primary-dark); padding: 2.5rem; border-radius: 4px; margin-top: 4rem; }
-        .capacity-block h3 { font-size: 1.4rem; margin-bottom: 1rem; }
-        .capacity-block p { font-size: 1rem; color: var(--secondary-gray); margin-bottom: 1.5rem; max-width: 900px; }
-        .capacity-block .btn { display: inline-block; padding: 0.8rem 1.8rem; font-size: 0.95rem; font-weight: 600; border-radius: 4px; border: 1px solid var(--primary-dark); cursor: pointer; transition: all 0.2s; background-color: var(--primary-dark); color: var(--pure-white); }
-        .capacity-block .btn:hover { background-color: #333333; }
+        /* Japan Operations & Global Expansion Callout */
+        .global-ops-panel { border: 1px solid var(--border-color); border-left: 4px solid var(--primary-dark); border-radius: 4px; background: var(--light-gray); padding: 2rem; margin-top: 1.75rem; }
+        .global-ops-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); }
+        .global-ops-top h3 { font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        .status-chip { font-family: monospace; font-size: 0.82rem; font-weight: 700; background: var(--pure-white); border: 1px solid var(--border-color); padding: 0.25rem 0.65rem; border-radius: 3px; }
+        .global-ops-panel p { font-size: 0.96rem; color: var(--secondary-gray); margin-bottom: 1rem; }
+        .country-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin-top: 0.75rem; }
+        .country-tag { font-size: 0.83rem; font-weight: 600; background: var(--pure-white); border: 1px solid var(--border-color); padding: 0.3rem 0.7rem; border-radius: 3px; color: var(--primary-dark); }
 
-        /* Production 45-Line Global Footer */
-        footer { background-color: var(--light-gray); border-top: 1px solid var(--border-color); padding: 4rem 2rem 2rem; font-size: 0.9rem; margin-top: 8rem; }
+        /* Six Socioeconomic Pillars Grid */
+        .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .pillar-card { border: 1px solid var(--border-color); border-radius: 4px; padding: 1.75rem; background: var(--pure-white); }
+        .pillar-card h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+        .pillar-sub { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--secondary-gray); margin-bottom: 0.85rem; display: block; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem; }
+        .pillar-card p { font-size: 0.95rem; color: var(--secondary-gray); }
+
+        /* Orchestration & Active Pursuits Box */
+        .orchestration-box { border: 1px solid var(--border-color); border-radius: 4px; padding: 2rem; background: var(--light-gray); margin-top: 1.5rem; }
+        .orchestration-box p { font-size: 0.98rem; color: var(--secondary-gray); margin-bottom: 1rem; }
+        .updates-list { list-style: square; padding-left: 1.5rem; color: var(--secondary-gray); margin-bottom: 1.5rem; }
+        .updates-list li { margin-bottom: 0.55rem; font-size: 0.95rem; }
+        .updates-list li strong { color: var(--primary-dark); }
+        .btn-portal { display: inline-block; padding: 0.75rem 1.5rem; font-size: 0.92rem; font-weight: 700; background: var(--primary-dark); color: var(--pure-white); border-radius: 4px; }
+        .btn-portal:hover { background: #333333; }
+
+        /* Global Footer */
+        footer { background-color: var(--light-gray); border-top: 1px solid var(--border-color); padding: 4rem 2rem 2rem; font-size: 0.9rem; margin-top: 6rem; }
         .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; }
         .footer-col h4 { font-size: 1rem; margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 0.05em; }
         .footer-col a { display: block; color: var(--secondary-gray); margin-bottom: 0.6rem; font-size: 0.85rem; transition: color 0.2s; }
         .footer-col a:hover { color: var(--primary-dark); }
-        
+
         .footer-procurement-block { max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid var(--border-color); color: var(--secondary-gray); }
         .footer-procurement-block h4 { color: var(--primary-dark); font-size: 1rem; margin-bottom: 0.8rem; text-transform: uppercase; }
         .footer-procurement-block p { font-size: 0.85rem; margin-bottom: 0.5rem; line-height: 1.5; }
-        
+
         .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: var(--secondary-gray); }
         .footer-bottom div { display: flex; gap: 1rem; }
         .footer-bottom a { text-decoration: underline; }
 
-        /* Responsive Design Rules - Viewport Adjustments */
         @media (max-width: 991px) {
             .menu-toggle { display: block; }
             .nav-container { padding: 1rem 1.5rem; }
-            
-            .nav-menu { 
-                display: none; position: absolute; top: 100%; left: 0; width: 100%; 
+            .nav-menu {
+                display: none; position: absolute; top: 100%; left: 0; width: 100%;
                 background: var(--pure-white); border-bottom: 1px solid var(--border-color);
                 flex-direction: column; align-items: stretch; padding: 1rem 0; max-height: 75vh; overflow-y: auto;
             }
             .nav-menu.active { display: flex; }
             .nav-item { padding: 0.5rem 1.5rem; }
             .nav-link { justify-content: space-between; padding: 0.5rem 0; width: 100%; }
-            
-            /* Mobile Dropdown Layout Transitions */
             .nav-item.open-active .dropdown-menu { display: block; position: static; box-shadow: none; border: none; padding-left: 1rem; width: 100%; margin-top: 0.25rem; }
-            
-            .profile-hero { padding: 4rem 1.5rem 2rem; }
-            .section-container { margin: 3.5rem auto; padding: 0 1.5rem; }
-            .human-capital-grid { gap: 1.5rem; }
-            .capital-card { padding: 1.75rem; }
-            .capacity-block { padding: 1.75rem; }
-            footer { padding: 3rem 1.5rem 1.5rem; margin-top: 5rem; }
+            .profile-hero, .profile-container { padding-left: 1.5rem; padding-right: 1.5rem; }
+            footer { padding: 3rem 1.5rem 1.5rem; }
         }
 
         @media (max-width: 480px) {
@@ -127,8 +153,8 @@
                     <span class="nav-link">About Us ▾</span>
                     <ul class="dropdown-menu">
                         <li><a href="profile.html">Corporate Profile & Personnel</a></li>
-                        <li><a href="credentials.html">Certifications & Identifiers</a></li>
-                        <li><a href="partnerships.html">Strategic Non-Profit Network</a></li>
+                        <li><a href="../about/credentials.html">Certifications & Identifiers</a></li>
+                        <li><a href="../about/partnerships.html">Strategic Non-Profit Network</a></li>
                     </ul>
                 </li>
                 <li class="nav-item" onclick="toggleDropdown(this, event)">
@@ -162,73 +188,168 @@
         </nav>
     </header>
 
-    <!-- Profile Hero Block -->
+    <!-- Corporate Profile Hero -->
     <section class="profile-hero">
         <h1>Corporate Profile & Human Capital</h1>
-        <p>Solomon Kin LLC maintains a uniquely well-rounded institutional footprint. By integrating operational disciplines across advanced tech sectors, fiscal management, and heavy infrastructure, our team provides sovereign agencies with a highly versatile, single-source prime contractor model.</p>
+        <p>Solomon Kin LLC USA maintains a uniquely well-rounded institutional footprint. By integrating operational disciplines across advanced tech sectors, fiscal management, and heavy infrastructure, our team provides sovereign agencies with a highly versatile, single-source prime contractor model.</p>
+        <p>Operating from our U.S. headquarters in Philadelphia alongside our Japan Operations, Solomon Kin LLC bridges domestic public-sector contracting with on-the-ground representation in Japan and cross-border international deal coordination.</p>
+        <div class="profile-hero-actions">
+            <a href="#leadership-profile" class="hero-btn-primary">Executive Leadership ↓</a>
+            <a href="../procurement/capability-statement.html#japan-operations" class="hero-btn-secondary">Japan Operations Profile →</a>
+            <a href="../procurement/capability-statement.html" class="hero-btn-secondary">Full Capability Statement →</a>
+        </div>
     </section>
 
-    <!-- Core Cross-Industry Capabilities Detail -->
-    <main class="section-container">
-        <h2 class="section-header">Cross-Industry Operational Matrix</h2>
-        <p class="intro-text">Our core strength lies in our personnel. Solomon Kin LLC fields internal domain experts across six vital socioeconomic pillars, allowing us to manage large-scale civic projects, audit tracking flows, and deploy secure technical infrastructures simultaneously.</p>
-        
-        <div class="human-capital-grid">
-            
-            <div class="capital-card">
-                <h3>💻 IT & Cybersecurity</h3>
-                <h4>Information Science & Architecture</h4>
-                <p>Rooted in our high-assurance identity background (via REALAiID.com), our technical leaders possess deep expertise in zero-trust data loops, biometric integrity, and cryptographic content provenance. We engineer advanced platforms that secure personal records and data pathways for municipal and social programs.</p>
+    <main class="profile-container">
+
+        <!-- Executive Leadership & Human Capital -->
+        <section class="section-block" id="leadership-profile">
+            <h2>Executive Leadership & Human Capital</h2>
+            <p>One U.S. limited liability company, two operational fronts—Solomon Kin LLC USA in Philadelphia and Japan Operations—supported by cross-border international deal coordination across multiple countries:</p>
+
+            <div class="leadership-grid">
+                <!-- Nehemiah M. Brown -> Solomon Kin LLC USA -->
+                <article class="leader-card">
+                    <div class="leader-top">
+                        <div>
+                            <h3>Nehemiah M. Brown</h3>
+                            <div class="leader-title">Managing Member & Chief Executive Officer</div>
+                            <span class="leader-badge">Solomon Kin LLC USA</span>
+                        </div>
+                        <div class="leader-emblems">
+                            <img src="../solomonkinllcusaflag.png" data-root-src="solomonkinllcusaflag.png" data-alt-ext="solomonkinllcusaflag.jpg" alt="Solomon Kin LLC USA Flag" class="leader-flag-img" onerror="resolveFlagImg(this)">
+                            <img src="../Solomon_Kin _SealUS.png" data-root-src="Solomon_Kin _SealUS.png" data-alt-ext="Solomon_Kin _SealUS.jpg" alt="Solomon Kin LLC USA Seal" class="leader-seal-img" onerror="resolveSealImg(this)">
+                        </div>
+                    </div>
+                    <div class="leader-meta">
+                        <strong>Solomon Kin LLC USA</strong><br>
+                        1880 John F. Kennedy Blvd, Suite 104 PMB 1126, Philadelphia, PA 19103<br>
+                        Office: (267) 326-0268 | Direct Mobile: (817) 839-3217<br>
+                        Email: <a href="mailto:solomonkinllc@gmail.com">solomonkinllc@gmail.com</a><br>
+                        Web: <a href="https://SolomonKinRecords.com" target="_blank" rel="noopener">https://SolomonKinRecords.com</a><br>
+                        UEI: H8YDYLEK6283 | EIN: 82-4565975
+                    </div>
+                    <p class="leader-bio">Founder and chief executive of Solomon Kin LLC USA; leads the company's federal, state, and municipal contracting, its supplier programs, and its U.S. headquarters in Philadelphia.</p>
+                </article>
+
+                <!-- Michael Brown -> Japan Operations & International Relations / Deals -->
+                <article class="leader-card">
+                    <div class="leader-top">
+                        <div>
+                            <h3>Michael Brown</h3>
+                            <div class="leader-title">Managing Member & Director of Japan Operations</div>
+                            <span class="leader-badge">Japan Operations & Intl. Deals</span>
+                        </div>
+                        <div class="leader-emblems">
+                            <img src="../solomonkinllcjapanflag.png" data-root-src="solomonkinllcjapanflag.png" data-alt-ext="solomonkinllcjapanflag.jpg" alt="Solomon Kin LLC Japan Flag" class="leader-flag-img" onerror="resolveFlagImg(this)">
+                            <img src="../solomon_kin_Japan1.png" data-root-src="solomon_kin_Japan1.png" data-alt-ext="solomon_kin_Japan1.jpg" alt="Solomon Kin LLC Japan Seal" class="leader-seal-img" onerror="resolveSealImg(this)">
+                        </div>
+                    </div>
+                    <div class="leader-meta">
+                        <strong>Solomon Kin, LLC — Japan Operations</strong><br>
+                        Email: <a href="mailto:solomonkinllcjapan@gmail.com">solomonkinllcjapan@gmail.com</a><br>
+                        Web: <a href="https://SolomonKinRecords.com" target="_blank" rel="noopener">https://SolomonKinRecords.com</a><br>
+                        Status: Japan branch registration in preparation
+                    </div>
+                    <p class="leader-bio">Michael Brown is a Managing Member of Solomon Kin, LLC and the company's Director of Japan Operations. Resident in Japan, he holds a bachelor's degree in business from a Japanese university and leads Solomon Kin's presence on the ground: local representation at U.S. installations, site visits and first-hand verification, delivery and commissioning coordination, and the Japan-side supplier and partner network that connects U.S.-sourced equipment to the people who install and service it in Japan. Beyond direct Japan execution, his responsibilities extend into cross-border international relations and international deal support across Solomon Kin's global opportunity pipeline. He is the company's first structure in Japan — the presence that turns a U.S. small business's commitments into delivered work, in the customer's time zone and the suppliers' language.</p>
+                    <p class="leader-note">(Upon completion of the Japan branch registration, Michael Brown will hold the registered title of Representative in Japan.)</p>
+                    <div class="leader-link-row">
+                        <a href="../procurement/capability-statement.html#japan-operations" class="inline-underlined-link">Open Japan Operations Block on Capability Statement →</a>
+                    </div>
+                </article>
             </div>
 
-            <div class="capital-card">
-                <h3>🏦 Bursar & Higher-Ed Finance</h3>
-                <h4>Institutional Financial Operations</h4>
-                <p>Our team includes university-level financial specialists well-versed in complex tracking structures, bursar ledger reconciliation, and student loan compliance models. This background directly supports our collaborative counseling initiatives, ensuring rigorous audit readiness for municipal financial counseling programs.</p>
+            <!-- Japan Operations Link & International Deal Countries -->
+            <div class="global-ops-panel" id="international-reach">
+                <div class="global-ops-top">
+                    <h3>Japan Link & International Deal Footprint</h3>
+                    <span class="status-chip">Japan Operations — Solomon Kin, LLC (U.S.). Japan branch office: registration in preparation.</span>
+                </div>
+                <p>Solomon Kin LLC is a single U.S. limited liability company with one active SAM.gov registration covering both U.S. and Japan operations. Japan Operations focuses on naval and facility equipment supply (including mobile boat hoists for naval facility operations), facility doors & gates service programs under IDIQ arrangements, and vehicle and industrial equipment supply for U.S. installations in Japan, while supporting international relations and multi-country deal coordination across our broader pipeline.</p>
+                <p><strong>Countries & International Regions in Our Deal List:</strong></p>
+                <ul class="country-tags">
+                    <li class="country-tag">United States (U.S. HQ & Public Procurement)</li>
+                    <li class="country-tag">Japan (Japan Operations & U.S. Installations)</li>
+                    <li class="country-tag">Canada (Aviation, Charter & Supply)</li>
+                    <li class="country-tag">New Zealand (Marine & Field Equipment)</li>
+                    <li class="country-tag">Turkey (Transit & Rail Vehicles)</li>
+                    <li class="country-tag">India (Metro & Transit Rolling Stock)</li>
+                    <li class="country-tag">Panama (Regional Logistics & Maritime)</li>
+                    <li class="country-tag">NATO & Overseas Defense / Maritime Sites</li>
+                </ul>
             </div>
+        </section>
 
-            <div class="capital-card">
-                <h3>🚔 Law Enforcement</h3>
-                <h4>Forensic Investigations & Data Chain of Custody</h4>
-                <p>Bringing disciplined chain-of-custody protocols from the public safety sector, our team applies investigative methodologies to digital forensic auditing and behavioral health evaluation tracking. This cross-training guarantees absolute integrity for child welfare data storage and predictive safety logging frames.</p>
+        <!-- Cross-Industry Operational Matrix -->
+        <section class="section-block">
+            <h2>Cross-Industry Operational Matrix</h2>
+            <p>Our core strength lies in our personnel. Solomon Kin LLC fields internal domain experts across six vital socioeconomic pillars, allowing us to manage large-scale civic projects, audit tracking flows, and deploy secure technical infrastructures simultaneously.</p>
+
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <h3>💻 IT & Cybersecurity</h3>
+                    <span class="pillar-sub">Information Science & Architecture</span>
+                    <p>Rooted in our high-assurance identity background (via REALAiID.com), our technical leaders possess deep expertise in zero-trust data loops, biometric integrity, and cryptographic content provenance. We engineer advanced platforms that secure personal records and data pathways for municipal and social programs.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <h3>🏦 Bursar & Higher-Ed Finance</h3>
+                    <span class="pillar-sub">Institutional Financial Operations</span>
+                    <p>Our team includes university-level financial specialists well-versed in complex tracking structures, bursar ledger reconciliation, and student loan compliance models. This background directly supports our collaborative counseling initiatives, ensuring rigorous audit readiness for municipal financial counseling programs.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <h3>🚔 Law Enforcement</h3>
+                    <span class="pillar-sub">Forensic Investigations & Data Chain of Custody</span>
+                    <p>Bringing disciplined chain-of-custody protocols from the public safety sector, our team applies investigative methodologies to digital forensic auditing and behavioral health evaluation tracking. This cross-training guarantees absolute integrity for child welfare data storage and predictive safety logging frames.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <h3>🏗️ Construction Logistics</h3>
+                    <span class="pillar-sub">Civic Infrastructure & Fleet Deployments</span>
+                    <p>Combining field experience in heavy construction management with structural oversight, our infrastructure wing manages site build-outs, asset tracking, and heavy industrial machinery leasing options. This allows us to fulfill multi-layered contracts requiring both digital architecture and physical hardware installation.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <h3>📜 Theology & Organizational Ethics</h3>
+                    <span class="pillar-sub">Rights, Compliance & Human Rights Frameworks</span>
+                    <p>Our unique integration of ethical, theological, and human rights frameworks directly drives our community outreach programs. We specialize in corporate responsibility training, labor rights compliance tracking, and programmatic alignment for complex human services delivery platforms.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <h3>📊 Professional Accounting</h3>
+                    <span class="pillar-sub">Fiscal Governance & Audit Compliance</span>
+                    <p>Backed by strict financial reporting and corporate accounting mechanics, we ensure all project management pipelines meet rigorous municipal, state, and federal grant tracing standards. We specialize in managing fluid financial records loops for multiple operating tiers and subcontractors simultaneously.</p>
+                </div>
             </div>
+        </section>
 
-            <div class="capital-card">
-                <h3>🏗️ Construction Logistics</h3>
-                <h4>Civic Infrastructure & Fleet Deployments</h4>
-                <p>Combining field experience in heavy construction management with structural oversight, our infrastructure wing manages site build-outs, asset tracking, and heavy industrial machinery leasing options. This allows us to fulfill multi-layered contracts requiring both digital architecture and physical hardware installation.</p>
+        <!-- Agile Subcontractor Orchestration, New Deals & Non-Japan Updates -->
+        <section class="section-block">
+            <h2>Agile Subcontractor Orchestration & Recent Pursuits</h2>
+            <div class="orchestration-box">
+                <p>Because of our multi-faceted backgrounds, Solomon Kin LLC operates as a highly capable prime contractor. We maintain an intensive internal framework for sourcing, vetting, and managing highly specialized subcontractors across diverse job sites. From heavy machine operators to advanced AI software engineers, our human capital infrastructure ensures personal responsibility training, technical literacy compliance, and active labor rights tracking across all joint operations.</p>
+
+                <ul class="updates-list">
+                    <li><strong>PhilaPort Zero-Emission Equipment Milestone (Project #26-152-P):</strong> In December 2026, HarborLink Partners — Solomon Kin LLC with REALAiiD, Inc. — was selected for contract negotiations by PhilaPort for the supply of zero-emission electric forklifts and portable EV charging stations, extending our port-equipment model toward Japan.</li>
+                    <li><strong>Expanded U.S. Equipment & Facility Pipeline:</strong> Active sourcing and teaming across EVSE electrical contracting (<code>UDOT270061MP-2</code>), vocational fleet and heavy equipment supply (including 4,000-gallon water trucks under <code>IFB F2027067</code>), and municipal/public housing infrastructure and water/facility programs (including PHA <code>P-005529</code> and <code>P-005546</code>).</li>
+                    <li><strong>Japan Operations Coordination:</strong> Active ground-level representation, site verification, and OEM/distributor coordination in Japan while Solomon Kin, LLC contracts are executed from the United States under our existing SAM.gov registration.</li>
+                </ul>
+
+                <a href="../procurement/subcontracting.html" class="btn-portal">Access Subcontractor Portal</a>
             </div>
+        </section>
 
-            <div class="capital-card">
-                <h3>📜 Theology & Organizational Ethics</h3>
-                <h4>Rights, Compliance & Human Rights Frameworks</h4>
-                <p>Our unique integration of ethical, theological, and human rights frameworks directly drives our community outreach programs. We specialize in corporate responsibility training, labor rights compliance tracking, and programmatic alignment for complex human services delivery platforms.</p>
-            </div>
-
-            <div class="capital-card">
-                <h3>📊 Professional Accounting</h3>
-                <h4>Fiscal Governance & Audit Compliance</h4>
-                <p>Backed by strict financial reporting and corporate accounting mechanics, we ensure all project management pipelines meet rigorous municipal, state, and federal grant tracing standards. We specialize in managing fluid financial records loops for multiple operating tiers and subcontractors simultaneously.</p>
-            </div>
-
-        </div>
-
-        <!-- Project Management & Subcontracting Strength Block -->
-        <div class="capacity-block">
-            <h3>Agile Subcontractor Orchestration & Human Resources</h3>
-            <p>Because of our multi-faceted backgrounds, Solomon Kin LLC operates as a highly capable prime contractor. We maintain an intensive internal framework for sourcing, vetting, and managing highly specialized subcontractors across diverse job sites. From heavy machine operators to advanced AI software engineers, our human capital infrastructure ensures personal responsibility training, technical literacy compliance, and active labor rights tracking across all joint operations.</p>
-            <a href="../procurement/subcontracting.html" class="btn">Access Subcontractor Portal</a>
-        </div>
     </main>
 
-    <!-- Hard Procurement Global Data Footer -->
+    <!-- Global Footer -->
     <footer>
         <div class="footer-grid">
             <div class="footer-col">
                 <h4>Corporate Profile</h4>
                 <a href="profile.html">About Solomon Kin LLC</a>
-                <a href="credentials.html">Certifications & Identifiers</a>
-                <a href="partnerships.html">Strategic Non-Profit Network</a>
+                <a href="../about/credentials.html">Certifications & Identifiers</a>
+                <a href="../about/partnerships.html">Strategic Non-Profit Network</a>
             </div>
             <div class="footer-col">
                 <h4>Operating Divisions</h4>
@@ -254,15 +375,15 @@
 
         <div class="footer-procurement-block">
             <h4>Federal, State & Municipal Contracting Registrations</h4>
-            <p><strong>Legal Entity:</strong> Solomon Kin LLC (via REALAiID.com) &nbsp;|&nbsp; <strong>Principal Investigator / CTO:</strong> Nehemiah M. Brown</p>
-            <p><strong>Unique Entity ID (UEI):</strong> H8YDYLEK6283 &nbsp;|&nbsp; <strong>EIN:</strong> 82-4565975 &nbsp;|&nbsp; <strong>DUNS:</strong> 145053632 &nbsp;|&nbsp; <strong>SBC ID:</strong> SBC_002678850</p>
-            <p><strong>Primary NAICS Classification:</strong> 541512 (Computer Systems Design Services)</p>
-            <p><strong>Core Capabilities Mapped:</strong> Enterprise Records Governance | Human Resource Information Systems (HRIS) | Identity Trust Frameworks | Digital Forensics | Heavy Machinery Fleet Leasing</p>
-            <p><strong>System Status:</strong> Active on SAM.gov | Minority Business Enterprise (MBE) Status Verified | Regional Presence: Philadelphia, PA</p>
+            <p><strong>Legal Entity:</strong> Solomon Kin LLC USA (via REALAiID.com)  |  <strong>Managing Member & CEO:</strong> Nehemiah M. Brown  |  <strong>Managing Member & Director of Japan Operations:</strong> Michael Brown</p>
+            <p><strong>Unique Entity ID (UEI):</strong> H8YDYLEK6283  |  <strong>EIN / CAGE:</strong> 82-4565975  |  <strong>PA Supplier #:</strong> 0000571212  |  <strong>DUNS:</strong> 145053632  |  <strong>SBC ID:</strong> SBC_002678850</p>
+            <p><strong>Primary NAICS Classification:</strong> 541512 (Computer Systems Design Services)  |  <strong>Certifications:</strong> MBE & SBC Certified — Minority-Owned Small Business Enterprise</p>
+            <p><strong>U.S. Headquarters:</strong> 1880 John F. Kennedy Blvd, Suite 104 PMB 1126, Philadelphia, PA 19103  |  <strong>Japan Operations:</strong> Solomon Kin, LLC — Japan Operations (branch office registration in preparation) · solomonkinllcjapan@gmail.com</p>
+            <p><strong>System Status:</strong> Active on SAM.gov (single U.S. registration covering U.S. and Japan operations)</p>
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 Solomon Kin LLC. All Rights Reserved. Executive Directives executed via REALAiID.com.</p>
+            <p>© 2026 Solomon Kin LLC. All Rights Reserved. Executive Directives executed via REALAiID.com.</p>
             <div>
                 <a href="../privacy-policy.html">Privacy Policy</a>
                 <a href="../terms-of-service.html">Terms of Procurement</a>
@@ -270,8 +391,49 @@
         </div>
     </footer>
 
-    <!-- Logic Engine for Cross-Device Interface Click Mechanics -->
     <script>
+        function resolveSealImg(img) {
+            var rootFile = img.getAttribute('data-root-src');
+            var altExt = img.getAttribute('data-alt-ext');
+            var step = parseInt(img.dataset.step || '0', 10);
+            var candidates = [
+                rootFile,
+                './' + rootFile,
+                'public/' + rootFile,
+                '../public/' + rootFile
+            ];
+            if (altExt) {
+                candidates.push(altExt, './' + altExt, 'public/' + altExt, '../public/' + altExt);
+            }
+            if (step < candidates.length) {
+                img.dataset.step = String(step + 1);
+                img.src = candidates[step];
+            } else {
+                img.style.display = 'none';
+            }
+        }
+
+        function resolveFlagImg(img) {
+            var rootFile = img.getAttribute('data-root-src');
+            var altExt = img.getAttribute('data-alt-ext');
+            var step = parseInt(img.dataset.step || '0', 10);
+            var candidates = [
+                '../public/' + rootFile,
+                'public/' + rootFile,
+                rootFile,
+                './' + rootFile
+            ];
+            if (altExt) {
+                candidates.push('../public/' + altExt, 'public/' + altExt, altExt, './' + altExt);
+            }
+            if (step < candidates.length) {
+                img.dataset.step = String(step + 1);
+                img.src = candidates[step];
+            } else {
+                img.style.display = 'none';
+            }
+        }
+
         function toggleMobileMenu() {
             var menu = document.getElementById('navMenu');
             menu.classList.toggle('active');
@@ -279,16 +441,13 @@
 
         function toggleDropdown(element, event) {
             if (event.target.tagName === 'A') return;
-            
             event.preventDefault();
             event.stopPropagation();
-            
+
             var isActive = element.classList.contains('open-active');
-            
             document.querySelectorAll('.nav-item').forEach(function(item) {
                 item.classList.remove('open-active');
             });
-            
             if (!isActive) {
                 element.classList.add('open-active');
             }
