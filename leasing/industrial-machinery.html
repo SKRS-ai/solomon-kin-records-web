@@ -7,12 +7,12 @@
     <style>
         /* Base Reset & Variables */
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        :root { 
-            --primary-dark: #111111; 
-            --secondary-gray: #444444; 
-            --light-gray: #f5f5f5; 
-            --border-color: #dddddd; 
-            --pure-white: #ffffff; 
+        :root {
+            --primary-dark: #111111;
+            --secondary-gray: #444444;
+            --light-gray: #f5f5f5;
+            --border-color: #dddddd;
+            --pure-white: #ffffff;
         }
         html { scroll-behavior: smooth; }
         body { background-color: var(--pure-white); color: var(--primary-dark); line-height: 1.6; -webkit-font-smoothing: antialiased; }
@@ -26,7 +26,7 @@
         .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; position: relative; }
         .logo { font-size: 1.35rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2; z-index: 1001; }
         .logo span { font-weight: 400; color: var(--secondary-gray); font-size: 0.9rem; text-transform: none; display: inline-block; }
-        
+
         /* Mobile Menu Toggle Button */
         .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-dark); z-index: 1001; padding: 0.5rem; }
 
@@ -35,20 +35,19 @@
         .nav-item { position: relative; padding: 0.5rem 1rem; }
         .nav-link { font-size: 0.95rem; font-weight: 600; color: var(--secondary-gray); cursor: pointer; user-select: none; transition: color 0.2s; display: flex; align-items: center; gap: 0.25rem; }
         .nav-link:hover { color: var(--primary-dark); }
-        
-        /* Interactive click-activation class for submenus */
+
         .nav-item.open-active .dropdown-menu { display: block; opacity: 1; visibility: visible; }
-        
-        .dropdown-menu { 
-            display: none; position: absolute; top: 100%; left: 0; background: var(--pure-white); 
-            border: 1px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
-            list-style: none; min-width: 280px; padding: 0.5rem 0; margin-top: 0.5rem; border-radius: 4px;
+
+        .dropdown-menu {
+            display: none; position: absolute; top: 100%; left: 0; background: var(--pure-white);
+            border: 1px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            list-style: none; min-width: 280px; padding: 0.5rem 0; margin-top: 0.5rem; border-radius: 4px; z-index: 1005;
         }
         .dropdown-menu li a { display: block; padding: 0.6rem 1.2rem; font-size: 0.9rem; color: var(--secondary-gray); font-weight: 500; transition: background 0.2s; }
         .dropdown-menu li a:hover { background-color: var(--light-gray); color: var(--primary-dark); }
 
-        /* Stylized Industrial Machinery Hero Showcase */
-        .equipment-hero { max-width: 1200px; margin: 2.5rem auto 0; padding: 0 2rem; }
+        /* Auto-Rotating Machinery Showcase Hero */
+        .equipment-hero { max-width: 1200px; margin: 2.25rem auto 0; padding: 0 2rem; }
         .hero-showcase-frame {
             position: relative;
             width: 100%;
@@ -56,19 +55,16 @@
             border: 1px solid var(--border-color);
             border-radius: 6px 6px 0 0;
             overflow: hidden;
-            background: #1a1a1a;
+            background: #141414;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
         }
         .hero-slide {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.45s ease, visibility 0.45s ease;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
         }
         .hero-slide.active {
             opacity: 1;
@@ -82,19 +78,16 @@
             object-fit: cover;
             object-position: center;
             display: block;
-            filter: brightness(0.9);
+            filter: brightness(0.88);
         }
         .hero-slide-overlay {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, rgba(12, 12, 12, 0.92) 0%, rgba(12, 12, 12, 0.7) 52%, rgba(12, 12, 12, 0.16) 100%);
+            inset: 0;
+            background: linear-gradient(90deg, rgba(12, 12, 12, 0.92) 0%, rgba(12, 12, 12, 0.72) 55%, rgba(12, 12, 12, 0.16) 100%);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: 2.75rem 3rem;
+            padding: 2.5rem 3rem;
             color: var(--pure-white);
             z-index: 2;
         }
@@ -103,7 +96,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 0.6rem;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.8rem;
         }
         .hero-pill {
             font-family: monospace;
@@ -114,23 +107,22 @@
             background: rgba(255, 255, 255, 0.14);
             border: 1px solid rgba(255, 255, 255, 0.28);
             color: var(--pure-white);
-            padding: 0.25rem 0.65rem;
+            padding: 0.24rem 0.65rem;
             border-radius: 3px;
-            backdrop-filter: blur(4px);
         }
         .hero-slide-overlay h2 {
             color: var(--pure-white);
             font-size: clamp(1.5rem, 3vw, 2.2rem);
             line-height: 1.18;
-            margin-bottom: 0.75rem;
-            max-width: 660px;
+            margin-bottom: 0.7rem;
+            max-width: 680px;
         }
         .hero-slide-overlay p {
             color: rgba(255, 255, 255, 0.88);
             font-size: 0.98rem;
             line-height: 1.55;
-            max-width: 620px;
-            margin-bottom: 1.35rem;
+            max-width: 640px;
+            margin-bottom: 1.25rem;
         }
         .hero-slide-actions {
             display: flex;
@@ -171,11 +163,11 @@
             background: rgba(255, 255, 255, 0.2);
         }
 
-        /* Hero Navigation Controls & Category Selector Strip */
+        /* Hero Controls & Selector Strip */
         .hero-arrows {
             position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
+            top: 1.35rem;
+            right: 1.35rem;
             z-index: 5;
             display: flex;
             gap: 0.5rem;
@@ -184,8 +176,8 @@
             width: 38px;
             height: 38px;
             border-radius: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            background: rgba(17, 17, 17, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            background: rgba(17, 17, 17, 0.7);
             color: var(--pure-white);
             font-size: 1rem;
             font-weight: 700;
@@ -205,7 +197,7 @@
             overflow: hidden;
         }
         .hero-tab {
-            padding: 0.85rem 0.95rem;
+            padding: 0.85rem 0.9rem;
             border: none;
             border-right: 1px solid var(--border-color);
             background: transparent;
@@ -224,9 +216,9 @@
         }
         .hero-tab-num {
             font-family: monospace;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
-            opacity: 0.72;
+            opacity: 0.75;
         }
         .hero-tab-title {
             font-size: 0.82rem;
@@ -237,44 +229,45 @@
         /* Division Title Hero Layout */
         .leasing-hero { max-width: 1200px; margin: 0 auto; padding: 3.5rem 2rem 3rem; border-bottom: 1px solid var(--border-color); }
         .leasing-hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 1.25rem; }
-        .leasing-hero p { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--secondary-gray); max-width: 850px; margin-bottom: 1.5rem; }
+        .leasing-hero p { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--secondary-gray); max-width: 880px; margin-bottom: 1.5rem; }
         .hero-action-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
-        .hero-btn-dark { display: inline-block; padding: 0.7rem 1.45rem; background: var(--primary-dark); color: var(--pure-white); font-size: 0.9rem; font-weight: 700; border-radius: 4px; border: 1px solid var(--primary-dark); }
+        .hero-btn-dark { display: inline-block; padding: 0.72rem 1.5rem; background: var(--primary-dark); color: var(--pure-white); font-size: 0.9rem; font-weight: 700; border-radius: 4px; border: 1px solid var(--primary-dark); }
         .hero-btn-dark:hover { background: #333333; }
-        .hero-btn-light { display: inline-block; padding: 0.7rem 1.45rem; background: var(--light-gray); color: var(--primary-dark); font-size: 0.9rem; font-weight: 700; border-radius: 4px; border: 1px solid var(--border-color); }
-        .hero-btn-light:hover { background: #ebebeb; }
+        .hero-btn-light { display: inline-block; padding: 0.72rem 1.5rem; background: var(--light-gray); color: var(--primary-dark); font-size: 0.9rem; font-weight: 700; border-radius: 4px; border: 1px solid var(--border-color); }
+        .hero-btn-light:hover { background: #eaeaea; }
 
-        .content-container { max-width: 1200px; margin: 5rem auto; padding: 0 2rem; display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; }
-        
-        /* Inventory Layout */
+        /* Main Two-Column Content Grid Below Hero */
+        .content-container { max-width: 1200px; margin: 4.5rem auto; padding: 0 2rem; display: grid; grid-template-columns: 2fr 1fr; gap: 3.5rem; align-items: start; }
+
         .main-content { min-width: 0; }
-        .main-content h2 { font-size: 1.8rem; margin-bottom: 1.5rem; }
-        .main-content p { font-size: 1.05rem; color: var(--secondary-gray); margin-bottom: 2.25rem; }
-        
-        .fleet-category { margin-bottom: 3.5rem; scroll-margin-top: 90px; }
-        .fleet-category h3 { font-size: 1.4rem; margin-bottom: 1rem; border-bottom: 2px solid var(--primary-dark); padding-bottom: 0.3rem; }
-        .fleet-category > p { font-size: 1rem; margin-bottom: 1.25rem; }
-        
-        .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1.5rem; border-radius: 4px; }
+        .main-content > h2 { font-size: 1.8rem; margin-bottom: 1.1rem; }
+        .main-content > p { font-size: 1.02rem; color: var(--secondary-gray); margin-bottom: 2.5rem; }
+
+        .fleet-category { margin-bottom: 3.25rem; scroll-margin-top: 90px; }
+        .fleet-category h3 { font-size: 1.35rem; margin-bottom: 0.85rem; border-bottom: 2px solid var(--primary-dark); padding-bottom: 0.35rem; }
+        .fleet-category > p { font-size: 0.98rem; color: var(--secondary-gray); margin-bottom: 1.15rem; }
+
+        .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1.25rem; border: 1px solid var(--border-color); border-radius: 4px; }
         .fleet-table { width: 100%; border-collapse: collapse; min-width: 520px; }
-        .fleet-table th, .fleet-table td { padding: 0.85rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border-color); font-size: 0.93rem; vertical-align: top; }
+        .fleet-table th, .fleet-table td { padding: 0.82rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border-color); font-size: 0.93rem; vertical-align: top; }
+        .fleet-table tr:last-child td { border-bottom: none; }
         .fleet-table th { background: var(--light-gray); font-weight: 700; color: var(--primary-dark); }
         .fleet-table td strong { color: var(--primary-dark); }
 
         /* Solicitation & Bid Alignment Cards */
-        .solicitations-section { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--border-color); scroll-margin-top: 90px; }
-        .solicitations-section h3 { font-size: 1.45rem; margin-bottom: 0.75rem; }
-        .solicitations-section > p { font-size: 1rem; color: var(--secondary-gray); margin-bottom: 1.5rem; }
+        .solicitations-section { margin-top: 3rem; padding-top: 2.25rem; border-top: 1px solid var(--border-color); scroll-margin-top: 90px; }
+        .solicitations-section h3 { font-size: 1.45rem; margin-bottom: 0.65rem; }
+        .solicitations-section > p { font-size: 0.98rem; color: var(--secondary-gray); margin-bottom: 1.5rem; }
         .bill-card { border: 1px solid var(--border-color); border-radius: 4px; padding: 1.5rem 1.75rem; margin-bottom: 1.25rem; background: var(--pure-white); scroll-margin-top: 90px; }
-        .bill-card-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+        .bill-card-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.55rem; }
         .bill-card h4 { font-size: 1.12rem; }
         .bill-code { font-family: monospace; font-size: 0.82rem; font-weight: 700; background: var(--light-gray); border: 1px solid var(--border-color); padding: 0.2rem 0.55rem; border-radius: 3px; }
-        .bill-card p { font-size: 0.93rem; color: var(--secondary-gray); margin-bottom: 0.65rem; }
+        .bill-card p { font-size: 0.93rem; color: var(--secondary-gray); margin-bottom: 0.6rem; }
         .bill-specs { font-size: 0.86rem; color: var(--primary-dark); font-weight: 600; margin-bottom: 0; }
 
         /* Compliance Framework Notice */
-        .compliance-callout { background-color: var(--light-gray); border-left: 4px solid var(--primary-dark); padding: 2rem; border-radius: 4px; margin-top: 3rem; }
-        .compliance-callout h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .compliance-callout { background-color: var(--light-gray); border-left: 4px solid var(--primary-dark); padding: 2rem; border-radius: 4px; margin-top: 2.5rem; }
+        .compliance-callout h4 { font-size: 1.12rem; margin-bottom: 0.6rem; }
         .compliance-callout p { font-size: 0.95rem; color: var(--secondary-gray); margin-bottom: 0.75rem; }
         .compliance-callout p:last-child { margin-bottom: 0; }
 
@@ -282,41 +275,41 @@
         .specs-sidebar { display: flex; flex-direction: column; gap: 2rem; }
         .spec-box { border: 1px solid var(--border-color); padding: 2rem; border-radius: 4px; background: var(--pure-white); }
         .spec-box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem; }
+        .spec-box p { font-size: 0.9rem; color: var(--secondary-gray); margin-bottom: 1rem; }
         .spec-box ul { list-style: none; }
         .spec-box ul li { font-size: 0.88rem; color: var(--secondary-gray); padding: 0.55rem 0; border-bottom: 1px solid var(--light-gray); display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
         .spec-box ul li:last-child { border-bottom: none; padding-bottom: 0; }
         .spec-box ul li strong { color: var(--primary-dark); white-space: nowrap; }
         .spec-box ul li span { text-align: right; }
+        .sidebar-cta-btn { display: block; width: 100%; text-align: center; padding: 0.78rem 1.25rem; background: var(--primary-dark); color: var(--pure-white); font-size: 0.9rem; font-weight: 700; border-radius: 4px; margin-top: 0.5rem; }
+        .sidebar-cta-btn:hover { background: #333333; }
 
         /* Production Global Footer */
-        footer { background-color: var(--light-gray); border-top: 1px solid var(--border-color); padding: 4rem 2rem 2rem; font-size: 0.9rem; margin-top: 8rem; }
+        footer { background-color: var(--light-gray); border-top: 1px solid var(--border-color); padding: 4rem 2rem 2rem; font-size: 0.9rem; margin-top: 7rem; }
         .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; }
         .footer-col h4 { font-size: 1rem; margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 0.05em; }
         .footer-col a { display: block; color: var(--secondary-gray); margin-bottom: 0.6rem; font-size: 0.85rem; transition: color 0.2s; }
         .footer-col a:hover { color: var(--primary-dark); }
-        
+
         .footer-procurement-block { max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid var(--border-color); color: var(--secondary-gray); }
         .footer-procurement-block h4 { color: var(--primary-dark); font-size: 1rem; margin-bottom: 0.8rem; text-transform: uppercase; }
         .footer-procurement-block p { font-size: 0.85rem; margin-bottom: 0.5rem; line-height: 1.5; }
-        
+
         .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: var(--secondary-gray); }
         .footer-bottom div { display: flex; gap: 1rem; }
         .footer-bottom a { text-decoration: underline; }
 
-        @media (max-width: 991px) { 
+        @media (max-width: 991px) {
             .menu-toggle { display: block; }
             .nav-container { padding: 1rem 1.5rem; }
-            
-            .nav-menu { 
-                display: none; position: absolute; top: 100%; left: 0; width: 100%; 
+            .nav-menu {
+                display: none; position: absolute; top: 100%; left: 0; width: 100%;
                 background: var(--pure-white); border-bottom: 1px solid var(--border-color);
                 flex-direction: column; align-items: stretch; padding: 1rem 0; max-height: 75vh; overflow-y: auto;
             }
             .nav-menu.active { display: flex; }
             .nav-item { padding: 0.5rem 1.5rem; }
             .nav-link { justify-content: space-between; padding: 0.5rem 0; width: 100%; }
-            
-            /* Responsive Dropdown Actions */
             .nav-item.open-active .dropdown-menu { display: block; position: static; box-shadow: none; border: none; padding-left: 1rem; width: 100%; margin-top: 0.25rem; }
 
             .equipment-hero { padding: 0 1.5rem; margin-top: 1.5rem; }
@@ -325,11 +318,11 @@
             .hero-selector-bar { grid-template-columns: repeat(2, 1fr); }
             .hero-tab { border-bottom: 1px solid var(--border-color); }
 
-            .content-container { grid-template-columns: 1fr; gap: 3rem; padding: 0 1.5rem; margin: 3.5rem auto; } 
+            .content-container { grid-template-columns: 1fr; gap: 3rem; padding: 0 1.5rem; margin: 3.5rem auto; }
             .leasing-hero { padding: 2.5rem 1.5rem 2rem; }
             footer { padding: 3rem 1.5rem 1.5rem; margin-top: 5rem; }
         }
-        
+
         @media (max-width: 480px) {
             .hero-showcase-frame { height: 450px; }
             .footer-bottom { flex-direction: column; text-align: center; align-items: center; }
@@ -385,24 +378,24 @@
         </nav>
     </header>
 
-    <!-- Stylized Interactive Heavy Machinery & Fleet Hero Showcase -->
+    <!-- Auto-Rotating Industrial Machinery & Fleet Hero Showcase -->
     <section class="equipment-hero" aria-label="Heavy Machinery and Fleet Leasing Showcase">
         <div class="hero-showcase-frame" id="machineryHeroFrame">
             <div class="hero-arrows">
-                <button type="button" class="hero-arrow-btn" aria-label="Previous Equipment Category" onclick="stepHeroSlide(-1)">‹</button>
-                <button type="button" class="hero-arrow-btn" aria-label="Next Equipment Category" onclick="stepHeroSlide(1)">›</button>
+                <button type="button" class="hero-arrow-btn" aria-label="Previous Slide" onclick="stepHeroSlide(-1)">‹</button>
+                <button type="button" class="hero-arrow-btn" aria-label="Next Slide" onclick="stepHeroSlide(1)">›</button>
             </div>
 
-            <!-- Slide 01 -> 7bbae2c2.jpeg (Staged Multi-Asset Fleet) -->
+            <!-- Slide 01 -> Heavymachinery.png -->
             <div class="hero-slide active" data-slide="0">
-                <img src="../7bbae2c2.jpeg" data-root-src="7bbae2c2.jpeg" alt="Electric Forklift, 60-Ton Portable Chiller, and 4,000-Gallon Municipal Water Truck" onerror="resolveRootImg(this)">
+                <img src="../Heavymachinery.png" data-root-src="Heavymachinery.png" alt="Electric Forklift, Portable Chiller, and Municipal Tank Truck Staged on Yard" onerror="resolveRootImg(this)">
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Asset Leasing · NAICS 532412 · PSC W038</span>
                         <span class="hero-pill">Turnkey Fleet & Equipment Staging</span>
                     </div>
-                    <h2>Multi-Tier Heavy Machinery, HVAC & Vocational Fleet Leasing</h2>
-                    <p>Rapid-deployment dry leases and FOB Destination municipal supply spanning electric forklifts, 60-ton portable chillers, 4,000-gallon water trucks, and heavy earthmoving equipment—backed by telematics audit loops.</p>
+                    <h2>Multi-Tier Heavy Machinery, Chiller & Fleet Leasing</h2>
+                    <p>Rapid-deployment dry leases and FOB Destination municipal supply spanning electric forklifts, 60-ton portable chillers, specialty tankers, and heavy construction hardware.</p>
                     <div class="hero-slide-actions">
                         <a href="#fleet-inventory" class="hero-cta-link">View Fleet Schedules ↓</a>
                         <a href="#solicitation-matrix" class="hero-secondary-link">Solicitation Alignments →</a>
@@ -410,16 +403,16 @@
                 </div>
             </div>
 
-            <!-- Slide 02 -> 6a98ded6.png (EV Forklifts & EVSE Chargers) -->
+            <!-- Slide 02 -> 6a98ded666.png -->
             <div class="hero-slide" data-slide="1">
-                <img src="../6a98ded6.png" data-root-src="6a98ded6.png" alt="Class 1 Electric Forklifts and Fast EVSE Charging Stations" onerror="resolveRootImg(this)">
+                <img src="../6a98ded666.png" data-root-src="6a98ded666.png" alt="Class 1 Electric Forklift Connected to Commercial EV Charging Station" onerror="resolveRootImg(this)">
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Zero-Emission Material Handling & EVSE</span>
                         <span class="hero-pill">Project #26-152-P · UDOT270061MP-2 · PennBid #258845</span>
                     </div>
                     <h2>Class 1 Electric Forklifts & Commercial EVSE Charging Hubs</h2>
-                    <p>Zero-emission Yale and Toyota electric forklift fleets paired with portable fast chargers, 30kW–600kW DCFC charging infrastructure, transformer upgrades, civil trenching, and EVITP-certified commissioning.</p>
+                    <p>Zero-emission electric forklift fleets paired with portable fast chargers, 30kW–600kW DCFC charging infrastructure, transformer upgrades, civil trenching, and EVITP-certified commissioning.</p>
                     <div class="hero-slide-actions">
                         <a href="#cat-material-handling" class="hero-cta-link">Material Handling Specs ↓</a>
                         <a href="#bid-philaport" class="hero-secondary-link">PhilaPort & EVSE Bids →</a>
@@ -427,15 +420,15 @@
                 </div>
             </div>
 
-            <!-- Slide 03 -> 963a39e6.j.png (Excavators, Skid Steers & Water Trucks) -->
+            <!-- Slide 03 -> 963a39e6.jer.png -->
             <div class="hero-slide" data-slide="2">
-                <img src="../963a39e6.j.png" data-root-src="963a39e6.j.png" alt="Hydraulic Excavators, Skid Steer Loaders, and 4,000-Gallon Water Trucks" onerror="resolveRootImg(this)">
+                <img src="../963a39e6.jer.png" data-root-src="963a39e6.jer.png" alt="Hydraulic Excavator, Skid Steer Loader, and 4,000-Gallon Municipal Water Truck" onerror="resolveRootImg(this)">
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Earthmoving & Municipal Vocational Fleets</span>
                         <span class="hero-pill">IFB F2027067 · F2027065 · F2027068 · MontCo #6622</span>
                     </div>
-                    <h2>Excavators, Skid Steers, Haulers & 4,000-Gal Water Trucks</h2>
+                    <h2>Excavators, Skid Steers & 4,000-Gal Water Trucks</h2>
                     <p>Full-spectrum public works and civil construction equipment including compact excavators, skid steer/track loaders, highway boom mowers, multi-axle dump/haul trucks, and 4,000-gallon commercial water trucks.</p>
                     <div class="hero-slide-actions">
                         <a href="#cat-earthmoving" class="hero-cta-link">Earthmoving & Fleet Specs ↓</a>
@@ -444,9 +437,9 @@
                 </div>
             </div>
 
-            <!-- Slide 04 -> 71ba04e8.png (60-Ton Portable Chiller & Rotary Compressor) -->
+            <!-- Slide 04 -> 71ba04e8343.png -->
             <div class="hero-slide" data-slide="3">
-                <img src="../71ba04e8.png" data-root-src="71ba04e8.png" alt="60-Ton Portable Industrial Chiller and Rotary Air Compressor" onerror="resolveRootImg(this)">
+                <img src="../71ba04e8343.png" data-root-src="71ba04e8343.png" alt="60-Ton Portable Industrial Chiller Unit and Enclosed Power/Compressor System" onerror="resolveRootImg(this)">
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Industrial Climate Control & Site Power</span>
@@ -461,9 +454,9 @@
                 </div>
             </div>
 
-            <!-- Slide 05 -> 95aee1be.jpeg (Marine Mobile Boat Hoists & Port Lifting) -->
+            <!-- Slide 05 -> 34e564536t4.png -->
             <div class="hero-slide" data-slide="4">
-                <img src="../95aee1be.jpeg" data-root-src="95aee1be.jpeg" alt="Heavy-Duty Marine Mobile Boat Hoist at Naval Port Terminal" onerror="resolveRootImg(this)">
+                <img src="../34e564536t4.png" data-root-src="34e564536t4.png" alt="Marine Mobile Boat Hoist Lifting Patrol Vessel at Port Terminal" onerror="resolveRootImg(this)">
                 <div class="hero-slide-overlay">
                     <div class="hero-slide-meta">
                         <span class="hero-pill">Naval, Port & Japan Operations Equipment</span>
@@ -480,3 +473,433 @@
         </div>
 
         <!-- Category Quick-Switch Tabs -->
+        <div class="hero-selector-bar" role="tablist" aria-label="Select Machinery Category">
+            <button type="button" class="hero-tab active" data-tab="0" onclick="setHeroSlide(0)">
+                <span class="hero-tab-num">01 / STAGED FLEET</span>
+                <span class="hero-tab-title">Full Machinery & Fleet</span>
+            </button>
+            <button type="button" class="hero-tab" data-tab="1" onclick="setHeroSlide(1)">
+                <span class="hero-tab-num">02 / EV & EVSE</span>
+                <span class="hero-tab-title">EV Forklifts & Chargers</span>
+            </button>
+            <button type="button" class="hero-tab" data-tab="2" onclick="setHeroSlide(2)">
+                <span class="hero-tab-num">03 / CIVIL & TRUCKS</span>
+                <span class="hero-tab-title">Earthmoving & Water Trucks</span>
+            </button>
+            <button type="button" class="hero-tab" data-tab="3" onclick="setHeroSlide(3)">
+                <span class="hero-tab-num">04 / HVAC & POWER</span>
+                <span class="hero-tab-title">60-Ton Chillers & Power</span>
+            </button>
+            <button type="button" class="hero-tab" data-tab="4" onclick="setHeroSlide(4)">
+                <span class="hero-tab-num">05 / PORT & JAPAN</span>
+                <span class="hero-tab-title">Boat Hoists & Terminal Ops</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Division Title Hero Block -->
+    <section class="leasing-hero">
+        <h1>Heavy Machinery & Industrial Equipment Leasing</h1>
+        <p>Providing compliant, commercial equipment leasing and fleet supply models built for large-scale municipal logistics, port terminals, light civil construction projects, naval/defense facilities, and fast field mobilizations across the U.S. and Japan.</p>
+        <div class="hero-action-row">
+            <a href="#solicitation-matrix" class="hero-btn-dark">View Solicitation & Bid Specs ↓</a>
+            <a href="../procurement/capability-statement.html" class="hero-btn-light">Capability Statement →</a>
+            <a href="../procurement/subcontracting.html" class="hero-btn-light">Subcontractor Portal →</a>
+        </div>
+    </section>
+
+    <!-- Main Inventory Framework Below Hero -->
+    <main class="content-container" id="fleet-inventory">
+
+        <!-- Left Column: Core Fleet Configurations & Solicitation Detail -->
+        <div class="main-content">
+            <h2>Procurement-Compliant Asset Leasing</h2>
+            <p>Solomon Kin LLC offers a robust fleet management model engineered specifically for government agencies and prime contractors. Our leasing frameworks operate with complete audit transparency, allowing municipal departments, port authorities, and installation operators to rapidly scale physical job site capabilities while keeping full tracking oversight.</p>
+
+            <div class="fleet-category" id="cat-earthmoving">
+                <h3>🏗️ Earthmoving & Job Site Machinery</h3>
+                <p>High-capacity machinery optimized for site clearing, excavation work, culvert and structural material transport, and regional infrastructure modernizations.</p>
+                <div class="table-responsive">
+                    <table class="fleet-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Equipment Class</th>
+                                <th style="width: 30%;">Capacity Scope</th>
+                                <th style="width: 30%;">Lease Availability</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Hydraulic Compact Excavators</strong></td>
+                                <td>3.5 to 8 Metric Tons</td>
+                                <td>Short / Long Term Short Notice</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Skid Steer & Track Loaders</strong></td>
+                                <td>Rated Operating Cap: 2k - 3.5k lbs</td>
+                                <td>Fulfillment Ready</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Backhoe Loaders</strong></td>
+                                <td>Dig Depth: 14' - 17'</td>
+                                <td>Contract Allocation Only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Boom Mower Tractors & Compactors</strong></td>
+                                <td>Right-of-Way Reach & Trench/Soil Compaction</td>
+                                <td>Contract Allocation Only</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="fleet-category" id="cat-material-handling">
+                <h3>📦 Material Handling & Industrial Logistics</h3>
+                <p>Industrial handling hardware built for warehouse supply loops, zero-emission maritime terminal setups, and heavy payload staging fields.</p>
+                <div class="table-responsive">
+                    <table class="fleet-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Equipment Class</th>
+                                <th style="width: 30%;">Capacity Scope</th>
+                                <th style="width: 30%;">Lease Availability</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Class 1 Electric & Industrial Forklifts</strong></td>
+                                <td>5,000 to 15,000 lbs lift cap (Yale / Toyota / EV)</td>
+                                <td>Fulfillment Ready</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rough Terrain Telehandlers</strong></td>
+                                <td>Reach: 19' - 55' | Cap: Up to 10k lbs</td>
+                                <td>Contract Allocation Only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Scissor & Articulating Boom Lifts</strong></td>
+                                <td>Working Height: 26' - 65'</td>
+                                <td>Short / Long Term</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Marine Mobile Boat Hoists & Cranes</strong></td>
+                                <td>Naval & Port Vessel / Dock Lifting</td>
+                                <td>Contract Allocation Only</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="fleet-category" id="cat-hvac-power">
+                <h3>❄️ Industrial HVAC, Power & EVSE Charging Systems</h3>
+                <p>Temporary industrial climate control, backup power, and electric vehicle supply equipment (EVSE) deployed with commissioning and logistics support.</p>
+                <div class="table-responsive">
+                    <table class="fleet-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Equipment Class</th>
+                                <th style="width: 30%;">Capacity Scope</th>
+                                <th style="width: 30%;">Lease Availability</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Portable Industrial Chillers</strong></td>
+                                <td>60-Ton Chiller Systems + Coil & Refrigerant Care</td>
+                                <td>Short / Long Term</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Commercial & Portable EVSE Chargers</strong></td>
+                                <td>30kW–600kW Level 2 & DC Fast Charging + EVITP</td>
+                                <td>Contract Allocation Only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rotary Air Compressors & Generators</strong></td>
+                                <td>Job-Site Air, Switchgear & Standby Power</td>
+                                <td>Fulfillment Ready</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="fleet-category" id="cat-vocational-fleets">
+                <h3>🚛 Municipal & Vocational Fleet Vehicles</h3>
+                <p>Specialty trucks and municipal fleet units staged for public works, water hauling, waste management, and installation operations.</p>
+                <div class="table-responsive">
+                    <table class="fleet-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Equipment Class</th>
+                                <th style="width: 30%;">Capacity Scope</th>
+                                <th style="width: 30%;">Lease Availability</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Commercial Water Trucks</strong></td>
+                                <td>4,000-Gallon Tank Capacity · FOB Destination</td>
+                                <td>Contract Allocation Only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Multi-Axle Haul / Dump & Refuse Trucks</strong></td>
+                                <td>Heavy Aggregate, Civil Spoils & Compactor Fleets</td>
+                                <td>Contract Allocation Only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Transit & Vocational Fleet Units</strong></td>
+                                <td>Municipal & Installation Fleet Leasing / Supply</td>
+                                <td>Short / Long Term</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Detailed Solicitation & Bid Alignment Breakdown -->
+            <div class="solicitations-section" id="solicitation-matrix">
+                <h3>📋 Detailed Solicitation & Bid Alignment Specifications</h3>
+                <p>Granular equipment, compliance, and delivery parameters mapped across active municipal, port, naval, state, and international equipment pursuits:</p>
+
+                <div class="bill-card" id="bid-philaport">
+                    <div class="bill-card-header">
+                        <h4>PhilaPort Zero-Emission Electric Forklifts & Portable Chargers</h4>
+                        <span class="bill-code">Project #26-152-P</span>
+                    </div>
+                    <p>Selected for contract negotiations in December 2026 via HarborLink Partners (Solomon Kin LLC with REALAiiD, Inc.) for zero-emission Class 1 electric forklifts and portable EV charging stations supporting Philadelphia port terminal modernization.</p>
+                    <p class="bill-specs">Deliverables: Class 1 EV Forklifts · Portable Fast-Charging Units · Port Terminal Commissioning & Service Support</p>
+                </div>
+
+                <div class="bill-card" id="bid-norfolk">
+                    <div class="bill-card-header">
+                        <h4>Norfolk Naval Shipyard 60-Ton Chiller Rental & Logistics</h4>
+                        <span class="bill-code">Solicitation #N4215827QC002</span>
+                    </div>
+                    <p>Leasing and round-trip transport of industrial-grade 60-Ton portable chiller systems for federal maritime and shipyard infrastructure, including coil maintenance, refrigerant compliance, and military-base access protocols.</p>
+                    <p class="bill-specs">Deliverables: 60-Ton Chiller Units · Round-Trip Freight · Preventive Maintenance & Base Security Compliance</p>
+                </div>
+
+                <div class="bill-card">
+                    <div class="bill-card-header">
+                        <h4>UDOT Statewide EVSE Electrical Contracting IDIQ</h4>
+                        <span class="bill-code">Solicitation #UDOT270061MP-2</span>
+                    </div>
+                    <p>Statewide multiple-award IDIQ scope covering commercial EV charging hardware installation, electrical panel and transformer upgrades, civil trenching, parking stall restoration, and EVITP-certified commissioning.</p>
+                    <p class="bill-specs">Deliverables: Commercial EVSE Hardware · Panel/Transformer Upgrades · Trenching & EVITP Commissioning</p>
+                </div>
+
+                <div class="bill-card" id="bid-municipal-fleet">
+                    <div class="bill-card-header">
+                        <h4>Municipal Heavy Fleet & Vocational Equipment Supply</h4>
+                        <span class="bill-code">IFB F2027067 · F2027065 · F2027068</span>
+                    </div>
+                    <p>Turnkey municipal procurement and FOB Destination delivery of 4,000-gallon water trucks, skid steer loaders, multi-axle haul trucks, and highway boom mower attachments for county public works and road maintenance fleets.</p>
+                    <p class="bill-specs">Deliverables: 4,000-Gal Water Trucks · Skid Steers & Haulers · Boom Mowers & FOB Destination Delivery</p>
+                </div>
+
+                <div class="bill-card">
+                    <div class="bill-card-header">
+                        <h4>Public Housing & Municipal Facility / Waterworks Equipment</h4>
+                        <span class="bill-code">PHA P-005529 · P-005546 · ITB 27-0092</span>
+                    </div>
+                    <p>Multi-site municipal and public housing supply covering commercial HVAC water treatment programs, BABA-compliant cabinetry and countertops, municipal fire hydrants, and industrial waste compaction systems.</p>
+                    <p class="bill-specs">Deliverables: HVAC Water Treatment · BABA Millwork & Countertops · Fire Hydrants & Industrial Compactors</p>
+                </div>
+
+                <div class="bill-card">
+                    <div class="bill-card-header">
+                        <h4>Regional EVSE / NEVI P3, Civil & Japan Operations Scope</h4>
+                        <span class="bill-code">PennBid #258845 · MontCo #6622 · Japan Ops</span>
+                    </div>
+                    <p>Covers 600kW EVSE / NEVI charging hubs (PennBid #258845), culvert and civil infrastructure (Montgomery County #6622), and Japan Operations coordination (naval mobile boat hoists, facility doors & gates IDIQs, and installation equipment supply; branch registration in preparation).</p>
+                    <p class="bill-specs">Deliverables: 600kW DCFC Hubs · Culverts & Civil Works · Japan On-Site Verification & OEM/Distributor Alignment</p>
+                </div>
+            </div>
+
+            <!-- Integrated Safety and Data Assurance Component -->
+            <div class="compliance-callout">
+                <h4>Systemic Identity & HR Compliance Security</h4>
+                <p>Unlike traditional equipment brokerages, Solomon Kin LLC bridges physical hardware deployment with deep technological security. All machine assets are logged within our <strong>Enterprise Records Governance</strong> network. Furthermore, when leasing equipment alongside our human capital pools, our <strong>Workforce Supply</strong> group guarantees that all field operators possess certified background checks, comprehensive training matrices, and complete labor rights tracking loops.</p>
+                <p>For international equipment and facility work in Japan, Solomon Kin, LLC (U.S.) executes contracts under our active SAM.gov registration while Japan Operations handles local representation, site verification, and OEM/Japanese distributor coordination.</p>
+            </div>
+        </div>
+
+        <!-- Right Column: Contract Metadata Mapping -->
+        <aside class="specs-sidebar">
+
+            <div class="spec-box">
+                <h3>Primary Procurement Codes</h3>
+                <ul>
+                    <li><strong>NAICS 532412:</strong> <span>Construction Machinery Rental</span></li>
+                    <li><strong>NAICS 541512:</strong> <span>Primary · Systems Design</span></li>
+                    <li><strong>NAICS 541611:</strong> <span>Project Mgmt. Consulting</span></li>
+                    <li><strong>PSC W038:</strong> <span>Lease/Rental Construction Equip.</span></li>
+                </ul>
+            </div>
+
+            <div class="spec-box">
+                <h3>Leasing & Entity Parameters</h3>
+                <ul>
+                    <li><strong>Frameworks:</strong> <span>Dry Lease & Contract Supply</span></li>
+                    <li><strong>Audit Loop:</strong> <span>Telematics Asset Tracking</span></li>
+                    <li><strong>Compliance:</strong> <span>SAM.gov Active (UEI: H8YDYLEK6283)</span></li>
+                    <li><strong>EIN / PA Supplier:</strong> <span>82-4565975 · #0000571212</span></li>
+                    <li><strong>Logistics Radius:</strong> <span>U.S. Regional Hubs & Japan Ops</span></li>
+                </ul>
+            </div>
+
+            <div class="spec-box">
+                <h3>Fleet & Teaming Desk</h3>
+                <p>Need equipment availability, dry-lease terms, or OEM/EPC teaming for an active solicitation?</p>
+                <a href="../contact.html" class="sidebar-cta-btn">Request Fleet / Bid Quote →</a>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- Hard Procurement Global Data Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Corporate Profile</h4>
+                <a href="../about/profile.html">About Solomon Kin LLC</a>
+                <a href="../about/credentials.html">Certifications & Identifiers</a>
+                <a href="../about/partnerships.html">Strategic Non-Profit Network</a>
+            </div>
+            <div class="footer-col">
+                <h4>Operating Divisions</h4>
+                <a href="../solutions/identity-forensics.html">Identity Verification & Forensics</a>
+                <a href="../records-governance/employee-hr.html">Records Keeping & HRIS</a>
+                <a href="../solutions/behavioral-health.html">Forensic Behavioral Tech</a>
+                <a href="../solutions/autonomous-transport.html">Transport Safety Analytics</a>
+                <a href="../solutions/student-loans.html">Student Financial Counseling</a>
+                <a href="../solutions/it-cybersecurity.html">IT Systems & Cybersecurity</a>
+                <a href="../solutions/workforce-hr.html">Workforce Supply & Compliance</a>
+            </div>
+            <div class="footer-col">
+                <h4>Asset Leasing</h4>
+                <a href="industrial-machinery.html">Heavy Machinery Rental</a>
+                <a href="tech-hardware.html">Technology Hardware Assets</a>
+            </div>
+            <div class="footer-col">
+                <h4>Procurement & B2G</h4>
+                <a href="../procurement/capability-statement.html">View Capability Statement</a>
+                <a href="../procurement/subcontracting.html">Subcontractor Portal</a>
+                <a href="../procurement/japan-branch.html">Japan Branch</a>
+                <a href="../contact.html">Submit B2G Inquiry</a>
+            </div>
+        </div>
+
+        <div class="footer-procurement-block">
+            <h4>Federal, State & Municipal Contracting Registrations</h4>
+            <p><strong>Legal Entity:</strong> Solomon Kin LLC USA (via REALAiID.com)  |  <strong>Managing Member & CEO:</strong> Nehemiah M. Brown  |  <strong>Managing Member & Director of Japan Operations:</strong> Michael Brown</p>
+            <p><strong>Unique Entity ID (UEI):</strong> H8YDYLEK6283  |  <strong>EIN / CAGE:</strong> 82-4565975  |  <strong>PA Supplier #:</strong> 0000571212  |  <strong>DUNS:</strong> 145053632  |  <strong>SBC ID:</strong> SBC_002678850</p>
+            <p><strong>Primary NAICS Classification:</strong> 541512 (Computer Systems Design Services)  |  <strong>Certifications:</strong> MBE & SBC Certified — Minority-Owned Small Business Enterprise</p>
+            <p><strong>U.S. Headquarters:</strong> 1880 John F. Kennedy Blvd, Suite 104 PMB 1126, Philadelphia, PA 19103  |  <strong>Japan Operations:</strong> Solomon Kin, LLC — Japan Operations (branch office registration in preparation) · solomonkinllcjapan@gmail.com</p>
+            <p><strong>System Status:</strong> Active on SAM.gov (single U.S. registration covering U.S. and Japan operations)</p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Solomon Kin LLC. All Rights Reserved. Executive Directives executed via REALAiID.com.</p>
+            <div>
+                <a href="../privacy-policy.html">Privacy Policy</a>
+                <a href="../terms-of-service.html">Terms of Procurement</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logic Engine for Auto-Rotating Hero, Navigation & Dropdowns -->
+    <script>
+        function resolveRootImg(img) {
+            var rootFile = img.getAttribute('data-root-src');
+            if (!rootFile) return;
+            var step = parseInt(img.dataset.step || '0', 10);
+            var candidates = [
+                rootFile,
+                '../public/' + rootFile,
+                'public/' + rootFile
+            ];
+            if (step < candidates.length) {
+                img.dataset.step = String(step + 1);
+                img.src = candidates[step];
+            }
+        }
+
+        var currentHeroIndex = 0;
+        var heroSlides = document.querySelectorAll('.hero-slide');
+        var heroTabs = document.querySelectorAll('.hero-tab');
+        var heroFrame = document.getElementById('machineryHeroFrame');
+        var heroAutoTimer;
+
+        function renderHeroSlide(index) {
+            if (!heroSlides.length) return;
+            currentHeroIndex = (index + heroSlides.length) % heroSlides.length;
+
+            heroSlides.forEach(function(slide, i) {
+                slide.classList.toggle('active', i === currentHeroIndex);
+            });
+
+            heroTabs.forEach(function(tab, i) {
+                tab.classList.toggle('active', i === currentHeroIndex);
+            });
+        }
+
+        function setHeroSlide(index) {
+            renderHeroSlide(index);
+            startHeroAutoRotate();
+        }
+
+        function stepHeroSlide(delta) {
+            renderHeroSlide(currentHeroIndex + delta);
+            startHeroAutoRotate();
+        }
+
+        function startHeroAutoRotate() {
+            clearInterval(heroAutoTimer);
+            heroTimer = setInterval(function() {
+                renderHeroSlide(currentHeroIndex + 1);
+            }, 5000);
+            heroAutoTimer = heroTimer;
+        }
+
+        if (heroFrame) {
+            heroFrame.addEventListener('mouseenter', function() { clearInterval(heroAutoTimer); });
+            heroFrame.addEventListener('mouseleave', startHeroAutoRotate);
+        }
+        startHeroAutoRotate();
+
+        function toggleMobileMenu() {
+            var menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        function toggleDropdown(element, event) {
+            if (event.target.tagName === 'A') return;
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            var isActive = element.classList.contains('open-active');
+
+            document.querySelectorAll('.nav-item').forEach(function(item) {
+                item.classList.remove('open-active');
+            });
+
+            if (!isActive) {
+                element.classList.add('open-active');
+            }
+        }
+
+        window.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-item')) {
+                document.querySelectorAll('.nav-item').forEach(function(item) {
+                    item.classList.remove('open-active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
