@@ -14,6 +14,7 @@
             --border-color: #dddddd; 
             --pure-white: #ffffff; 
         }
+        html { scroll-behavior: smooth; }
         body { background-color: var(--pure-white); color: var(--primary-dark); line-height: 1.6; -webkit-font-smoothing: antialiased; }
         a { text-decoration: none; color: inherit; }
 
@@ -46,43 +47,60 @@
         .dropdown-menu li a { display: block; padding: 0.6rem 1.2rem; font-size: 0.9rem; color: var(--secondary-gray); font-weight: 500; transition: background 0.2s; }
         .dropdown-menu li a:hover { background-color: var(--light-gray); color: var(--primary-dark); }
 
-        /* Contact Layout */
-        .contact-hero { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem 3rem; border-bottom: 1px solid var(--border-color); }
-        .contact-hero h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.15; margin-bottom: 1rem; }
-        .contact-hero p { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--secondary-gray); max-width: 800px; }
+        /* Contact Hero */
+        .contact-hero { max-width: 1200px; margin: 0 auto; padding: 4.5rem 2rem 3rem; border-bottom: 1px solid var(--border-color); }
+        .hero-badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
+        .hero-meta-pill { font-family: monospace; font-size: 0.8rem; font-weight: 700; background: var(--light-gray); border: 1px solid var(--border-color); padding: 0.25rem 0.65rem; border-radius: 3px; color: var(--primary-dark); }
+        .contact-hero h1 { font-size: clamp(2rem, 5vw, 2.85rem); line-height: 1.15; margin-bottom: 1rem; }
+        .contact-hero p { font-size: clamp(1.02rem, 2vw, 1.15rem); color: var(--secondary-gray); max-width: 860px; margin-bottom: 1.25rem; }
+        .hero-quick-bar { display: flex; flex-wrap: wrap; gap: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: 0.9rem; color: var(--secondary-gray); }
+        .hero-quick-bar strong { color: var(--primary-dark); }
+        .hero-quick-bar a { text-decoration: underline; font-weight: 600; color: var(--primary-dark); }
 
-        .contact-container { max-width: 1200px; margin: 5rem auto; padding: 0 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        /* Main Two-Column Routing Interface */
+        .contact-container { max-width: 1200px; margin: 4rem auto; padding: 0 2rem; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; align-items: start; }
         
         /* Left Column: Form Setup */
         .form-block { border: 1px solid var(--border-color); padding: 2.5rem; border-radius: 4px; background: var(--pure-white); min-width: 0; }
-        .form-block h2 { font-size: 1.5rem; margin-bottom: 1.5rem; }
-        .form-group { margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
-        .form-group label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.02em; }
-        .form-control { width: 100%; padding: 0.8rem; font-size: 0.95rem; border: 1px solid var(--border-color); border-radius: 4px; color: var(--primary-dark); background: var(--pure-white); transition: border-color 0.2s; }
-        .form-control:focus { border-color: var(--primary-dark); outline: none; }
+        .form-block h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+        .form-subtext { font-size: 0.92rem; color: var(--secondary-gray); margin-bottom: 1.75rem; }
+        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
+        .form-group { margin-bottom: 1.35rem; display: flex; flex-direction: column; gap: 0.45rem; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.03em; }
+        .form-control { width: 100%; padding: 0.8rem 0.9rem; font-size: 0.95rem; border: 1px solid var(--border-color); border-radius: 4px; color: var(--primary-dark); background: var(--pure-white); transition: border-color 0.2s, box-shadow 0.2s; }
+        .form-control:focus { border-color: var(--primary-dark); box-shadow: 0 0 0 2px rgba(17,17,17,0.08); outline: none; }
         select.form-control { cursor: pointer; }
-        textarea.form-control { resize: vertical; min-height: 150px; }
+        textarea.form-control { resize: vertical; min-height: 155px; }
         
-        .btn-submit { display: block; width: 100%; padding: 1rem; font-size: 1rem; font-weight: 600; background-color: var(--primary-dark); color: var(--pure-white); border: 1px solid var(--primary-dark); border-radius: 4px; cursor: pointer; transition: background-color 0.2s; text-transform: uppercase; letter-spacing: 0.02em; }
+        .btn-submit { display: block; width: 100%; padding: 1rem; font-size: 0.98rem; font-weight: 700; background-color: var(--primary-dark); color: var(--pure-white); border: 1px solid var(--primary-dark); border-radius: 4px; cursor: pointer; transition: background-color 0.2s; text-transform: uppercase; letter-spacing: 0.04em; }
         .btn-submit:hover { background-color: #333333; }
+        .form-footnote { font-size: 0.8rem; color: var(--secondary-gray); margin-top: 0.85rem; text-align: center; }
 
-        /* Right Column: Corporate Gateway Data Block */
-        .info-block { display: flex; flex-direction: column; gap: 2rem; }
+        /* Right Column: Corporate Gateway Data & Executive Contacts */
+        .info-block { display: flex; flex-direction: column; gap: 1.75rem; }
         .data-card { border: 1px solid var(--border-color); padding: 2rem; border-radius: 4px; background: var(--light-gray); }
-        .data-card h3 { font-size: 1.2rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .data-card h3 { font-size: 1.12rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-color); padding-bottom: 0.45rem; }
         
         .data-list { list-style: none; }
-        .data-list li { font-size: 0.95rem; margin-bottom: 0.8rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 0.4rem; }
-        .data-list li strong { color: var(--primary-dark); }
-        .data-list li span { color: var(--secondary-gray); font-family: monospace; font-size: 1rem; text-align: right; }
+        .data-list li { font-size: 0.92rem; margin-bottom: 0.65rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 0.4rem; }
+        .data-list li:last-child { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
+        .data-list li strong { color: var(--primary-dark); white-space: nowrap; }
+        .data-list li span { color: var(--secondary-gray); font-family: monospace; font-size: 0.92rem; text-align: right; }
 
-        .direct-comms { border: 1px solid var(--border-color); padding: 2rem; border-radius: 4px; background: var(--pure-white); }
-        .direct-comms h3 { font-size: 1.2rem; margin-bottom: 1rem; }
-        .direct-comms p { font-size: 0.95rem; color: var(--secondary-gray); margin-bottom: 1rem; }
-        .direct-link { font-weight: 700; color: var(--primary-dark); display: block; margin-bottom: 0.5rem; font-size: 1.05rem; text-decoration: underline; }
+        .direct-comms { border: 1px solid var(--border-color); border-left: 4px solid var(--primary-dark); padding: 2rem; border-radius: 4px; background: var(--pure-white); }
+        .direct-comms-header { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+        .direct-comms h3 { font-size: 1.15rem; margin: 0; }
+        .house-tag { font-family: monospace; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; background: var(--light-gray); border: 1px solid var(--border-color); padding: 0.2rem 0.55rem; border-radius: 3px; }
+        .contact-person-title { font-size: 0.88rem; font-weight: 700; color: var(--secondary-gray); margin-bottom: 0.75rem; }
+        .direct-comms p { font-size: 0.92rem; color: var(--secondary-gray); margin-bottom: 0.85rem; }
+        .contact-channel-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1rem; }
+        .contact-channel-list li { font-size: 0.93rem; color: var(--secondary-gray); }
+        .contact-channel-list strong { color: var(--primary-dark); display: inline-block; min-width: 110px; }
+        .direct-link { font-weight: 700; color: var(--primary-dark); text-decoration: underline; }
+        .address-note { margin-top: 1rem; font-size: 0.85rem; border-top: 1px solid var(--border-color); padding-top: 0.85rem; color: var(--secondary-gray); line-height: 1.5; }
 
-        /* Production 45-Line Global Footer */
-        footer { background-color: var(--light-gray); border-top: 1px solid var(--border-color); padding: 4rem 2rem 2rem; font-size: 0.9rem; margin-top: 8rem; }
+        /* Production Global Footer */
+        footer { background-color: var(--light-gray); border-top: 1px solid var(--border-color); padding: 4rem 2rem 2rem; font-size: 0.9rem; margin-top: 7rem; }
         .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; }
         .footer-col h4 { font-size: 1rem; margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 0.05em; }
         .footer-col a { display: block; color: var(--secondary-gray); margin-bottom: 0.6rem; font-size: 0.85rem; transition: color 0.2s; }
@@ -113,9 +131,10 @@
             /* Mobile Dropdown Override Styles */
             .nav-item.open-active .dropdown-menu { display: block; position: static; box-shadow: none; border: none; padding-left: 1rem; width: 100%; margin-top: 0.25rem; }
 
-            .contact-container { grid-template-columns: 1fr; gap: 3rem; padding: 0 1.5rem; margin: 3.5rem auto; }
-            .contact-hero { padding: 4rem 1.5rem 2rem; }
-            .form-block { padding: 1.75rem; }
+            .contact-container { grid-template-columns: 1fr; gap: 2.5rem; padding: 0 1.5rem; margin: 3rem auto; }
+            .contact-hero { padding: 3.5rem 1.5rem 2rem; }
+            .form-block, .data-card, .direct-comms { padding: 1.75rem; }
+            .form-row-2 { grid-template-columns: 1fr; gap: 0; }
             footer { padding: 3rem 1.5rem 1.5rem; margin-top: 5rem; }
         }
 
@@ -165,6 +184,7 @@
                     <ul class="dropdown-menu">
                         <li><a href="procurement/capability-statement.html">Capability Statement</a></li>
                         <li><a href="procurement/subcontracting.html">Subcontractor Portal Intake</a></li>
+                        <li><a href="procurement/japan-branch.html">Japan Branch</a></li>
                     </ul>
                 </li>
                 <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
@@ -174,12 +194,19 @@
 
     <!-- Page Descriptor Header -->
     <section class="contact-hero">
+        <div class="hero-badge-row">
+            <span class="hero-meta-pill">SAM.gov Active · UEI H8YDYLEK6283</span>
+            <span class="hero-meta-pill">PA Supplier #0000571212</span>
+            <span class="hero-meta-pill">MBE & SBC Certified</span>
+            <span class="hero-meta-pill">U.S. HQ & Japan Operations</span>
+        </div>
         <h1>Contact & Procurement Gateway</h1>
-        <p>Connect directly with the Solomon Kin LLC Project Management Office (PMO). Submit official government procurement inquiries, grant coordination requirements, or register corporate capability metrics for subcontracting positions. Supplier Vendor Number:
-0000571212 - Address: 1880 John F Kennedy Blvd, Ste 104, Philadelphia, PA 19103
-
-solomonkinllc@gmail.com
-</p>
+        <p>Connect directly with the Solomon Kin LLC Project Management Office (PMO) across our U.S. headquarters in Philadelphia and our Japan Operations. Submit official government procurement inquiries, grant coordination requirements, Japan installation support requests, or register corporate capability metrics for subcontracting positions.</p>
+        <div class="hero-quick-bar">
+            <span><strong>U.S. HQ:</strong> 1880 John F. Kennedy Blvd, Suite 104 PMB 1126, Philadelphia, PA 19103</span>
+            <span><strong>U.S. Email:</strong> <a href="mailto:solomonkinllc@gmail.com">solomonkinllc@gmail.com</a></span>
+            <span><strong>Japan Operations:</strong> <a href="mailto:solomonkinllcjapan@gmail.com">solomonkinllcjapan@gmail.com</a></span>
+        </div>
     </section>
 
     <!-- Central Routing Interface -->
@@ -188,75 +215,124 @@ solomonkinllc@gmail.com
         <!-- Secure Message Routing Form Component -->
         <div class="form-block">
             <h2>Secure Message Intake</h2>
+            <p class="form-subtext">Route your inquiry directly to the appropriate contracting, leasing, grant administration, or Japan Operations desk.</p>
+
             <form action="https://formspree.io/f/YOUR_ENDPOINT_HERE" method="POST">
                 
                 <div class="form-group">
                     <label for="routing">Target Department Routing</label>
                     <select name="department" id="routing" class="form-control" required>
                         <option value="" disabled selected>Select an option...</option>
-                        <option value="B2G Procurement">Government Contracting / B2G Procurement</option>
+                        <option value="B2G Procurement">Government Contracting / B2G Procurement (Federal, State, Municipal)</option>
+                        <option value="Japan Operations">Japan Operations / U.S. Installations in Japan</option>
+                        <option value="International Relations">International Relations & Cross-Border Teaming</option>
                         <option value="Grant Review">Grant Administration & Non-Profit Partnerships</option>
-                        <option value="Subcontracting">Subcontracting Portal / Vendor Intake</option>
-                        <option value="Asset Leasing">Equipment & Fleet Leasing Services</option>
+                        <option value="Subcontracting">Subcontracting Portal / OEM & Vendor Intake</option>
+                        <option value="Asset Leasing">Equipment & Heavy Machinery Fleet Leasing</option>
                         <option value="Records Governance">Enterprise Records Keeping & Data Audits</option>
                     </select>
                 </div>
 
-                <div class="form-group">
-                    <label for="name">Full Name / Point of Contact</label>
-                    <input type="text" name="name" id="name" class="form-control" placeholder="John Doe" required>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="name">Full Name / Point of Contact</label>
+                        <input type="text" name="name" id="name" class="form-control" placeholder="Jane Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="organization">Organization / Government Agency</label>
+                        <input type="text" name="organization" id="organization" class="form-control" placeholder="e.g., City of Philadelphia / NAVFAC / OEM">
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="email">Official Email Address</label>
+                        <input type="email" name="email" id="email" class="form-control" placeholder="j.doe@agency.gov" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" name="phone" id="phone" class="form-control" placeholder="(267) 555-0199">
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="organization">Organization / Government Agency</label>
-                    <input type="text" name="organization" id="organization" class="form-control" placeholder="e.g., City of Philadelphia Office of Procurement">
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Official Email Address</label>
-                    <input type="email" name="email" id="email" class="form-control" placeholder="j.doe@agency.gov" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" name="phone" id="phone" class="form-control" placeholder="215-555-0199">
+                    <label for="solicitation">Solicitation / Project Reference # (Optional)</label>
+                    <input type="text" name="solicitation" id="solicitation" class="form-control" placeholder="e.g., RFP #26-152-P, PennBid #258845, Topic 26-OS1">
                 </div>
 
                 <div class="form-group">
                     <label for="message">Detailed Scope of Inquiry / Solicitation Parameters</label>
-                    <textarea name="message" id="message" class="form-control" placeholder="Please specify RFP/Opportunity numbers if applicable..." required></textarea>
+                    <textarea name="message" id="message" class="form-control" placeholder="Specify scope, delivery location (U.S. or Japan), timeline, or teaming requirements..." required></textarea>
                 </div>
 
                 <button type="submit" class="btn-submit">Transmit Form Data</button>
+                <p class="form-footnote">All contracts, binding quotes, and formal awards are executed by Solomon Kin, LLC (United States) under UEI H8YDYLEK6283.</p>
             </form>
         </div>
 
-        <!-- Corporate Verifications Info Column -->
+        <!-- Corporate Verifications & Direct Executive Channels Column -->
         <div class="info-block">
             
+            <!-- Card 1: U.S. Headquarters & Executive Leadership -->
+            <div class="direct-comms">
+                <div class="direct-comms-header">
+                    <h3>U.S. Headquarters & PMO</h3>
+                    <span class="house-tag">Solomon Kin LLC USA</span>
+                </div>
+                <div class="contact-person-title">Nehemiah M. Brown — Managing Member & Chief Executive Officer</div>
+                <p>For federal, state, and municipal contracting, supplier programs, prime/sub teaming agreements, and baseline SAM.gov credentialing:</p>
+                
+                <ul class="contact-channel-list">
+                    <li><strong>Primary Email:</strong> <a href="mailto:solomonkinllc@gmail.com" class="direct-link">solomonkinllc@gmail.com</a></li>
+                    <li><strong>Office Line:</strong> <a href="tel:+12673260268" class="direct-link">(267) 326-0268</a></li>
+                    <li><strong>PMO Desk:</strong> <a href="tel:+12152174961" class="direct-link">(215) 217-4961</a></li>
+                    <li><strong>Direct Mobile:</strong> <a href="tel:+18178393217" class="direct-link">(817) 839-3217</a></li>
+                    <li><strong>Web Portal:</strong> <a href="https://SolomonKinRecords.com" target="_blank" rel="noopener" class="direct-link">https://SolomonKinRecords.com</a></li>
+                </ul>
+                
+                <div class="address-note">
+                    <strong>U.S. Headquarters Address:</strong><br>
+                    Solomon Kin, LLC<br>
+                    1880 John F. Kennedy Blvd, Suite 104 PMB 1126<br>
+                    Philadelphia, PA 19103 · Regional Operations, PA
+                </div>
+            </div>
+
+            <!-- Card 2: Japan Operations Contact -->
+            <div class="direct-comms">
+                <div class="direct-comms-header">
+                    <h3>Japan Operations Desk</h3>
+                    <span class="house-tag">Japan Branch · In Preparation</span>
+                </div>
+                <div class="contact-person-title">Michael Brown — Managing Member & Director of Japan Operations</div>
+                <p>For U.S. Government installation support in Japan, on-site walkthroughs and specification verification, OEM/Japanese distributor coordination, and cross-border deal alignment:</p>
+
+                <ul class="contact-channel-list">
+                    <li><strong>Japan Email:</strong> <a href="mailto:solomonkinllcjapan@gmail.com" class="direct-link">solomonkinllcjapan@gmail.com</a></li>
+                    <li><strong>Web Portal:</strong> <a href="https://SolomonKinRecords.com" target="_blank" rel="noopener" class="direct-link">https://SolomonKinRecords.com</a></li>
+                </ul>
+
+                <div class="address-note">
+                    <strong>Jurisdiction & Contracting Notice:</strong><br>
+                    Japan Operations — Solomon Kin, LLC (U.S.). Japan branch office: registration in preparation. Contracts are executed by Solomon Kin, LLC in the United States under our single active SAM.gov registration.
+                </div>
+            </div>
+
+            <!-- Card 3: Procurement Verification Panel -->
             <div class="data-card">
                 <h3>Procurement Verification Panel</h3>
                 <ul class="data-list">
+                    <li><strong>SAM.gov Status</strong> <span style="color: green; font-weight: 700;">ACTIVE (U.S. & Japan)</span></li>
                     <li><strong>Unique Entity ID (UEI)</strong> <span>H8YDYLEK6283</span></li>
-                    <li><strong>EIN</strong> <span>82-4565975</span></li>
+                    <li><strong>EIN / CAGE</strong> <span>82-4565975</span></li>
+                    <li><strong>PA Supplier #</strong> <span>0000571212</span></li>
                     <li><strong>DUNS</strong> <span>145053632</span></li>
                     <li><strong>SBC ID</strong> <span>SBC_002678850</span></li>
                     <li><strong>Primary NAICS</strong> <span>541512</span></li>
-                    <li><strong>SAM.gov Registration</strong> <span>ACTIVE</span></li>
-                    <li><strong>Business Structure</strong> <span>Minority-Owned LLC</span></li>
+                    <li><strong>Certifications</strong> <span>MBE & SBC Certified</span></li>
                 </ul>
-            </div>
-
-            <div class="direct-comms">
-                <h3>Direct PMO Channels</h3>
-                <p>For urgent contractual execution or baseline credentialing validation, contact the Principal Investigator directly via the pathways verified on SAM.gov:</p>
-                
-                <a href="mailto:solomonkinllc@gmail.com" class="direct-link">solomonkinllc@gmail.com</a>
-                <a href="tel:215-555-0199" class="direct-link">(215) 217-4961</a>
-                
-                <p style="margin-top: 1.5rem; font-size: 0.85rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
-                    <strong>Office Location: Solomon Kin LLC 1880 John F Kennedy Blvd, Ste 104 PMB 1126, Philadelphia, PA 19103 </strong> Philadelphia Presence / Regional Operations, PA.
-                </p>
             </div>
 
         </div>
@@ -279,6 +355,7 @@ solomonkinllc@gmail.com
                 <a href="solutions/behavioral-health.html">Forensic Behavioral Tech</a>
                 <a href="solutions/autonomous-transport.html">Transport Safety Analytics</a>
                 <a href="solutions/student-loans.html">Student Financial Counseling</a>
+                <a href="solutions/it-cybersecurity.html">IT Systems & Cybersecurity</a>
                 <a href="solutions/workforce-hr.html">Workforce Supply & Compliance</a>
             </div>
             <div class="footer-col">
@@ -290,21 +367,22 @@ solomonkinllc@gmail.com
                 <h4>Procurement & B2G</h4>
                 <a href="procurement/capability-statement.html">View Capability Statement</a>
                 <a href="procurement/subcontracting.html">Subcontractor Portal</a>
+                <a href="procurement/japan-branch.html">Japan Branch</a>
                 <a href="contact.html">Submit B2G Inquiry</a>
             </div>
         </div>
 
         <div class="footer-procurement-block">
             <h4>Federal, State & Municipal Contracting Registrations</h4>
-            <p><strong>Legal Entity:</strong> Solomon Kin LLC (via REALAiID.com) &nbsp;|&nbsp; <strong>Principal Investigator / CTO:</strong> Nehemiah M. Brown</p>
-            <p><strong>Unique Entity ID (UEI):</strong> H8YDYLEK6283 &nbsp;|&nbsp; <strong>EIN:</strong> 82-4565975 &nbsp;|&nbsp; <strong>DUNS:</strong> 145053632 &nbsp;|&nbsp; <strong>SBC ID:</strong> SBC_002678850</p>
-            <p><strong>Primary NAICS Classification:</strong> 541512 (Computer Systems Design Services)</p>
-            <p><strong>Core Capabilities Mapped:</strong> Enterprise Records Governance | Human Resource Information Systems (HRIS) | Identity Trust Frameworks | Digital Forensics | Heavy Machinery Fleet Leasing</p>
-            <p><strong>System Status:</strong> Active on SAM.gov | Minority Business Enterprise (MBE) Status Verified | Regional Presence: Philadelphia, PA</p>
+            <p><strong>Legal Entity:</strong> Solomon Kin LLC USA (via REALAiID.com)  |  <strong>Managing Member & CEO:</strong> Nehemiah M. Brown  |  <strong>Managing Member & Director of Japan Operations:</strong> Michael Brown</p>
+            <p><strong>Unique Entity ID (UEI):</strong> H8YDYLEK6283  |  <strong>EIN / CAGE:</strong> 82-4565975  |  <strong>PA Supplier #:</strong> 0000571212  |  <strong>DUNS:</strong> 145053632  |  <strong>SBC ID:</strong> SBC_002678850</p>
+            <p><strong>Primary NAICS Classification:</strong> 541512 (Computer Systems Design Services)  |  <strong>Certifications:</strong> MBE & SBC Certified — Minority-Owned Small Business Enterprise</p>
+            <p><strong>U.S. Headquarters:</strong> 1880 John F. Kennedy Blvd, Suite 104 PMB 1126, Philadelphia, PA 19103  |  <strong>Japan Operations:</strong> Solomon Kin, LLC — Japan Operations (branch office registration in preparation) · solomonkinllcjapan@gmail.com</p>
+            <p><strong>System Status:</strong> Active on SAM.gov (single U.S. registration covering U.S. and Japan operations)</p>
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 Solomon Kin LLC. All Rights Reserved. Executive Directives executed via REALAiID.com.</p>
+            <p>© 2026 Solomon Kin LLC. All Rights Reserved. Executive Directives executed via REALAiID.com.</p>
             <div>
                 <a href="privacy-policy.html">Privacy Policy</a>
                 <a href="terms-of-service.html">Terms of Procurement</a>
