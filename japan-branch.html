@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japan Operations — Solomon Kin, LLC</title>
+    <style>
+        /* Base Reset & Variables */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        :root {
+            --primary-dark: #111111;
+            --secondary-gray: #444444;
+            --light-gray: #f5f5f5;
+            --border-color: #dddddd;
+            --pure-white: #ffffff;
+        }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--pure-white); color: var(--primary-dark); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Typography */
+        h1, h2, h3, h4 { font-weight: 700; color: var(--primary-dark); letter-spacing: -0.02em; }
+
+        /* Top Compliance Strip */
+        .top-trust-strip {
+            background: var(--primary-dark);
+            color: var(--pure-white);
+            font-size: 0.8rem;
+            padding: 0.5rem 1.75rem;
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        /* Navigation Header */
+        header { width: 100%; border-bottom: 1px solid var(--border-color); background: var(--pure-white); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1.5rem; gap: 0.85rem; position: relative; }
+        .logo { font-size: 1.2rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.15; z-index: 1001; white-space: nowrap; flex-shrink: 0; }
+        .logo span { font-weight: 400; color: var(--secondary-gray); font-size: 0.82rem; text-transform: none; display: block; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-dark); z-index: 1001; padding: 0.5rem; }
+
+        .nav-menu { display: flex; list-style: none; align-items: center; gap: 0.1rem; flex-wrap: nowrap; }
+        .nav-item { position: relative; padding: 0.35rem 0.5rem; }
+        .nav-link { font-size: 0.86rem; font-weight: 600; color: var(--secondary-gray); cursor: pointer; user-select: none; transition: color 0.2s; display: inline-flex; align-items: center; gap: 0.2rem; white-space: nowrap; }
+        .nav-link:hover, .nav-item.open-active .nav-link { color: var(--primary-dark); }
+        .nav-item.open-active .dropdown-menu { display: block; opacity: 1; visibility: visible; }
+        .dropdown-menu {
+            display: none; position: absolute; top: 100%; left: 0; background: var(--pure-white);
+            border: 1px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            list-style: none; min-width: 280px; padding: 0.5rem 0; margin-top: 0.5rem; border-radius: 4px; z-index: 1005;
+        }
+        .dropdown-menu.align-right { left: auto; right: 0; }
+        .dropdown-menu li a { display: block; padding: 0.55rem 1.15rem; font-size: 0.88rem; color: var(--secondary-gray); font-weight: 500; transition: background 0.2s, color 0.2s; }
+        .dropdown-menu li a:hover { background-color: var(--light-gray); color: var(--primary-dark); }
+
+        .nav-search { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+        .nav-search input {
+            width: 165px; padding: 0.42rem 0.65rem; border: 1px solid var(--border-color);
+            border-radius: 4px; font-size: 0.84rem; color: var(--primary-dark); background: var(--light-gray);
+        }
+        .nav-search button {
+            padding: 0.42rem 0.72rem; border: 1px solid var(--primary-dark); border-radius: 4px;
+            background: var(--primary-dark); color: var(--pure-white); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+        }
+
+        /* Auto-Rotating 6-Slide Japan Operations Hero */
+        .japan-hero-wrap { max-width: 1200px; margin: 2.25rem auto 0; padding: 0 2rem; }
+        .hero-frame {
+            position: relative; width: 100%; height: 470px; border: 1px solid var(--border-color);
+            border-radius: 6px 6px 0 0; overflow: hidden; background: #141414;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        }
+        .hero-slide {
+            position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+        .hero-slide.active { opacity: 1; visibility: visible; pointer-events: auto; z-index: 1; }
+        .hero-slide img.slide-bg {
+            width: 100%; height: 100%; object-fit: cover; object-position: center;
+            display: block; filter: brightness(0.84);
+        }
+        .hero-overlay {
+            position: absolute; inset: 0; z-index: 2;
+            background: linear-gradient(90deg, rgba(12, 12, 12, 0.92) 0%, rgba(12, 12, 12, 0.72) 56%, rgba(12, 12, 12, 0.2) 100%);
+            display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem;
+            padding: 2.5rem 3rem; color: var(--pure-white);
+        }
+        .hero-text-col { max-width: 680px; }
+        .hero-kicker {
+            font-family: monospace; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.06em; background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28); color: var(--pure-white);
+            padding: 0.24rem 0.65rem; border-radius: 3px; display: inline-block; margin-bottom: 0.8rem;
+        }
+        .hero-overlay h2 { color: var(--pure-white); font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.18; margin-bottom: 0.7rem; }
+        .hero-overlay p { color: rgba(255, 255, 255, 0.88); font-size: 0.98rem; line-height: 1.55; margin-bottom: 1.25rem; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+        .hero-btn-white {
+            display: inline-flex; align-items: center; padding: 0.65rem 1.25rem;
+            background: var(--pure-white); color: var(--primary-dark); font-size: 0.88rem; font-weight: 700; border-radius: 4px;
+        }
+        .hero-btn-white:hover { background: #eaeaea; }
+        .hero-btn-ghost {
+            display: inline-flex; align-items: center; padding: 0.65rem 1.1rem;
+            background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.32);
+            color: var(--pure-white); font-size: 0.86rem; font-weight: 600; border-radius: 4px;
+        }
+        .hero-btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+
+        /* Enlarged Seal Spotlight Frame on Slide 3 */
+        .hero-large-seal-box {
+            width: 164px; height: 164px; border-radius: 50%; background: var(--pure-white);
+            border: 3px solid var(--pure-white); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+            padding: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .hero-large-seal-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+
+        .hero-arrows { position: absolute; top: 1.35rem; right: 1.35rem; z-index: 5; display: flex; gap: 0.5rem; }
+        .hero-arrow-btn {
+            width: 38px; height: 38px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.32);
+            background: rgba(17, 17, 17, 0.72); color: var(--pure-white); font-size: 1rem; font-weight: 700; cursor: pointer;
+        }
+        .hero-arrow-btn:hover { background: #111111; }
+        .hero-tabs-bar {
+            display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--border-color);
+            border-top: none; border-radius: 0 0 6px 6px; background: var(--light-gray); overflow: hidden;
+        }
+        .hero-tab-btn {
+            padding: 0.82rem 0.85rem; border: none; border-right: 1px solid var(--border-color);
+            background: transparent; text-align: left; cursor: pointer; transition: background 0.2s, color 0.2s;
+            display: flex; flex-direction: column; gap: 0.18rem;
+        }
+        .hero-tab-btn:last-child { border-right: none; }
+        .hero-tab-btn:hover { background: #ebebeb; }
+        .hero-tab-btn.active { background: var(--primary-dark); color: var(--pure-white); }
+        .hero-tab-num { font-family: monospace; font-size: 0.72rem; font-weight: 700; opacity: 0.75; }
+        .hero-tab-label { font-size: 0.8rem; font-weight: 700; line-height: 1.25; }
+
+        /* Page Header & Main Layout */
+        .page-header { max-width: 1200px; margin: 0 auto; padding: 3.5rem 2rem 2.75rem; border-bottom: 1px solid var(--border-color); }
+        .page-header h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.15; margin-bottom: 0.85rem; }
+        .page-header p { font-size: 1.08rem; color: var(--secondary-gray); max-width: 900px; margin-bottom: 1rem; }
+        .mandatory-status-banner {
+            font-family: monospace; font-size: 0.88rem; font-weight: 700; background: var(--light-gray);
+            border: 1px solid var(--border-color); border-left: 4px solid var(--primary-dark);
+            padding: 0.65rem 1rem; border-radius: 4px; display: inline-block; color: var(--primary-dark);
+        }
+
+        .main-grid { max-width: 1200px; margin: 4.5rem auto; padding: 0 2rem; display: grid; grid-template-columns: 2fr 1fr; gap: 3.5rem; align-items: start; }
+        .main-col { min-width: 0; }
+        .content-section { margin-bottom: 3.75rem; scroll-margin-top: 90px; }
+        .content-section h2 { font-size: 1.55rem; margin-bottom: 1.15rem; text-transform: uppercase; letter-spacing: 0.02em; border-bottom: 2px solid var(--primary-dark); padding-bottom: 0.35rem; }
+        .content-section p { font-size: 1rem; color: var(--secondary-gray); margin-bottom: 1.15rem; }
+
+        /* Bilingual EN/JP Summary Card */
+        .bilingual-box {
+            border: 1px solid var(--border-color); border-radius: 4px; background: var(--pure-white);
+            padding: 1.5rem 1.75rem; margin-top: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;
+        }
+        .bilingual-box h3 { font-size: 0.98rem; text-transform: uppercase; margin-bottom: 0.45rem; }
+        .bilingual-box p { font-size: 0.92rem; color: var(--secondary-gray); margin: 0; }
+
+        /* Seal Feature Card */
+        .seal-spotlight-card {
+            border: 1px solid var(--border-color); border-radius: 4px; background: var(--light-gray);
+            padding: 2rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+        }
+        .seal-large-img {
+            width: 156px; height: 156px; object-fit: contain; border-radius: 50%;
+            background: var(--pure-white); border: 1px solid var(--border-color); padding: 6px; flex-shrink: 0;
+        }
+        .seal-spotlight-copy { flex: 1; min-width: 260px; }
+        .seal-spotlight-copy h3 { font-size: 1.25rem; margin-bottom: 0.45rem; }
+        .seal-spotlight-copy p { font-size: 0.94rem; color: var(--secondary-gray); margin-bottom: 0.65rem; }
+        .seal-spotlight-copy p:last-child { margin-bottom: 0; }
+
+        /* Focus Areas & Capabilities Cards */
+        .focus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 1.5rem; margin-top: 1.25rem; }
+        .focus-card { border: 1px solid var(--border-color); border-radius: 4px; padding: 1.65rem; background: var(--pure-white); }
+        .focus-card h3 { font-size: 1.12rem; margin-bottom: 0.55rem; }
+        .focus-card p { font-size: 0.93rem; color: var(--secondary-gray); margin-bottom: 0.75rem; }
+        .focus-list { list-style: square; padding-left: 1.25rem; color: var(--secondary-gray); font-size: 0.9rem; }
+        .focus-list li { margin-bottom: 0.4rem; }
+
+        /* Japan Leadership Box */
+        .japan-lead-card {
+            border: 1px solid var(--border-color); border-left: 4px solid var(--primary-dark);
+            border-radius: 4px; background: var(--light-gray); padding: 2rem;
+        }
+        .japan-lead-header {
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            flex-wrap: wrap; border-bottom: 1px solid var(--border-color); padding-bottom: 0.9rem; margin-bottom: 1rem;
+        }
+        .japan-lead-card h3 { font-size: 1.25rem; margin-bottom: 0.2rem; }
+        .japan-lead-role { font-size: 0.88rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--secondary-gray); }
+        .japan-lead-mini-seal { width: 64px; height: 64px; object-fit: contain; border-radius: 50%; background: var(--pure-white); border: 1px solid var(--border-color); padding: 3px; }
+        .japan-lead-card p { font-size: 0.95rem; color: var(--secondary-gray); margin-bottom: 0.9rem; }
+        .japan-lead-note { font-size: 0.84rem; font-style: italic; color: var(--secondary-gray); margin-bottom: 0.9rem; }
+        .japan-contact-line { font-size: 0.93rem; font-weight: 700; color: var(--primary-dark); padding-top: 0.75rem; border-top: 1px solid var(--border-color); }
+        .japan-contact-line a { text-decoration: underline; }
+
+        /* Sidebar */
+        .sidebar-col { display: flex; flex-direction: column; gap: 2rem; }
+        .side-box { border: 1px solid var(--border-color); border-radius: 4px; padding: 2rem; background: var(--light-gray); }
+        .side-box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem; }
+        .side-list { list-style: none; }
+        .side-list li { font-size: 0.88rem; color: var(--secondary-gray); padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+        .side-list li:last-child { border-bottom: none; padding-bottom: 0; }
+        .side-list li strong { color: var(--primary-dark); white-space: nowrap; }
+        .side-list li span { font-family: monospace; font-size: 0.84rem; text-align: right; word-break: break-word; }
+        .side-btn { display: block; width: 100%; text-align: center; padding: 0.78rem 1.25rem; background: var(--primary-dark); color: var(--pure-white); font-size: 0.9rem; font-weight: 700; border-radius: 4px; margin-top: 1rem; }
+        .side-btn:hover { background: #333333; }
+
+        /* Global Footer */
+        footer { background-color: var(--light-gray); border-top: 1px solid var(--border-color); padding: 4rem 2rem 2rem; font-size: 0.9rem; margin-top: 7rem; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; }
+        .footer-col h4 { font-size: 1rem; margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .footer-col a { display: block; color: var(--secondary-gray); margin-bottom: 0.6rem; font-size: 0.85rem; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--primary-dark); }
+
+        .footer-procurement-block { max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid var(--border-color); color: var(--secondary-gray); }
+        .footer-procurement-block h4 { color: var(--primary-dark); font-size: 1rem; margin-bottom: 0.8rem; text-transform: uppercase; }
+        .footer-procurement-block p { font-size: 0.85rem; margin-bottom: 0.5rem; line-height: 1.5; }
+
+        .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: var(--secondary-gray); }
+        .footer-bottom div { display: flex; gap: 1rem; }
+        .footer-bottom a { text-decoration: underline; }
+
+        @media (max-width: 1220px) { .nav-search { display: none; } }
+        @media (max-width: 991px) {
+            .menu-toggle { display: block; }
+            .nav-container { padding: 1rem 1.5rem; }
+            .nav-menu {
+                display: none; position: absolute; top: 100%; left: 0; width: 100%;
+                background: var(--pure-white); border-bottom: 1px solid var(--border-color);
+                flex-direction: column; align-items: stretch; padding: 1rem 0; max-height: 75vh; overflow-y: auto;
+            }
+            .nav-menu.active { display: flex; }
+            .nav-item { padding: 0.5rem 1.5rem; }
+            .nav-link { justify-content: space-between; padding: 0.5rem 0; width: 100%; font-size: 0.95rem; }
+            .nav-item.open-active .dropdown-menu { display: block; position: static; box-shadow: none; border: none; padding-left: 1rem; width: 100%; margin-top: 0.25rem; }
+
+            .japan-hero-wrap, .page-header, .main-grid { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .hero-frame { height: 430px; }
+            .hero-overlay { padding: 1.75rem; flex-direction: column; align-items: flex-start; justify-content: flex-end; background: linear-gradient(180deg, rgba(12,12,12,0.24) 0%, rgba(12,12,12,0.88) 52%, rgba(12,12,12,0.96) 100%); }
+            .hero-large-seal-box { width: 96px; height: 96px; }
+            .hero-tabs-bar { grid-template-columns: repeat(2, 1fr); }
+            .hero-tab-btn { border-bottom: 1px solid var(--border-color); }
+            .main-grid { grid-template-columns: 1fr; gap: 2.5rem; margin: 3rem auto; }
+            footer { padding: 3rem 1.5rem 1.5rem; margin-top: 5rem; }
+        }
+        @media (max-width: 480px) {
+            .hero-frame { height: 460px; }
+            .footer-bottom { flex-direction: column; text-align: center; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-trust-strip">
+        Active SAM.gov  |  UEI: H8YDYLEK6283  |  EIN: 82-4565975  |  Minority-Owned Small Business  |  Office: (267) 326-0268
+    </div>
+
+    <header>
+        <nav class="nav-container" aria-label="Primary Navigation">
+            <div class="logo"><a href="../index.html">Solomon Kin LLC</a> <span>via REALAiID.com</span></div>
+            <button class="menu-toggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+                <li class="nav-item" onclick="toggleDropdown(this, event)">
+                    <span class="nav-link">About Us ▾</span>
+                    <ul class="dropdown-menu">
+                        <li><a href="../about/profile.html">Corporate Profile & Personnel</a></li>
+                        <li><a href="../about/credentials.html">Certifications & Identifiers</a></li>
+                        <li><a href="../about/partnerships.html">Strategic Non-Profit Network</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item" onclick="toggleDropdown(this, event)">
+                    <span class="nav-link">Core Divisions ▾</span>
+                    <ul class="dropdown-menu">
+                        <li><a href="../solutions/identity-forensics.html">High-Assurance IDV & Forensics</a></li>
+                        <li><a href="../records-governance/employee-hr.html">Records Keeping & HR Information Systems</a></li>
+                        <li><a href="../solutions/behavioral-health.html">Forensic Behavioral Health Tech</a></li>
+                        <li><a href="../solutions/autonomous-transport.html">Transport Safety Analytics</a></li>
+                        <li><a href="../solutions/student-loans.html">Student Financial Counseling</a></li>
+                        <li><a href="../solutions/it-cybersecurity.html">IT Systems & Cybersecurity</a></li>
+                        <li><a href="../solutions/workforce-hr.html">Workforce Supply & Compliance</a></li>
+                        <li><a href="../solutions/ev-energy-infrastructure.html">EV & Energy Infrastructure</a></li>
+                        <li><a href="../solutions/maritime-port-solutions.html">Maritime & Port Solutions</a></li>
+                        <li><a href="../solutions/water-environmental-treatment.html">Water & Environmental Treatment</a></li>
+                        <li><a href="../solutions/government-supply-commodities.html">Government Supply & Commodities</a></li>
+                        <li><a href="../solutions/realaiid-innovation.html">REALAiiD Innovation</a></li>
+                        <li><a href="../solutions/security-screening.html">Security Screening & Detection</a></li>
+                        <li><a href="../solutions/website-digital-services.html">Website & Digital Services</a></li>
+                        <li><a href="../solutions/photography-visual-services.html">Photography & Visual Services</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item" onclick="toggleDropdown(this, event)">
+                    <span class="nav-link">Asset Leasing ▾</span>
+                    <ul class="dropdown-menu">
+                        <li><a href="../leasing/industrial-machinery.html">Heavy Machinery Rental & Wholesale Re-Rent</a></li>
+                        <li><a href="../leasing/forklifts-mhe.html">Forklifts & Material Handling</a></li>
+                        <li><a href="../leasing/trucks-vehicles.html">Trucks & Vocational Vehicles</a></li>
+                        <li><a href="../leasing/tech-hardware.html">Technology Hardware Assets</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item" onclick="toggleDropdown(this, event)">
+                    <span class="nav-link">Innovation ▾</span>
+                    <ul class="dropdown-menu">
+                        <li><a href="../innovation/projects.html">Innovation Portfolio Matrix</a></li>
+                        <li><a href="../innovation/autonomous-waze.html">Autonomous Waze Propulsion</a></li>
+                        <li><a href="../innovation/terra.html">Terra Automated Logistics</a></li>
+                        <li><a href="../bio-sign-digital-twin-verification.html">Bio-sign Digital Twin Verify</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="../waterfront-infrastructure.html" class="nav-link">Development</a></li>
+                <li class="nav-item" onclick="toggleDropdown(this, event)">
+                    <span class="nav-link">Media ▾</span>
+                    <ul class="dropdown-menu align-right">
+                        <li><a href="../media/index.html">Media Hub & Explainers</a></li>
+                        <li><a href="../media/documentary-vault.html">Media Vault</a></li>
+                        <li><a href="../media/press-kit.html">Electronic Press Kit</a></li>
+                        <li><a href="../media/terra-simulation.html">TERRA Live Simulation</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item" onclick="toggleDropdown(this, event)">
+                    <span class="nav-link">Procurement ▾</span>
+                    <ul class="dropdown-menu align-right">
+                        <li><a href="capability-statement.html">Capability Statement</a></li>
+                        <li><a href="past-performance.html">Past Performance</a></li>
+                        <li><a href="current-activity.html">Current Activity</a></li>
+                        <li><a href="partners.html">Partners (Quoting Roster)</a></li>
+                        <li><a href="subcontracting.html">Subcontractor Portal Intake</a></li>
+                        <li><a href="japan-branch.html">Japan Branch</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <form class="nav-search" onsubmit="return runJapanSearch(event)">
+                <input type="search" id="japanSearchInput" placeholder="Search Japan, bids..." aria-label="Search site">
+                <button type="submit">Go</button>
+            </form>
+        </nav>
+    </header>
+
+    <!-- Auto-Rotating 6-Slide Japan Operations Hero -->
+    <section class="japan-hero-wrap" aria-label="Solomon Kin LLC Japan Operations Showcase">
+        <div class="hero-frame" id="japanHeroFrame">
+            <div class="hero-arrows">
+                <button type="button" class="hero-arrow-btn" aria-label="Previous Japan Slide" onclick="stepJapanSlide(-1)">‹</button>
+                <button type="button" class="hero-arrow-btn" aria-label="Next Japan Slide" onclick="stepJapanSlide(1)">›</button>
+            </div>
+
+            <!-- Slide 1 -> japan1.jpeg -->
+            <div class="hero-slide active" data-slide="0">
+                <img src="../japan1.jpeg" data-root-src="japan1.jpeg" alt="Heavy-Duty Marine Mobile Boat Hoist Lifting Patrol Vessel in Japan" class="slide-bg" onerror="resolveJapanImg(this)">
+                <div class="hero-overlay">
+                    <div class="hero-text-col">
+                        <span class="hero-kicker">Japan Operations · Naval & Marine Lifting</span>
+                        <h2>Mobile Boat Hoists & Naval Facility Equipment in Japan</h2>
+                        <p>On-the-ground representation, specification verification, and OEM/distributor alignment supporting mobile boat hoists and naval facility equipment at U.S. installations in Japan.</p>
+                        <div class="hero-actions">
+                            <a href="#japan-focus-areas" class="hero-btn-white">View Focus Areas ↓</a>
+                            <a href="../contact.html" class="hero-btn-ghost">Connect with Japan Desk →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -> japan2..png -->
+            <div class="hero-slide" data-slide="1">
+                <img src="../japan2..png" data-root-src="japan2..png" data-alt="japan2.png" alt="On-Site Facility Equipment Inspection and Commissioning in Japan" class="slide-bg" onerror="resolveJapanImg(this)">
+                <div class="hero-overlay">
+                    <div class="hero-text-col">
+                        <span class="hero-kicker">Japan Operations · Site Verification & Commissioning</span>
+                        <h2>First-Hand Site Visits & Delivery Coordination in Japan</h2>
+                        <p>Resident leadership in Japan conducts physical site visits, verifies facility conditions and specifications first-hand, and coordinates delivery and commissioning with OEMs and Japanese partners.</p>
+                        <div class="hero-actions">
+                            <a href="#japan-leadership" class="hero-btn-white">Japan Leadership →</a>
+                            <a href="capability-statement.html" class="hero-btn-ghost">Capability Statement →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -> japan3.png + Enlarged Japan Operations Seal -->
+            <div class="hero-slide" data-slide="2">
+                <img src="../japan3.png" data-root-src="japan3.png" alt="Solomon Kin LLC Japan Operations Seal and Architectural Emblem" class="slide-bg" onerror="resolveJapanImg(this)">
+                <div class="hero-overlay">
+                    <div class="hero-text-col">
+                        <span class="hero-kicker">Japan Operations Seal · Visual Identity</span>
+                        <h2>SOLOMON KIN LLC — JAPAN OPERATIONS SEAL</h2>
+                        <p>Companion emblem for Japan Operations carrying the red-crowned crane, rising sun, pine, and seigaiha waves alongside Solomon Kin's standard—Integrity. Service. Excellence.</p>
+                        <div class="hero-actions">
+                            <a href="#japan-seal-section" class="hero-btn-white">Inspect Seal & Status ↓</a>
+                        </div>
+                    </div>
+                    <div class="hero-large-seal-box">
+                        <img src="../solomon_kin_Japan1.png" data-root-src="solomon_kin_Japan1.png" alt="Enlarged Solomon Kin LLC Japan Operations Seal" onerror="resolveJapanImg(this)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4 -> japan4..png -->
+            <div class="hero-slide" data-slide="3">
+                <img src="../japan4..png" data-root-src="japan4..png" data-alt="japan4.png" alt="Map of Japan, Flag of Japan, and Solomon Kin LLC Japan Operations Seal" class="slide-bg" onerror="resolveJapanImg(this)">
+                <div class="hero-overlay">
+                    <div class="hero-text-col">
+                        <span class="hero-kicker">Japan Operations · Geographic Footprint & Flag</span>
+                        <h2>Working Presence Across Japan for U.S. Installations</h2>
+                        <p>Connecting U.S.-sourced suppliers into a Japan-side delivery network in the customer's time zone and suppliers' language, backed by Solomon Kin, LLC in the United States.</p>
+                        <div class="hero-actions">
+                            <a href="#japan-model" class="hero-btn-white">Two-House Model ↓</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5 -> japan5.png -->
+            <div class="hero-slide" data-slide="4">
+                <img src="../japan5.png" data-root-src="japan5.png" alt="Industrial Logistics Trucks and Material Handling Equipment at Japanese Port" class="slide-bg" onerror="resolveJapanImg(this)">
+                <div class="hero-overlay">
+                    <div class="hero-text-col">
+                        <span class="hero-kicker">Japan Operations · Vehicle & Industrial Supply</span>
+                        <h2>Vehicles, Material Handling & Port Equipment Supply</h2>
+                        <p>Coordinating vehicle and industrial equipment supply for U.S. installations in Japan, building on our zero-emission port-equipment pursuit selected for contract negotiations on PhilaPort Project #26-152-P.</p>
+                        <div class="hero-actions">
+                            <a href="#japan-focus-areas" class="hero-btn-white">Equipment Focus Areas ↓</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6 -> japan6.jpeg -->
+            <div class="hero-slide" data-slide="5">
+                <img src="../japan6.jpeg" data-root-src="japan6.jpeg" alt="Industrial Facility Doors and Automated Perimeter Gates in Japan" class="slide-bg" onerror="resolveJapanImg(this)">
+                <div class="hero-overlay">
+                    <div class="hero-text-col">
+                        <span class="hero-kicker">Japan Operations · Facility IDIQ Programs</span>
+                        <h2>Facility Doors & Gates Service Programs in Japan</h2>
+                        <p>Supporting facility doors and perimeter gate service programs under IDIQ arrangements at U.S. installations across Japan through local partner coordination and technical verification.</p>
+                        <div class="hero-actions">
+                            <a href="#japan-focus-areas" class="hero-btn-white">Facility IDIQ Scope ↓</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6-Slide Quick-Switch Tabs -->
+        <div class="hero-tabs-bar" role="tablist" aria-label="Select Japan Operations Slide">
+            <button type="button" class="hero-tab-btn active" data-tab="0" onclick="setJapanSlide(0)">
+                <span class="hero-tab-num">01 / NAVAL HOISTS</span>
+                <span class="hero-tab-label">Boat Hoists & Marine</span>
+            </button>
+            <button type="button" class="hero-tab-btn" data-tab="1" onclick="setJapanSlide(1)">
+                <span class="hero-tab-num">02 / SITE OPS</span>
+                <span class="hero-tab-label">Verification & Delivery</span>
+            </button>
+            <button type="button" class="hero-tab-btn" data-tab="2" onclick="setJapanSlide(2)">
+                <span class="hero-tab-num">03 / SEAL</span>
+                <span class="hero-tab-label">Japan Seal Spotlight</span>
+            </button>
+            <button type="button" class="hero-tab-btn" data-tab="3" onclick="setJapanSlide(3)">
+                <span class="hero-tab-num">04 / MAP & FLAG</span>
+                <span class="hero-tab-label">Japan Presence & Flag</span>
+            </button>
+            <button type="button" class="hero-tab-btn" data-tab="4" onclick="setJapanSlide(4)">
+                <span class="hero-tab-num">05 / LOGISTICS</span>
+                <span class="hero-tab-label">Vehicle & Port Supply</span>
+            </button>
+            <button type="button" class="hero-tab-btn" data-tab="5" onclick="setJapanSlide(5)">
+                <span class="hero-tab-num">06 / FACILITIES</span>
+                <span class="hero-tab-label">Doors & Gates IDIQs</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>JAPAN OPERATIONS — Solomon Kin, LLC</h1>
+        <p>Dedicated Japan-side representation, site verification, and partner coordination supporting U.S. Government equipment supply and facility services at U.S. installations in Japan.</p>
+        <div class="mandatory-status-banner">Japan branch office in establishment — Solomon Kin, LLC (U.S. prime contractor).</div>
+    </section>
+
+    <!-- Main Japan Operations Content & Sidebar -->
+    <main class="main-grid">
+
+        <div class="main-col">
+
+            <!-- Enlarged Japan Seal Spotlight -->
+            <section class="seal-spotlight-card" id="japan-seal-section">
+                <img src="../solomon_kin_Japan1.png" data-root-src="solomon_kin_Japan1.png" alt="Solomon Kin LLC Japan Operations Seal" class="seal-large-img" onerror="resolveJapanImg(this)">
+                <div class="seal-spotlight-copy">
+                    <h3>Japan Operations Seal & Branch Status</h3>
+                    <p>The Japan Operations seal serves as the companion visual mark for Solomon Kin's Japan work—pairing Japanese motifs (red-crowned crane, rising sun, pine, and seigaiha waves) with <strong>SOLOMON KIN LLC · JAPAN OPERATIONS · Integrity. Service. Excellence.</strong></p>
+                    <p><strong>Registration Status:</strong> Japan branch office in establishment (registration in preparation; not yet a registered Japanese entity). Until completion, Japan Operations coordinates and represents while contracts are executed by Solomon Kin, LLC in the United States under our active SAM.gov registration.</p>
+                </div>
+            </section>
+
+            <!-- Two-House Facilitation Model -->
+            <section class="content-section" id="japan-model">
+                <h2>Facilitation Backed by On-the-Ground Presence</h2>
+                <p>Solomon Kin, LLC is a U.S. small business with a working presence in Japan. Our model is facilitation backed by presence: the U.S. company contracts, prices, and stands behind every commitment, while our Japan Operations—headed by a Managing Member resident in Japan—provides the local representation, site presence, and partner coordination that U.S. Government work in Japan requires.</p>
+                <p><strong>Partner Network in Development:</strong> A local facilitator and supplier network across Yokosuka, Atsugi, Sasebo, Yokota, Misawa, and Okinawa is in active development (no third-party partner names are published until relationships are confirmed).</p>
+                <p><strong>Verified Port-Equipment Track:</strong> In December 2026, HarborLink Partners—Solomon Kin, LLC with REALAiiD, Inc.—was selected for contract negotiations on PhilaPort Project #26-152-P (two zero-emission electric forklifts and two portable EV charging stations, with pricing re-confirmed by Eastern Lift Truck Co.).</p>
+
+                <div class="bilingual-box">
+                    <div>
+                        <h3>English Capability Summary</h3>
+                        <p>U.S.-led prime accountability paired with Japan-side site walkthroughs, OEM/distributor coordination, and commissioning support for naval, vehicle, and facility pursuits.</p>
+                    </div>
+                    <div>
+                        <h3>日本語概要（EN/JP Summary）</h3>
+                        <p>ソロモン・キン合同会社（米国法人・日本事業部は設立準備中）は、在日米軍施設向け機器供給、港湾・船舶揚重支援、施設ドア・ゲートIDIQ連携を現地調整します。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Current Japan Focus Areas -->
+            <section class="content-section" id="japan-focus-areas">
+                <h2>Current Japan Focus Areas (Pursuits)</h2>
+                <p>Japan Operations supports active U.S. Forces Japan equipment and facility pursuits—labeled strictly as pursuits rather than awards—across Kadena, Sasebo, Yokosuka, and Camp Butler:</p>
+
+                <div class="focus-grid">
+                    <div class="focus-card">
+                        <h3>Naval & Marine Equipment Supply</h3>
+                        <p>Supporting naval and port facility lifting and operational equipment pursuits in Japan (including Sasebo 150 MT boat hoist pursuit).</p>
+                        <ul class="focus-list">
+                            <li>Mobile boat hoists for naval facility operations</li>
+                            <li>First-hand site and specification verification</li>
+                            <li>OEM and Japanese distributor delivery coordination</li>
+                        </ul>
+                    </div>
+
+                    <div class="focus-card">
+                        <h3>Facility Doors & Gates IDIQ Support</h3>
+                        <p>Coordinating facility access, door, and gate service programs under IDIQ arrangements (including Yokosuka support).</p>
+                        <ul class="focus-list">
+                            <li>On-site installation and service coordination</li>
+                            <li>Local Japanese partner and technician alignment</li>
+                            <li>Schedule and specification tracking in Japan time zone</li>
+                        </ul>
+                    </div>
+
+                    <div class="focus-card">
+                        <h3>Vehicles & Shop Equipment Supply</h3>
+                        <p>Supporting vehicle maintenance shop equipment (Kadena), RHD heavy vehicles for U.S. Forces Japan, and Camp Butler capabilities.</p>
+                        <ul class="focus-list">
+                            <li>Specialty vehicles and industrial equipment supply</li>
+                            <li>Port and installation delivery/commissioning support</li>
+                            <li>Supplier communication in the suppliers' language</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Japan Leadership -->
+            <section class="content-section" id="japan-leadership">
+                <h2>Japan Operations Leadership</h2>
+                <div class="japan-lead-card">
+                    <div class="japan-lead-header">
+                        <div>
+                            <h3>Michael Brown</h3>
+                            <div class="japan-lead-role">Managing Director, Japan Operations</div>
+                        </div>
+                        <img src="../solomon_kin_Japan1.png" data-root-src="solomon_kin_Japan1.png" alt="Japan Operations Seal" class="japan-lead-mini-seal" onerror="resolveJapanImg(this)">
+                    </div>
+                    <p>Michael Brown is a Managing Member of Solomon Kin, LLC and Managing Director, Japan Operations. Resident in Japan with a bachelor's degree in business from a Japanese university, he leads local representation, site visits, specification verification, and delivery/commissioning coordination connecting U.S.-sourced equipment with Japanese service partners.</p>
+                    <p class="japan-lead-note">Upon completion of the Japan branch office registration, Michael Brown will hold the registered title of Representative in Japan.</p>
+                    <div class="japan-contact-line">
+                        Japan Inquiries: <a href="mailto:solomonkinllcjapan@gmail.com">solomonkinllcjapan@gmail.com</a>  |  U.S. Contracting: <a href="mailto:infobus@solomonkinllc.com">infobus@solomonkinllc.com</a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Right Sidebar: Japan & Corporate Identifiers -->
+        <aside class="sidebar-col">
+            <div class="side-box">
+                <h3>Japan Operations Summary</h3>
+                <ul class="side-list">
+                    <li><strong>Entity:</strong> <span>Solomon Kin, LLC (U.S.)</span></li>
+                    <li><strong>Japan Branch:</strong> <span>In establishment</span></li>
+                    <li><strong>SAM.gov:</strong> <span>Active (Single U.S. registration)</span></li>
+                    <li><strong>UEI:</strong> <span>H8YDYLEK6283</span></li>
+                    <li><strong>EIN:</strong> <span>82-4565975</span></li>
+                    <li><strong>PA Supplier #:</strong> <span>0000571212</span></li>
+                    <li><strong>DUNS:</strong> <span>145053632</span></li>
+                    <li><strong>Primary NAICS:</strong> <span>541512</span></li>
+                    <li><strong>Office Phone:</strong> <span>(267) 326-0268</span></li>
+                    <li><strong>Japan Email:</strong> <span>solomonkinllcjapan@gmail.com</span></li>
+                    <li><strong>U.S. Email:</strong> <span>infobus@solomonkinllc.com</span></li>
+                </ul>
+                <a href="../contact.html" class="side-btn">Contact Japan Operations →</a>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Corporate Profile</h4>
+                <a href="../about/profile.html">About Solomon Kin LLC</a>
+                <a href="../about/credentials.html">Certifications & Identifiers</a>
+                <a href="../about/partnerships.html">Strategic Non-Profit Network</a>
+            </div>
+            <div class="footer-col">
+                <h4>Operating Divisions</h4>
+                <a href="../solutions/identity-forensics.html">Identity Verification & Forensics</a>
+                <a href="../records-governance/employee-hr.html">Records Keeping & HRIS</a>
+                <a href="../solutions/ev-energy-infrastructure.html">EV & Energy Infrastructure</a>
+                <a href="../solutions/maritime-port-solutions.html">Maritime & Port Solutions</a>
+                <a href="../solutions/water-environmental-treatment.html">Water & Environmental Treatment</a>
+                <a href="../solutions/government-supply-commodities.html">Government Supply & Commodities</a>
+                <a href="../solutions/realaiid-innovation.html">REALAiiD Innovation</a>
+                <a href="../solutions/workforce-hr.html">Workforce Supply & Compliance</a>
+            </div>
+            <div class="footer-col">
+                <h4>Asset Leasing</h4>
+                <a href="../leasing/industrial-machinery.html">Heavy Machinery Rental</a>
+                <a href="../leasing/forklifts-mhe.html">Forklifts & MHE</a>
+                <a href="../leasing/trucks-vehicles.html">Trucks & Vehicles</a>
+                <a href="../leasing/tech-hardware.html">Technology Hardware Assets</a>
+            </div>
+            <div class="footer-col">
+                <h4>Procurement & B2G</h4>
+                <a href="capability-statement.html">View Capability Statement</a>
+                <a href="past-performance.html">Past Performance</a>
+                <a href="current-activity.html">Current Activity</a>
+                <a href="partners.html">Partners</a>
+                <a href="subcontracting.html">Subcontractor Portal</a>
+                <a href="japan-branch.html">Japan Operations</a>
+                <a href="../contact.html">Submit B2G Inquiry</a>
+            </div>
+        </div>
+
+        <div class="footer-procurement-block">
+            <h4>Federal, State & Municipal Contracting Registrations</h4>
+            <p><strong>Legal Entity:</strong> Solomon Kin, LLC (via REALAiID.com)  |  <strong>Managing Member & CEO:</strong> Nehemiah M. Brown  |  <strong>Managing Director, Japan Operations:</strong> Michael Brown</p>
+            <p><strong>Unique Entity ID (UEI):</strong> H8YDYLEK6283  |  <strong>EIN:</strong> 82-4565975  |  <strong>PA Supplier #:</strong> 0000571212  |  <strong>DUNS:</strong> 145053632  |  <strong>SBC ID:</strong> SBC_002678850</p>
+            <p><strong>Primary NAICS Classification:</strong> 541512 (Computer Systems Design Services)  |  <strong>Status:</strong> Minority-Owned Small Business</p>
+            <p><strong>U.S. Headquarters:</strong> 1880 John F. Kennedy Blvd, Suite 104 PMB 1126, Philadelphia, PA 19103  |  <strong>Office:</strong> (267) 326-0268  |  <strong>Japan Operations:</strong> Branch office in establishment · solomonkinllcjapan@gmail.com</p>
+            <p><strong>System Status:</strong> Active on SAM.gov (single U.S. registration covering U.S. and Japan operations) · Contracting: infobus@solomonkinllc.com</p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Solomon Kin, LLC. All Rights Reserved. Executive Directives executed via REALAiID.com.</p>
+            <div>
+                <a href="../privacy-policy.html">Privacy Policy</a>
+                <a href="../terms-of-service.html">Terms of Procurement</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function resolveJapanImg(img) {
+            var rootFile = img.getAttribute('data-root-src');
+            var altFile = img.getAttribute('data-alt');
+            var step = parseInt(img.dataset.step || '0', 10);
+            var candidates = [];
+            if (altFile) {
+                candidates.push('../' + altFile, altFile, '../public/' + altFile);
+            }
+            if (rootFile) {
+                candidates.push(rootFile, '../public/' + rootFile, 'public/' + rootFile);
+            }
+            if (step < candidates.length) {
+                img.dataset.step = String(step + 1);
+                img.src = candidates[step];
+            } else {
+                img.style.display = 'none';
+            }
+        }
+
+        var currentJapanSlide = 0;
+        var japanSlides = document.querySelectorAll('.hero-slide');
+        var japanTabs = document.querySelectorAll('.hero-tab-btn');
+        var japanFrame = document.getElementById('japanHeroFrame');
+        var japanTimer;
+
+        function renderJapanSlide(idx) {
+            if (!japanSlides.length) return;
+            currentJapanSlide = (idx + japanSlides.length) % japanSlides.length;
+            japanSlides.forEach(function(s, i) { s.classList.toggle('active', i === currentJapanSlide); });
+            japanTabs.forEach(function(t, i) { t.classList.toggle('active', i === currentJapanSlide); });
+        }
+
+        function setJapanSlide(idx) {
+            renderJapanSlide(idx);
+            startJapanAutoRotate();
+        }
+
+        function stepJapanSlide(delta) {
+            renderJapanSlide(currentJapanSlide + delta);
+            startJapanAutoRotate();
+        }
+
+        function startJapanAutoRotate() {
+            clearInterval(japanTimer);
+            japanTimer = setInterval(function() {
+                renderJapanSlide(currentJapanSlide + 1);
+            }, 5000);
+        }
+
+        if (japanFrame) {
+            japanFrame.addEventListener('mouseenter', function() { clearInterval(japanTimer); });
+            japanFrame.addEventListener('mouseleave', startJapanAutoRotate);
+        }
+        startJapanAutoRotate();
+
+        function toggleMobileMenu() {
+            var menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        function toggleDropdown(element, event) {
+            if (event.target.tagName === 'A') return;
+            event.preventDefault();
+            event.stopPropagation();
+
+            var isActive = element.classList.contains('open-active');
+            document.querySelectorAll('.nav-item').forEach(function(item) {
+                item.classList.remove('open-active');
+            });
+            if (!isActive) {
+                element.classList.add('open-active');
+            }
+        }
+
+        window.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-item')) {
+                document.querySelectorAll('.nav-item').forEach(function(item) {
+                    item.classList.remove('open-active');
+                });
+            }
+        });
+
+        function runJapanSearch(e) {
+            e.preventDefault();
+            var q = (document.getElementById('japanSearchInput').value || '').toLowerCase().trim();
+            if (!q) return false;
+            if (q.includes('partner') || q.includes('quote')) location.href = 'partners.html';
+            else if (q.includes('activity') || q.includes('bid') || q.includes('rfp')) location.href = 'current-activity.html';
+            else if (q.includes('past') || q.includes('philaport')) location.href = 'past-performance.html';
+            else if (q.includes('forklift') || q.includes('mhe')) location.href = '../leasing/forklifts-mhe.html';
+            else if (q.includes('truck') || q.includes('vehicle')) location.href = '../leasing/trucks-vehicles.html';
+            else if (q.includes('media') || q.includes('video') || q.includes('terra')) location.href = '../media/index.html';
+            else location.href = 'capability-statement.html';
+            return false;
+        }
+    </script>
+</body>
+</html>
