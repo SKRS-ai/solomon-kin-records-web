@@ -90,6 +90,9 @@
         .video-info { padding: 2rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
         .video-meta { font-family: monospace; font-size: 0.8rem; font-weight: 700; color: var(--secondary-gray); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
         .video-info h2 { font-size: 1.35rem; margin-bottom: 0.75rem; line-height: 1.2; }
+        .video-info h2 a { color: inherit; text-decoration: none; }
+        .video-info h2 a:hover { text-decoration: underline; }
+        .vault-section-title { font-size: 1.6rem; margin: 3.5rem 0 1.5rem; }
         .video-info p { font-size: 0.95rem; color: var(--secondary-gray); margin-bottom: 1.5rem; }
         
         .tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -206,33 +209,37 @@ img,video,iframe,table{max-width:100%}
         <div class="vault-grid">
             
             <!-- Video 1: Autonomous Waze Testing -->
-            <div class="video-card">
+            <div class="video-card" id="aw-01">
                 <div class="video-player-frame">
                     <span>[ Telemetry Reel: AW-01 ]</span>
                 </div>
                 <div class="video-info">
                     <div>
-                        <div class="video-meta">File: Hydro-Propulsion Testing</div>
-                        <h2>Autonomous Waze: Sub-Surface High-Speed Run</h2>
+                        <div class="video-meta">File: Hydro-Propulsion Testing · Video 2:25</div>
+                        <h2><a href="/innovation/autonomous-waze.html">Autonomous Waze: Sub-Surface High-Speed Run</a></h2>
                         <p>Documenting the fluidic acceleration mechanics and localized telemetry loop responses of our autonomous un-crewed capsule systems operating beneath active surface draft depths.</p>
                     </div>
                     <div class="tech-tags">
                         <span>Fluid Dynamics</span>
                         <span>M2M Mesh</span>
                         <span>M-95 Corridor</span>
+                        <span>Capsule SK-ARC26</span>
+                        <span>184.2 MPH</span>
+                        <span>0.002s M2M Telemetry</span>
+                        <span>Broad St → Jenkintown ≈ 04:32</span>
                     </div>
                 </div>
             </div>
 
             <!-- Video 2: ARC Prototype Deployment -->
-            <div class="video-card">
+            <div class="video-card" id="arc-26">
                 <div class="video-player-frame">
                     <span>[ Prototype Demonstration: ARC-26 ]</span>
                 </div>
                 <div class="video-info">
                     <div>
-                        <div class="video-meta">File: Hardware Acquisition Verification</div>
-                        <h2>Terra Logistics: ARC Floatation &amp; Overboard Recovery</h2>
+                        <div class="video-meta">File: Hardware Acquisition Verification · Video 2:26</div>
+                        <h2><a href="/innovation/terra.html">Terra Logistics: ARC Floatation &amp; Overboard Recovery</a></h2>
                         <p>Operational execution testing of the Autonomous Robotic Container prototype. Showcasing automated hydrostatic sensor monitoring, emergency inflation bladders, and secure LEO satellite tracking beacons.</p>
                     </div>
                     <div class="tech-tags">
@@ -244,20 +251,81 @@ img,video,iframe,table{max-width:100%}
             </div>
 
             <!-- Video 3: Identity Verification Integrations -->
-            <div class="video-card">
+            <div class="video-card" id="id-zero">
                 <div class="video-player-frame">
                     <span>[ Framework Walkthrough: ID-Zero ]</span>
                 </div>
                 <div class="video-info">
                     <div>
-                        <div class="video-meta">File: Cryptographic Trust Architecture</div>
-                        <h2>REALAiID Platform: Air-Gapped Zero-Trust Infrastructure</h2>
+                        <div class="video-meta">File: Cryptographic Trust Architecture · Video 2:49</div>
+                        <h2><a href="/bio-sign-digital-twin-verification.html">REALAiID Platform: Air-Gapped Zero-Trust Infrastructure</a></h2>
                         <p>A comprehensive technical deep dive into the hardware-bound cryptographic keyblocks securing all operational data layers, ensuring compliance and data sovereignty across distributed supply chains.</p>
                     </div>
                     <div class="tech-tags">
                         <span>Zero-Trust</span>
                         <span>Data Sovereignty</span>
                         <span>Anti-LOGINK</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <h2 class="vault-section-title">Equipment Explainers — Rent / Buy Product Knowledge</h2>
+        <div class="vault-grid">
+
+            <!-- Equipment 1: Heavy Machinery -->
+            <div class="video-card">
+                <div class="video-player-frame">
+                    <span>[ Equipment Explainer: EQ-01 ]</span>
+                </div>
+                <div class="video-info">
+                    <div>
+                        <div class="video-meta">File: Heavy Machinery Rental — Fleet Specifications</div>
+                        <h2><a href="/leasing/industrial-machinery.html">Heavy Machinery: Earthmoving &amp; Job Site Equipment</a></h2>
+                        <p>Documented fleet specifications for rent/buy decisions — equipment classes, capacities, and working ranges exactly as published in the Asset Leasing fleet record. Explainer video in production.</p>
+                    </div>
+                    <div class="tech-tags">
+                        <span>Excavators 3.5–8 Metric Tons</span>
+                        <span>Skid Steer ROC 2,000–3,500 lbs</span>
+                        <span>Backhoe Dig Depth 14–17 ft</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipment 2: Forklifts & Material Handling -->
+            <div class="video-card">
+                <div class="video-player-frame">
+                    <span>[ Equipment Explainer: EQ-02 ]</span>
+                </div>
+                <div class="video-info">
+                    <div>
+                        <div class="video-meta">File: Forklifts &amp; Material Handling — Fleet Specifications</div>
+                        <h2><a href="/leasing/forklifts-mhe.html">Forklifts &amp; Material Handling</a></h2>
+                        <p>Documented material-handling fleet specifications for rent/buy decisions — lift capacities, reach, and working heights exactly as published in the Asset Leasing fleet record. Explainer video in production.</p>
+                    </div>
+                    <div class="tech-tags">
+                        <span>Forklift Lift 5,000–15,000 lbs</span>
+                        <span>Telehandler Reach 19–55 ft · Cap 10,000 lbs</span>
+                        <span>Boom Lift Working Height 26–65 ft</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipment 3: Trucks & Vocational Vehicles -->
+            <div class="video-card">
+                <div class="video-player-frame">
+                    <span>[ Equipment Explainer: EQ-03 ]</span>
+                </div>
+                <div class="video-info">
+                    <div>
+                        <div class="video-meta">File: Trucks &amp; Vocational Vehicles — Fleet Specifications</div>
+                        <h2><a href="/leasing/trucks-vehicles.html">Trucks &amp; Vocational Vehicles</a></h2>
+                        <p>Documented municipal and vocational fleet specifications for rent/buy decisions — tank capacity and vehicle classes exactly as published in the Asset Leasing fleet record. Explainer video in production.</p>
+                    </div>
+                    <div class="tech-tags">
+                        <span>Water Trucks 4,000-Gal Tank</span>
+                        <span>Multi-Axle Haul / Dump &amp; Refuse</span>
+                        <span>Transit &amp; Vocational Units</span>
                     </div>
                 </div>
             </div>
