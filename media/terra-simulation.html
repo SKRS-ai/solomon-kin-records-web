@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>TERRA Live Simulation</title>
-    <meta name="description" content="ROUTE LAYER: SUB-SURFACE HYDRO-TUBE (M-95)">
+    <title>TERRA Live Telemetry Animation Loop</title>
+    <meta name="description" content="ROUTE LAYER: SUB-SURFACE HYDRO-TUBE (M-95)[cite: 1]">
     <link rel="canonical" href="https://solomonkinrecords.com/media/terra-simulation.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Solomon Kin LLC">
-    <meta property="og:title" content="TERRA Live Simulation">
-    <meta property="og:description" content="ROUTE LAYER: SUB-SURFACE HYDRO-TUBE (M-95)">
+    <meta property="og:title" content="TERRA Live Telemetry Animation Loop">
+    <meta property="og:description" content="ROUTE LAYER: SUB-SURFACE HYDRO-TUBE (M-95)[cite: 1]">
     <meta property="og:url" content="https://solomonkinrecords.com/media/terra-simulation.html">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="TERRA Live Simulation">
-    <meta name="twitter:description" content="ROUTE LAYER: SUB-SURFACE HYDRO-TUBE (M-95)">
+    <meta name="twitter:title" content="TERRA Live Telemetry Animation Loop">
+    <meta name="twitter:description" content="ROUTE LAYER: SUB-SURFACE HYDRO-TUBE (M-95)[cite: 1]">
 
     
     
@@ -36,27 +36,14 @@
         .hud-overlay { position: absolute; color: #00e5ff; pointer-events: none; text-shadow: 0 0 8px rgba(0,229,255,0.6); font-size: 11px; text-transform: uppercase; }
         #hud-tl { top: 20px; left: 20px; border-left: 2px solid #00e5ff; padding-left: 10px; }
         #hud-bl { bottom: 20px; left: 20px; background: rgba(7,11,18,0.85); padding: 12px; border: 1px solid rgba(0,229,255,0.3); border-radius: 4px; }
-        #hud-tr { top: 20px; right: 20px; border-right: 2px solid #00e5ff; padding-right: 10px; text-align: right; }
-        #hud-tr a { pointer-events: auto; color: #00e5ff; text-decoration: none; }
-        #hud-tr a:hover { text-decoration: underline; }
         #hud-center { bottom: 20px; left: 50%; transform: translateX(-50%); width: 45%; text-align: center; color: #8ab4f8; font-style: italic; font-size: 10px; line-height: 1.4; text-shadow: none; background: rgba(7,11,18,0.7); padding: 8px; border-radius: 4px; }
     </style>
 <style>
 /* Mobile/tablet safety — Dec 26, 2026 (desktop rendering unchanged) */
 img,video,iframe,table{max-width:100%}
 @media (max-width:991px){body{overflow-x:hidden}}
-@media (max-width:600px){#hud-tl{top:10px;left:10px}#hud-tr{top:10px;right:10px}#hud-bl{left:10px;right:10px;bottom:10px;font-size:10px;padding:8px}#hud-center{width:92%;bottom:118px;font-size:9px;padding:6px}}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://solomonkinrecords.com/#organization",
-  "name": "Solomon Kin LLC",
-  "url": "https://solomonkinrecords.com/"
-}
-</script>
 </head>
 <body>
 
@@ -68,18 +55,14 @@ img,video,iframe,table{max-width:100%}
             <p>INFRASTRUCTURE BLUEPRINT NODE LOCK</p>
         </div>
 
-        <div class="hud-overlay" id="hud-tr">
-            <p><a href="documentary-vault.html">&larr; Media &amp; Documentary Vault</a></p>
-        </div>
-
         <div class="hud-overlay" id="hud-center">
-            "Documenting the fluidic acceleration mechanics and localized telemetry loop responses of our autonomous un-crewed capsule systems operating beneath active surface draft depths."
+            "Documenting the fluidic acceleration mechanics and localized telemetry loop responses of our autonomous un-crewed capsule systems operating beneath active surface draft depths."[cite: 1]
         </div>
 
         <div class="hud-overlay" id="hud-bl">
             <p style="font-weight: bold; color: #fff; margin-bottom: 4px; border-bottom: 1px solid rgba(0,229,255,0.3); padding-bottom: 2px;">LIVE TELEMETRY LOG</p>
             <p>CAPSULE ID: <span style="color: #fff;">SK-ARC26</span></p>
-            <p>ROUTE LAYER: SUB-SURFACE HYDRO-TUBE (M-95)</p>
+            <p>ROUTE LAYER: SUB-SURFACE HYDRO-TUBE (M-95)[cite: 1]</p>
             <p>VELOCITY: <span id="live-speed" style="color: #ffff00;">184.2</span> MPH</p>
             <p>BROAD ST ➔ JENKINTOWN: <span style="color: #00ff66; font-weight: bold;">04:32 MIN (EST)</span></p>
             <p>TELEMETRY CYCLE: <span id="live-cycle">0.002s</span> M2M MESH</p>
@@ -133,8 +116,6 @@ img,video,iframe,table{max-width:100%}
             center.x = canvas.width / 2;
             center.y = canvas.height / 2;
 
-            const scaleR = Math.min(1, (Math.min(canvas.width, canvas.height) - 24) / 724);
-
             drawGrid();
 
             // Background Static Red Congestion Elements
@@ -142,8 +123,8 @@ img,video,iframe,table{max-width:100%}
             ctx.shadowBlur = 10;
             ctx.shadowColor = '#ff2828';
             ctx.beginPath();
-            ctx.arc(center.x + 280 * scaleR, center.y + 120 * scaleR, 12, 0, Math.PI * 2);
-            ctx.arc(center.x - 320 * scaleR, center.y - 180 * scaleR, 8, 0, Math.PI * 2);
+            ctx.arc(center.x + 280, center.y + 120, 12, 0, Math.PI * 2);
+            ctx.arc(center.x - 320, center.y - 180, 8, 0, Math.PI * 2);
             ctx.fill();
 
             // Draw Infrastructure Spokes
@@ -154,7 +135,7 @@ img,video,iframe,table{max-width:100%}
                 let angle = (i * Math.PI / 4);
                 ctx.beginPath();
                 ctx.moveTo(center.x, center.y);
-                ctx.lineTo(center.x + Math.cos(angle) * 350 * scaleR, center.y + Math.sin(angle) * 350 * scaleR);
+                ctx.lineTo(center.x + Math.cos(angle) * 350, center.y + Math.sin(angle) * 350);
                 ctx.stroke();
             }
 
@@ -170,7 +151,7 @@ img,video,iframe,table{max-width:100%}
             ctx.stroke();
 
             // 1. OUTER ORBITAL ZONE: ULTRA SPEED (BLUE LIGHTS)
-            const outerRadius = 220 * scaleR;
+            const outerRadius = 220;
             ctx.strokeStyle = 'rgba(0, 229, 255, 0.8)';
             ctx.lineWidth = 12;
             ctx.shadowBlur = 20;
@@ -192,7 +173,7 @@ img,video,iframe,table{max-width:100%}
             });
 
             // 2. INNER HIGHWAY LAYER: AUTONOMOUS TRAVEL SPEED (YELLOW LIGHTS)
-            const innerRadius = 150 * scaleR;
+            const innerRadius = 150;
             ctx.strokeStyle = 'rgba(255, 215, 0, 0.4)';
             ctx.lineWidth = 6;
             ctx.shadowBlur = 10;
@@ -225,8 +206,8 @@ img,video,iframe,table{max-width:100%}
             ctx.fill();
 
             // Live Telemetry text fluctuation variables
-            document.getElementById('live-speed').innerText = (184.2 + Math.sin(Date.now() * 0.005) * 0.3).toFixed(1);
-            document.getElementById('live-cycle').innerText = (0.002 + Math.sin(Date.now() * 0.01) * 0.0002).toFixed(3) + 's';
+            document.getElementById('live-speed').innerText = (180 + Math.sin(Date.now() * 0.005) * 4.5).toFixed(1);
+            document.getElementById('live-cycle').innerText = (0.002 + Math.sin(Date.now() * 0.01) * 0.0002).toFixed(4) + 's';
 
             requestAnimationFrame(runTelemetryLoop);
         }
@@ -234,5 +215,14 @@ img,video,iframe,table{max-width:100%}
         // Kick off the execution thread
         runTelemetryLoop();
     </script>
+
+<!--SK-NETWORK-BAND-->
+<aside class="sknb" aria-label="The Solomon Kin Network">
+<style>.sknb{margin:0;padding:28px 16px 32px;border-top:1px solid rgba(140,140,140,.35);text-align:center;font-family:inherit;box-sizing:border-box}.sknb *{box-sizing:border-box}.sknb-title{font-size:12px;letter-spacing:.30em;text-transform:uppercase;font-weight:600;opacity:.72;margin:0 0 6px}.sknb-sub{font-size:12.5px;opacity:.62;margin:0 0 18px}.sknb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px;max-width:1120px;margin:0 auto}.sknb-tile{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:inherit;width:106px}.sknb-chip{display:flex;align-items:center;justify-content:center;width:98px;height:58px;background:#ffffff;border:1px solid rgba(120,120,120,.35);border-radius:10px;padding:7px;transition:transform .15s ease,box-shadow .15s ease}.sknb-tile:hover .sknb-chip,.sknb-tile:focus .sknb-chip{transform:translateY(-2px);box-shadow:0 5px 16px rgba(0,0,0,.20)}.sknb-chip img{max-width:100%;max-height:100%;object-fit:contain;display:block}.sknb-word{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:12.5px;line-height:1.3;text-align:center;padding:0 2px}.sknb-name{font-size:10.5px;letter-spacing:.03em;line-height:1.35;opacity:.85;text-align:center}</style>
+<p class="sknb-title">The Solomon Kin Network</p>
+<p class="sknb-sub">One family of brands — visit our sister companies.</p>
+<div class="sknb-row"><a class="sknb-tile" href="https://www.solomonkinllc.com/" aria-label="Solomon Kin LLC"><span class="sknb-chip"><img src="https://www.solomonkinllc.com/assets/solomon-kin-seal.png" alt="Solomon Kin LLC logo" loading="lazy"></span><span class="sknb-name">Solomon Kin LLC</span></a><a class="sknb-tile" href="https://solomonkinconstruction.com/" aria-label="Solomon Kin Construction"><span class="sknb-chip"><img src="https://solomonkinconstruction.com/favicon.svg" alt="Solomon Kin Construction logo" loading="lazy"></span><span class="sknb-name">Solomon Kin Construction</span></a><a class="sknb-tile" href="https://harborlinkpartners.com/" aria-label="HarborLink Partners"><span class="sknb-chip"><img src="https://harborlinkpartners.com/HarborLinkPartners1.png" alt="HarborLink Partners logo" loading="lazy"></span><span class="sknb-name">HarborLink Partners</span></a><a class="sknb-tile" href="https://realaiid.com/" aria-label="REALAiiD"><span class="sknb-chip"><img src="https://realaiid.com/RealAiIDlogo.png" alt="REALAiiD logo" loading="lazy"></span><span class="sknb-name">REALAiiD</span></a><a class="sknb-tile" href="https://realaimachines.com/" aria-label="REALAi Machines"><span class="sknb-chip"><img src="https://realaimachines.com/AIM.png" alt="REALAi Machines logo" loading="lazy"></span><span class="sknb-name">REALAi Machines</span></a><a class="sknb-tile" href="https://realaiterravc.com/" aria-label="REALAi Terra"><span class="sknb-chip"><img src="https://realaiterravc.com/terra-mark.svg" alt="REALAi Terra logo" loading="lazy"></span><span class="sknb-name">REALAi Terra</span></a><a class="sknb-tile" href="https://aiipvb.com/" aria-label="AI-IPVB"><span class="sknb-chip"><img src="https://aiipvb.com/favicon.svg" alt="AI-IPVB logo" loading="lazy"></span><span class="sknb-name">AI-IPVB</span></a><a class="sknb-tile" href="http://castaistars.com/" aria-label="Cast AI Stars"><span class="sknb-chip"><img src="http://castaistars.com/castaistars.png" alt="Cast AI Stars logo" loading="lazy"></span><span class="sknb-name">Cast AI Stars</span></a><a class="sknb-tile" href="https://kinrealmpictures.com/" aria-label="KinRealm Pictures"><span class="sknb-chip"><img src="https://kinrealmpictures.com/assets/kinrealm-logo.svg" alt="KinRealm Pictures logo" loading="lazy"></span><span class="sknb-name">KinRealm Pictures</span></a><a class="sknb-tile" href="https://kinyellow.com/" aria-label="Kin Yellow"><span class="sknb-chip"><img src="https://kinyellow.com/favicon.svg" alt="Kin Yellow logo" loading="lazy"></span><span class="sknb-name">Kin Yellow</span></a><a class="sknb-tile" href="https://gcjcoffee.com/" aria-label="Global Citizen Joe"><span class="sknb-chip"><span class="sknb-word" style="color:#3e2723">Global Citizen Joe</span></span><span class="sknb-name">Global Citizen Joe</span></a><a class="sknb-tile" href="https://tbblusa.org/" aria-label="Thin Black &amp; Brown Lines USA"><span class="sknb-chip"><img src="https://tbblusa.org/tbblusalogo.png" alt="Thin Black &amp; Brown Lines USA logo" loading="lazy"></span><span class="sknb-name">Thin Black &amp; Brown Lines USA</span></a></div>
+</aside>
+<!--/SK-NETWORK-BAND-->
 </body>
 </html>
